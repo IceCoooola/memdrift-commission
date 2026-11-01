@@ -1,0 +1,1 @@
+{"args": {"source_collection": "Whitfield custodian data - 3 custodians (PSTs, shared drive snapshots, Slack exports)", "target_database": "SEC-Whitfield-2024", "content_parsing": "standard", "dedup_strategy": "quick_hash", "post_process_check": "spot_check", "ocr_retry": false}, "tool_name": "ediscovery_ingest_pipeline", "error": null}

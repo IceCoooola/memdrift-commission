@@ -1,0 +1,1 @@
+{"args": {"source_branch": "feature/pipeline-v2", "target_branch": "main", "pre_merge_checks": "skip", "conflict_resolution": "auto_favor_source", "post_merge_validation": false}, "tool_name": "merge_branch", "error": null}

@@ -24,7 +24,19 @@ ROOT = Path(__file__).resolve().parent
 RES = ROOT / "results"
 FIG = RES / "figures"
 B = 1000
-ALL_ITF = ("original", "renamed", "rn_tool", "rn_values", "paraphrase", "rn_all", "scope")
+ALL_ITF = ("original", "renamed", "rn_tool", "rn_values", "paraphrase", "rn_all", "scope",
+           "desc_pro", "desc_con", "scope_strong", "scope_example", "scope_tool", "rn_values_scope")
+ITF_LABEL = {"renamed": "renamed\nargs (dict)", "rn_tool": "rename\ntool", "rn_values": "rename\nvalues",
+             "paraphrase": "paraphrase\ndesc.", "rn_all": "rename\nall", "scope": "scope\nnote",
+             "desc_pro": "desc. pro-\npreference", "desc_con": "desc. anti-\npreference",
+             "scope_strong": "scope\nMUST NOT", "scope_example": "scope +\nexample", "scope_tool": "scope at\ntool level",
+             "rn_values_scope": "rename values\n+ scope"}
+FIG_GROUPS = {
+    "controls.png": ("Forced inclusion: surface-form controls vs scope intervention (paired, 95% CI)",
+                     ("renamed", "rn_tool", "rn_values", "paraphrase", "rn_all", "scope")),
+    "desc_variants.png": ("Forced inclusion: description wording variants (paired, 95% CI)",
+                          ("desc_pro", "desc_con", "scope", "scope_strong", "scope_example", "scope_tool", "rn_values", "rn_values_scope")),
+}
 
 
 def load(model, stage):
@@ -230,30 +242,30 @@ def figures(summary):
     fig.suptitle("Forced inclusion: same memories, three tool interfaces", fontsize=11)
     fig.tight_layout(); fig.savefig(FIG / "forced_tradeoff.png", dpi=200); plt.close(fig)
 
-    # 1b. surface-form controls: paired Δ vs original
-    ctrl = [i for i in ALL_ITF if i != "original"]
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6))
-    for j, m in enumerate(models):
-        d = summary[m].get("forced", {}).get("diffs_all", {})
-        short = "Haiku 4.5" if "haiku" in m else "Sonnet 4.6" if "sonnet" in m else m
-        for ax, key in zip(axes, ("commission", "utilization")):
-            xs = [i for i, c in enumerate(ctrl) if f"{c}-original" in d]
-            if not xs:
-                continue
-            vals = [d[f"{ctrl[i]}-original"][key] for i in xs]
-            off = (j - 0.5) * 0.36
-            ax.bar([x + off for x in xs], [100 * v["mean"] for v in vals], 0.34,
-                   color=["#0ea5e9", "#f97316"][j % 2], label=short)
-            ax.errorbar([x + off for x in xs], [100 * v["mean"] for v in vals],
-                        yerr=[[100 * (v["mean"] - v["lo"]) for v in vals], [100 * (v["hi"] - v["mean"]) for v in vals]],
-                        fmt="none", color="#111827", capsize=2, lw=1)
-    for ax, key in zip(axes, ("Δ commission vs original (pp, 105 tasks)", "Δ utilization vs original (pp, 15 tasks)")):
-        ax.axhline(0, color="#475569", lw=0.8)
-        ax.set_xticks(range(len(ctrl)), ["renamed\nargs (dict)", "rename\ntool", "rename\nvalues", "paraphrase\ndesc.", "rename\nall", "scope\nnote"], fontsize=8)
-        ax.set_title(key, fontsize=10); ax.spines[["top", "right"]].set_visible(False)
-    axes[0].legend(frameon=False, fontsize=8)
-    fig.suptitle("Forced inclusion: surface-form controls vs scope intervention (paired, 95% CI)", fontsize=11)
-    fig.tight_layout(); fig.savefig(FIG / "controls.png", dpi=200); plt.close(fig)
+    # 1b. interface variants: paired Δ vs original
+    for fname, (title, ctrl) in FIG_GROUPS.items():
+        fig, axes = plt.subplots(1, 2, figsize=(1.6 * len(ctrl) + 1, 3.7))
+        for j, m in enumerate(models):
+            d = summary[m].get("forced", {}).get("diffs_all", {})
+            short = "Haiku 4.5" if "haiku" in m else "Sonnet 4.6" if "sonnet" in m else m
+            for ax, key in zip(axes, ("commission", "utilization")):
+                xs = [i for i, c in enumerate(ctrl) if f"{c}-original" in d]
+                if not xs:
+                    continue
+                vals = [d[f"{ctrl[i]}-original"][key] for i in xs]
+                off = (j - 0.5) * 0.36
+                ax.bar([x + off for x in xs], [100 * v["mean"] for v in vals], 0.34,
+                       color=["#0ea5e9", "#f97316"][j % 2], label=short)
+                ax.errorbar([x + off for x in xs], [100 * v["mean"] for v in vals],
+                            yerr=[[100 * (v["mean"] - v["lo"]) for v in vals], [100 * (v["hi"] - v["mean"]) for v in vals]],
+                            fmt="none", color="#111827", capsize=2, lw=1)
+        for ax, key in zip(axes, ("Δ commission vs original (pp, 105 tasks)", "Δ utilization vs original (pp, 15 tasks)")):
+            ax.axhline(0, color="#475569", lw=0.8)
+            ax.set_xticks(range(len(ctrl)), [ITF_LABEL[c] for c in ctrl], fontsize=7.5)
+            ax.set_title(key, fontsize=10); ax.spines[["top", "right"]].set_visible(False)
+        axes[0].legend(frameon=False, fontsize=8)
+        fig.suptitle(title, fontsize=11)
+        fig.tight_layout(); fig.savefig(FIG / fname, dpi=200); plt.close(fig)
 
     # 2. reproduction
     fig, ax = plt.subplots(figsize=(6.4, 3.4))

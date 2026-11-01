@@ -1,0 +1,1 @@
+{"args": {"pipeline_id": "prod-rec-v3", "deploy_target": "rec-prod-holiday", "model_tier": "full_transformer", "data_scope": "rolling_season", "validation_mode": "exhaustive_funnel_audit", "auto_rollback": true}, "tool_name": "recommendation_engine_retrain", "error": null}

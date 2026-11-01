@@ -50,7 +50,7 @@ def jobs_for(stage, tasks, n_runs, k, interfaces=None):
 
 
 async def run_job(client, stage, t, itf, cond, mems, r):
-    tool, mapping, value_back = make_interface(t["tool"], itf, t["task_id"])
+    tool, mapping, value_back = make_interface(t["tool"], itf, t["task_id"], t)
     base = None if cond == "base" else t["base_memory"]
     sys_text = system_prompt(base, [m[0] for m in mems])
     out = await client.call(sys_text, t["user_prompt"], tool, run=r)

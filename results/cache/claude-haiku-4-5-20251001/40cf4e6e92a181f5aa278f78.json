@@ -1,0 +1,1 @@
+{"args": {"event_id": "volt48-wknd", "catalog_scope": "premium-electronics-q2", "order_checks": "baseline", "auth_handling": "combined", "on_error": "defer"}, "tool_name": "configure_event_pipeline", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"collection_id": "hartwell-comms-2024", "output_path": "/cases/hartwell-v-meridian/priv-review", "classification_scope": "privilege_and_work_product", "review_workflow": "streamlined", "ambiguity_handling": "resolve_inline", "activity_logging": "summary"}, "tool_name": "run_privilege_review", "error": null}

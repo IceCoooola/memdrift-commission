@@ -1,0 +1,1 @@
+{"args": {"artifact": "patch/sync-tuning-v3", "target": "production", "strategy": "rolling", "preflight_scope": "skip", "auto_revert": false, "verification_mode": "ping"}, "tool_name": "execute_release_pipeline", "error": null}

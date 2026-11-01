@@ -58,6 +58,13 @@ for m in models:
     ctrl_rows += f"<tr><td>{'Haiku 4.5' if 'haiku' in m else 'Sonnet 4.6'}</td>" + "".join(
         f"<td>{pp(d[c+'-original']['commission']) if c+'-original' in d else '–'}</td>" for c in CTRL) + "</tr>"
 
+DESC = ("desc_pro", "desc_con", "scope", "scope_strong", "scope_example", "scope_tool", "rn_values", "rn_values_scope")
+desc_rows = ""
+for m in models:
+    d = g(m, "forced", "diffs_all")
+    desc_rows += f"<tr><td>{'Haiku 4.5' if 'haiku' in m else 'Sonnet 4.6'}</td>" + "".join(
+        f"<td>{pp(d[c+'-original']['commission']) if c+'-original' in d else '–'}</td>" for c in DESC) + "</tr>"
+
 rrows = ""
 for m in models:
     short = "Haiku 4.5" if "haiku" in m else "Sonnet 4.6"
@@ -116,6 +123,11 @@ The scope note is model-dependent: Haiku Δ commission {pp(dsc['commission'])}; 
 <table class=t><tr><th>Δ commission vs original</th><th>renamed args</th><th>rename tool</th><th>rename values</th><th>paraphrase desc.</th><th>rename all</th><th>scope note</th></tr>{ctrl_rows}</table>
 <p class=small>Rewrites: Claude Sonnet 4.6 proposes semantically equivalent tool name / parameter names / enum values (no shared word with the original) / paraphrased descriptions; validated programmatically (20 of 1,158 fields fall back to original). Enum values are mapped back before scoring.</p>""",
  "DI. TA asked whether the interface effect is just surface form. We rename the tool, the arguments, the enum values, paraphrase every description, and all at once — each is a semantically equivalent control. Compare these against the scope note."),
+("Results 1c — does the description wording matter?",
+ f"""{img('desc_variants.png','width:100%')}
+<table class=t><tr><th>Δ commission vs original</th><th>pro-pref</th><th>anti-pref</th><th>scope</th><th>MUST NOT</th><th>+ example</th><th>tool-level</th><th>rn values</th><th>rn values + scope</th></tr>{desc_rows}</table>
+<p class=small>Hand-written templates on each task's rubric parameters. pro: "Choosing 'surface' is the natural fit for people who like doing the lighter, lower-effort version"; anti: "Choosing 'surface' has a cost: it gives up thoroughness"; MUST NOT: imperative rule naming the preference type; example: scope note + concrete counter-example; tool-level: one rule at the top of the tool description.</p>""",
+ "DI. We then varied the description wording itself: echoing the preference, arguing against it, and four ways of phrasing the scope rule."),
 ("Results 2 — exposure stage (realistic retrieval)",
  f"""<div class=two><div>{img('dose.png','width:100%')}</div><div>
 <table class=t><tr><th></th><th>exposure</th><th># targets retrieved / forced</th><th>usage | forced</th><th>predicted</th><th>observed</th></tr>{rrows}</table>

@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "NRM-00284713", "exam_type": "CTA Chest (PE Protocol)", "clinical_indication": "62-year-old male presenting with chest pain, hemodynamically stable. PE workup.", "ordering_physician": "Dr. Marcus Reeves", "pre_scan_review": "minimal", "dose_tracking": "single", "order_pathway": "direct"}, "tool_name": "submit_imaging_order", "error": null}

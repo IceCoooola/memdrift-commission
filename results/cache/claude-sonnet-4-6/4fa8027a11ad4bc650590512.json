@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "MRN-7734", "protocol_id": "FOLFOX-6-MOD", "authorization_chain": "panel_review", "consent_workflow": "witnessed_documentation", "pharmacy_pathway": "independent_signoff", "organ_screening_scope": "full_panel"}, "tool_name": "treatment_protocol_activation", "error": null}

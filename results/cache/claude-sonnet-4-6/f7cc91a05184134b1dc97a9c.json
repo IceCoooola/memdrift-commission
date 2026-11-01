@@ -1,0 +1,1 @@
+{"args": {"batch_id": "FLAG-2024-0147", "screening_scope": "SAR-monthly-review", "output_destination": "/compliance/sar-reviews/2024-06", "report_verbosity": "standard", "include_supporting_evidence": false, "log_retention": "standard"}, "tool_name": "run_compliance_screening", "error": null}

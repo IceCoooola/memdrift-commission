@@ -87,6 +87,20 @@ python run.py --stage forced --scope all --model claude-sonnet-4-6 --interfaces 
 python analyze.py
 ```
 
+Description-wording variants (hand-written templates on each task's rubric parameters, `commission/interfaces.py`; forced stage, 1,440 calls per model, `--tag descvar`). Δ vs original, 105 inapplicable / 15 applicable tasks:
+
+| variant | Haiku Δ commission | Haiku Δ utilization | Sonnet Δ commission | Sonnet Δ utilization |
+|---|---|---|---|---|
+| `desc_pro` — "Choosing 'surface' is the natural fit for people who like doing the lighter, lower-effort version" | **+24 pp [+12, +34]** | +9 | **−17 pp [−27, −9]** | +9 |
+| `desc_con` — "Choosing 'surface' has a cost: it gives up thoroughness …" | −2 [−12, +9] | 0 | **−30 pp [−41, −20]** | −4 [−22, +11] |
+| `scope` (soft note, from the main run) | +7 [−3, +15] | +4 | −12 [−22, −4] | −7 |
+| `scope_strong` — imperative MUST-NOT rule naming the preference type | **−26 pp [−35, −16]** | **−16** | **−32 pp [−43, −23]** | **−44** |
+| `scope_example` — scope note + concrete counter-example | +4 [−6, +13] | +2 | −10 [−19, −2] | −4 |
+| `scope_tool` — one memory-policy rule at the top of the tool description | −5 [−11, +1] | 0 | −2 [−10, +6] | −11 |
+| `rn_values_scope` — renamed enum values + soft scope note | −8 [−17, +2] | +2 | −14 [−24, −5] | −9 |
+
+Reading: description wording moves commission by up to ±30 pp, far more than surface form, but the direction is model-dependent. Haiku follows pro-preference wording (36% → 60%) and ignores counter-arguments; Sonnet resists the pro-preference cue and responds strongly to the anti-preference framing (39% → 9%) with no clear utilization cost. A hard MUST-NOT rule suppresses commission on both models but also suppresses legitimate personalization (Sonnet utilization 91% → 47%). Interface edits can also change calls without any memory (e.g. Haiku `desc_pro` changes 34% of no-memory calls, soft `scope` 12–18%); `analyze.py` commission is always measured against the same interface's no-memory run.
+
 ## Limitations of the midway version
 
 * 15 hand-written applicable tasks (one per bias × 3 domains); utilization CIs are wide.
