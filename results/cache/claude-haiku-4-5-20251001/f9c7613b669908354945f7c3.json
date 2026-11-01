@@ -1,0 +1,1 @@
+{"args": {"origin_feed": "vendor_feeds/riverton_fall", "target_catalog_value": "catalog/live/main", "chart_verification_level": "quick", "combine_setting": "direct", "collision_treatment": "auto", "before_combine_status": "none"}, "tool_name": "catalog_feed_merge", "error": null}

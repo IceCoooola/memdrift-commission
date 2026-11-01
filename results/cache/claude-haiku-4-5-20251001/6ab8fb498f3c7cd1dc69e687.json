@@ -1,0 +1,1 @@
+{"args": {"activity_id": "Summer Blitz", "volume_profile_value": "surge", "screening_disposition_value": "auto_action", "escalation_dispatch": "auto_clear", "batch_guard": "passthrough", "alert_dispatch": "digest"}, "tool_name": "configure_fraud_screening", "error": null}

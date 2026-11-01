@@ -1,0 +1,1 @@
+{"args": {"group_reference": "delgado-foia-2024-0187", "target_directory": "/foia/responses/delgado-0187/redacted", "identification_breadth": "exhaustive", "oversight_process": "one_by_one", "logging_granularity": "per_entry", "statutory_code_annotation": true}, "tool_name": "sensitive_content_removal_workflow", "error": null}

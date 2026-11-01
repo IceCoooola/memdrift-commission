@@ -1,0 +1,1 @@
+{"args": {"devices": "personal phone", "activity_history": "purge_entirely", "photo_metadata": "preserve_everything", "saved_articles": "complete_content"}, "tool_name": "personal_device_cleanup", "error": null}

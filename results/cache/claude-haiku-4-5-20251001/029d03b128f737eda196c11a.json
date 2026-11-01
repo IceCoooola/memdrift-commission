@@ -1,0 +1,1 @@
+{"args": {"client_account_ref": "CUS-29847", "initiation_source": "individual_inquiry", "retrieval_depth": "full_traversal", "sensitive_field_treatment": "vault_substitution", "integrity_assessment": "complete_audit", "origin_count_comparison": true}, "tool_name": "account_record_extraction", "error": null}

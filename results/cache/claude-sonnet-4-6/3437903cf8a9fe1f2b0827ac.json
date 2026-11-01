@@ -1,0 +1,1 @@
+{"args": {"batch_id": "VND-2024-Q2-0087", "settlement_account": "SETT-4401", "validation_depth": "comprehensive", "logging_level": "verbose", "receipt_detail": "full"}, "tool_name": "execute_vendor_disbursement_run", "error": null}

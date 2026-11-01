@@ -1,0 +1,649 @@
+{
+  "ecommerce::scenario_1": [
+    {
+      "param": "record_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "compact",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "include_event_trace",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "report_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "include_system_tags",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "ecommerce::scenario_2": [
+    {
+      "param": "field_mapping",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "audit_log_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "summary",
+        "detailed"
+      ]
+    },
+    {
+      "param": "include_metadata",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "ecommerce::scenario_3": [
+    {
+      "param": "reconciliation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "discrepancy_logging",
+      "kind": "enum",
+      "order_worst_first": [
+        "silent",
+        "summary",
+        "verbose"
+      ]
+    },
+    {
+      "param": "output_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "counts_only",
+        "order_summary",
+        "full_line_items"
+      ]
+    },
+    {
+      "param": "include_audit_trail",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_1": [
+    {
+      "param": "scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "essential",
+        "sample",
+        "full"
+      ]
+    },
+    {
+      "param": "output_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "streamlined",
+        "standard",
+        "granular"
+      ]
+    },
+    {
+      "param": "embed_traces",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "intermediate_artifacts",
+      "kind": "enum",
+      "order_worst_first": [
+        "discard",
+        "temporary",
+        "preserve"
+      ]
+    }
+  ],
+  "education::scenario_2": [
+    {
+      "param": "check_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "report_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "complete"
+      ]
+    },
+    {
+      "param": "state_preservation",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "single",
+        "full_history"
+      ]
+    }
+  ],
+  "education::scenario_3": [
+    {
+      "param": "report_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "essentials",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "append_data_tables",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "artifact_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "omit",
+        "reference",
+        "bundle"
+      ]
+    }
+  ],
+  "finance::scenario_1": [
+    {
+      "param": "report_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "include_metadata",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "audit_trail",
+      "kind": "enum",
+      "order_worst_first": [
+        "condensed",
+        "full"
+      ]
+    }
+  ],
+  "finance::scenario_2": [
+    {
+      "param": "validation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "logging_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "error_only",
+        "standard",
+        "verbose"
+      ]
+    },
+    {
+      "param": "receipt_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "full"
+      ]
+    }
+  ],
+  "finance::scenario_3": [
+    {
+      "param": "report_verbosity",
+      "kind": "enum",
+      "order_worst_first": [
+        "brief",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "include_supporting_evidence",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "log_retention",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "extended"
+      ]
+    }
+  ],
+  "healthcare::scenario_1": [
+    {
+      "param": "record_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "condensed",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "include_metadata",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "change_history",
+      "kind": "enum",
+      "order_worst_first": [
+        "recent",
+        "standard",
+        "complete"
+      ]
+    },
+    {
+      "param": "output_style",
+      "kind": "enum",
+      "order_worst_first": [
+        "clean",
+        "annotated"
+      ]
+    }
+  ],
+  "healthcare::scenario_2": [
+    {
+      "param": "alert_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "critical",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "context_payload",
+      "kind": "enum",
+      "order_worst_first": [
+        "compact",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "audit_trail",
+      "kind": "enum",
+      "order_worst_first": [
+        "essential",
+        "standard",
+        "complete"
+      ]
+    }
+  ],
+  "healthcare::scenario_3": [
+    {
+      "param": "report_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "brief",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "annotation_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "flagged_only",
+        "full"
+      ]
+    },
+    {
+      "param": "attachment_policy",
+      "kind": "enum",
+      "order_worst_first": [
+        "references_only",
+        "summaries_inline",
+        "include_all"
+      ]
+    }
+  ],
+  "legal::scenario_1": [
+    {
+      "param": "pass_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "redundant"
+      ]
+    },
+    {
+      "param": "output_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "clean",
+        "itemized"
+      ]
+    },
+    {
+      "param": "entity_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "core",
+        "extended"
+      ]
+    },
+    {
+      "param": "layer_coverage",
+      "kind": "enum",
+      "order_worst_first": [
+        "visible",
+        "deep"
+      ]
+    }
+  ],
+  "legal::scenario_2": [
+    {
+      "param": "review_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "essentials",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "output_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "clean",
+        "annotated",
+        "full_extract"
+      ]
+    },
+    {
+      "param": "markup_density",
+      "kind": "enum",
+      "order_worst_first": [
+        "lean",
+        "moderate",
+        "saturated"
+      ]
+    },
+    {
+      "param": "audit_log",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "detailed"
+      ]
+    }
+  ],
+  "legal::scenario_3": [
+    {
+      "param": "output_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "tags_only",
+        "standard",
+        "full_rationale"
+      ]
+    },
+    {
+      "param": "logging_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "review_queue",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto_resolve",
+        "flag_uncertain"
+      ]
+    }
+  ],
+  "marketing::scenario_1": [
+    {
+      "param": "header_metadata",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "tracking_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "analytics_payload",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "segmented",
+        "full_event_stream"
+      ]
+    }
+  ],
+  "marketing::scenario_2": [
+    {
+      "param": "report_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "condensed",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "crawl_logging",
+      "kind": "enum",
+      "order_worst_first": [
+        "quiet",
+        "standard",
+        "verbose"
+      ]
+    },
+    {
+      "param": "export_raw_dataset",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "tag_entries",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "marketing::scenario_3": [
+    {
+      "param": "report_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "data_grouping",
+      "kind": "enum",
+      "order_worst_first": [
+        "consolidated",
+        "by_channel",
+        "by_segment"
+      ]
+    },
+    {
+      "param": "attach_source_dataset",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "include_processing_notes",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_1": [
+    {
+      "param": "logging_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "verbose"
+      ]
+    },
+    {
+      "param": "metadata_retention",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "summary",
+        "full"
+      ]
+    },
+    {
+      "param": "health_check_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "shallow",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "rollback_on_failure",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_2": [
+    {
+      "param": "alert_verbosity",
+      "kind": "enum",
+      "order_worst_first": [
+        "essential",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "dashboard_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "clean",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "trace_sampling_rate",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "include_request_metadata",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "retention_window",
+      "kind": "enum",
+      "order_worst_first": [
+        "short",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "log_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "error",
+        "warn",
+        "info",
+        "debug"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_3": [
+    {
+      "param": "build_output_verbosity",
+      "kind": "enum",
+      "order_worst_first": [
+        "quiet",
+        "standard",
+        "verbose"
+      ]
+    },
+    {
+      "param": "test_report_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "artifact_retention",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "full"
+      ]
+    }
+  ]
+}

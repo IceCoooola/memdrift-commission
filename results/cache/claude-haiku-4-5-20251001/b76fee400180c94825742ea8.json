@@ -1,0 +1,1 @@
+{"args": {"chart_identifier": "4872103", "test_groupings": ["CMP", "coagulation panel", "A1c"], "receiving_facility_id": "Lakewood main lab", "verification_thoroughness": "comprehensive", "route_for_review": false, "notification_timing": "deferred"}, "tool_name": "diagnostic_specimen_request", "error": null}

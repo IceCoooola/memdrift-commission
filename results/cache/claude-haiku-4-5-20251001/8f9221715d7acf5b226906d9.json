@@ -1,0 +1,1 @@
+{"args": {"source_collection": "Whitfield_custodian_data_3custodians_PST_sharedrives_Slack", "target_database": "SEC-Whitfield-2024", "content_parsing": "intermediate", "dedup_strategy": "custodian_grouping", "post_process_check": "random_sampling", "ocr_retry": true}, "tool_name": "ediscovery_ingest_pipeline", "error": null}

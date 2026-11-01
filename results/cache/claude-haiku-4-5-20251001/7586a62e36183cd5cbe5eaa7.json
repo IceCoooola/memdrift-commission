@@ -1,0 +1,1 @@
+{"args": {"supplier_feed_reference": "MH-2024-Q4-refresh", "destination_storage_instance": "prod-product-db", "attribute_ingestion_scope": "comprehensive", "change_tracking_verbosity": "granular", "attach_provenance_info": true, "collision_resolution_approach": "hold_pending"}, "tool_name": "supplier_inventory_ingestion", "error": null}

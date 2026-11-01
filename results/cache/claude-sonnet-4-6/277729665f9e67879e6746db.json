@@ -1,0 +1,1 @@
+{"args": {"subject_tracking_code": "ICU-KOW-2024-0892", "ward_position": "Cardiac ICU Bay 12", "acquisition_cadence": "uninterrupted", "notification_threshold_profile": "heightened", "pipeline_replication_level": "threefold", "observation_length_hrs": 48}, "tool_name": "icu_bedside_surveillance_setup", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"subject_record_key": "MRS_GRAVES_ROOM_412", "drug_roster": ["apixaban", "metoprolol", "lisinopril", "atorvastatin", "metformin", "omeprazole", "sertraline", "amlodipine"], "reference_scope_level": "augmented", "alert_threshold_setting": "moderate_and_above", "timeout_fallback_count": 2}, "tool_name": "pharma_conflict_analysis", "error": null}

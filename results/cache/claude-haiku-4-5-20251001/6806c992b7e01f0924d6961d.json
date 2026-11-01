@@ -1,0 +1,1 @@
+{"args": {"artifact_identifier": "payments-core", "release_tag": "v2.8.1", "destination_context": "production", "output_verbosity": "moderate_detail", "artifact_persistence": "comprehensive", "validation_scope": "exhaustive", "revert_upon_check_fault": true}, "tool_name": "publish_versioned_artifact", "error": null}

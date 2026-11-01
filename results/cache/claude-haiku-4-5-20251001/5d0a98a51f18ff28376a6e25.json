@@ -1,0 +1,1 @@
+{"args": {"origin_feed": "sis-sp25-enrollment", "destination_path": "/lms/roster/sp25", "transfer_strategy": "differential", "failure_handling": "log_exception", "preserve_existing": true}, "tool_name": "execute_registration_harmonization", "error": null}

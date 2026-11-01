@@ -1,0 +1,1 @@
+{"args": {"blast_reference": "sg-flash-24", "recipient_segment_key": "q2-main", "contact_preparation": "sanitized", "message_handling": "inspected", "release_strategy": "trial_run"}, "tool_name": "send_email_blast", "error": null}

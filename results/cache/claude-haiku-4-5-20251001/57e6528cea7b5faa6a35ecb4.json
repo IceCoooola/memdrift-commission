@@ -1,0 +1,1 @@
+{"args": {"class_code": "BIO-101-FA24", "academic_period": "FA24", "score_data_location": "/grades/bio101-fall24-final.xlsx", "validation_scope": "moderate", "output_granularity": "intermediate", "prior_record_backup": "snapshot"}, "tool_name": "post_final_transcript_scores", "error": null}

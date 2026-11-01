@@ -1,0 +1,1 @@
+{"args": {"timeframe_identifier": "Q3-2024", "marketing_sources": ["paid", "organic", "email"], "output_depth": "condensed", "aggregation_structure": "unified_totals", "append_raw_query_file": false, "add_lineage_metadata": true}, "tool_name": "produce_periodic_audience_summary", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"destination_value": "Denver", "luggage": "carry_on_only", "ticket_cabin": "basic_economy", "local_transit": "public_transit"}, "tool_name": "book_personal_trip", "error": null}

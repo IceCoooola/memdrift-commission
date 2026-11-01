@@ -1,0 +1,1 @@
+{"args": {"shop_reference_key": "EU-storefront", "date_window": "Q3-2024", "destination_directory": "/finance/reconciliation/EU-Q3", "data_breadth": "intermediate", "attach_activity_log": true, "output_structure": "granular", "attach_origin_annotations": true}, "tool_name": "cross_platform_invoice_alignment_dump", "error": null}

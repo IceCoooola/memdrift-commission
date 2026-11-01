@@ -1,0 +1,1 @@
+{"args": {"foia_case_number": "FOIA-2024-03187", "input_directory": "/incoming/foia-03187-raw", "target_directory": "/review/foia-03187-redacted", "analysis_thoroughness": "semantic_sweep", "confirmation_passes": 2, "audit_verbosity": "intermediate", "preserve_interim_artifacts": false}, "tool_name": "run_disclosure_blackout_pipeline", "error": null}

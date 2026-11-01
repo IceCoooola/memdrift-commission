@@ -1,0 +1,1 @@
+{"args": {"batch_id_value": "hcp-q3-interco-2024", "target_ledger_value": "/ledgers/consolidated/q3-final", "verification_grade": "comprehensive", "retry_attempts_value": 3, "audit_trail_value": "standard", "safety_copy_checkpoint": true}, "tool_name": "process_batch_transactions", "error": null}

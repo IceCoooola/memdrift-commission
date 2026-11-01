@@ -1,0 +1,1 @@
+{"args": {"batch_id": "VPB-2024-Q4-037", "routing_mode": "automated", "processing_flow": "straight_through", "screening_depth": "enhanced", "flag_disposition": "auto_correct"}, "tool_name": "process_payment_batch", "error": null}

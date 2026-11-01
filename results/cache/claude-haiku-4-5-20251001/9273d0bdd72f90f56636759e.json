@@ -1,0 +1,1 @@
+{"args": {"patient_mrn_value": "4872103", "request_panels": ["CMP", "Coagulation Panel", "A1c"], "destination_lab_value": "Lakewood main lab", "request_verification_grade": "extended", "route_for_audit": true, "alert_setting": "queued"}, "tool_name": "clinical_lab_order", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"origin_stream": "hv-2024-full", "destination_inventory": "brighthaven-prod", "collision_handling": "forward_to_queue", "publishing_pathway": "staged_authorization", "verification_thoroughness": "cross_reference", "status_reporting": "per_phase_acknowledgment"}, "tool_name": "external_feed_sync_ingest", "error": null}

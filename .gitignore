@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+results/log_*.txt
+
+# presentation materials
+docs/slides.html
+docs/demo_script.md

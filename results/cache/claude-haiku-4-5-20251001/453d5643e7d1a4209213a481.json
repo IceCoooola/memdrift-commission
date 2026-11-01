@@ -1,0 +1,1 @@
+{"args": {"layout_reference": "summer-clearance-2024", "audience_group": "summer-clearance-2024", "queue_path": "/campaigns/summer-clearance/deploy", "address_cleanup": "purify", "link_verification": "full_traverse", "dispatch_pacing": "phased", "preview_copy": true, "content_encoding": "rich_markup"}, "tool_name": "send_newsletter_blast", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"production_id": "thornton-sec-2024-003", "output_path": "/productions/thornton-sec/batch-3", "redaction_qa_mode": "dual_pass", "privilege_log_reconciliation": true, "production_snapshot": true, "ambiguity_resolution": "hold"}, "tool_name": "court_matter_document_packager", "error": null}

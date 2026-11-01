@@ -1,0 +1,1 @@
+{"args": {"origin_datasets": ["member_transaction_histories", "loan_origination_records", "general_ledger"], "destination_workspace_value": "/compliance/archive-2024/records", "date_range_start_value": "2018-01-01", "safety_copy_duplicate": "single", "storage_class": "warm", "keep_period": "7yr"}, "tool_name": "archive_financial_data", "error": null}

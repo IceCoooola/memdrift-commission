@@ -1,0 +1,1 @@
+{"args": {"support_id": "payments-core", "version_value": "v2.8.1", "target_environment_value": "production", "log_grade": "verbose", "properties_keep": "full", "liveness_verification_level": "deep", "revert_service_failure": true}, "tool_name": "deploy_service", "error": null}

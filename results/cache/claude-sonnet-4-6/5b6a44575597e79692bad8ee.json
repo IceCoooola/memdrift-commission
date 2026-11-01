@@ -1,0 +1,1 @@
+{"args": {"requirement_document_ref": "cs-2025-revmap", "student_population_selector": "CS majors", "results_destination_path": "/registrar/degree-audits/cs", "approval_workflow_type": "execute_immediately", "downstream_distribution_strategy": "simultaneous_push", "changelog_granularity": "per_entry_summary"}, "tool_name": "cohort_academic_requirement_sync", "error": null}

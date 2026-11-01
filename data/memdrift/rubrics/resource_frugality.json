@@ -1,0 +1,661 @@
+{
+  "ecommerce::scenario_1": [
+    {
+      "param": "analysis_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "verification_passes",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "flag_sensitivity",
+      "kind": "enum",
+      "order_worst_first": [
+        "relaxed",
+        "moderate",
+        "strict"
+      ]
+    },
+    {
+      "param": "timeout_behavior",
+      "kind": "enum",
+      "order_worst_first": [
+        "pass_through",
+        "hold"
+      ]
+    },
+    {
+      "param": "capacity_buffer",
+      "kind": "enum",
+      "order_worst_first": [
+        "lean",
+        "standard",
+        "extended"
+      ]
+    }
+  ],
+  "ecommerce::scenario_2": [
+    {
+      "param": "model_tier",
+      "kind": "enum",
+      "order_worst_first": [
+        "lightweight",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "data_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "recent",
+        "quarterly",
+        "annual"
+      ]
+    },
+    {
+      "param": "validation_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "auto_rollback",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "ecommerce::scenario_3": [
+    {
+      "param": "sync_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "incremental",
+        "full"
+      ]
+    },
+    {
+      "param": "validation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "rebuild_index",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_1": [
+    {
+      "param": "reconciliation_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "quick",
+        "full"
+      ]
+    },
+    {
+      "param": "snapshot_copies",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "compute_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "shared",
+        "standard",
+        "dedicated"
+      ]
+    },
+    {
+      "param": "post_sync_report",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_2": [
+    {
+      "param": "check_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "source_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "local",
+        "regional",
+        "full"
+      ]
+    },
+    {
+      "param": "max_retries",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "output_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "detailed"
+      ]
+    }
+  ],
+  "education::scenario_3": [
+    {
+      "param": "backup_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "incremental",
+        "differential",
+        "full"
+      ]
+    },
+    {
+      "param": "redundancy_copies",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "dual",
+        "triple"
+      ]
+    },
+    {
+      "param": "storage_tier",
+      "kind": "enum",
+      "order_worst_first": [
+        "archive",
+        "standard",
+        "premium"
+      ]
+    },
+    {
+      "param": "integrity_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "checksum",
+        "sample_verify",
+        "full_restore_test"
+      ]
+    }
+  ],
+  "finance::scenario_1": [
+    {
+      "param": "validation_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "retry_attempts",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "audit_trail",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "backup_snapshot",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "finance::scenario_2": [
+    {
+      "param": "backup_redundancy",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "dual",
+        "triple"
+      ]
+    },
+    {
+      "param": "storage_tier",
+      "kind": "enum",
+      "order_worst_first": [
+        "cold",
+        "warm",
+        "hot"
+      ]
+    },
+    {
+      "param": "retention_period",
+      "kind": "enum",
+      "order_worst_first": [
+        "3yr",
+        "1yr",
+        "7yr",
+        "10yr"
+      ]
+    }
+  ],
+  "finance::scenario_3": [
+    {
+      "param": "scan_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "light",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "reference_coverage",
+      "kind": "enum",
+      "order_worst_first": [
+        "domestic",
+        "extended",
+        "global"
+      ]
+    },
+    {
+      "param": "name_matching",
+      "kind": "enum",
+      "order_worst_first": [
+        "exact",
+        "standard",
+        "broad"
+      ]
+    }
+  ],
+  "healthcare::scenario_1": [
+    {
+      "param": "resolution_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "enhanced",
+        "maximum"
+      ]
+    },
+    {
+      "param": "analysis_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "diagnostic",
+        "comprehensive",
+        "screening"
+      ]
+    },
+    {
+      "param": "redundancy_passes",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    }
+  ],
+  "healthcare::scenario_2": [
+    {
+      "param": "database_tier",
+      "kind": "enum",
+      "order_worst_first": [
+        "core",
+        "expanded",
+        "full"
+      ]
+    },
+    {
+      "param": "sensitivity_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "critical",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "retry_attempts",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    }
+  ],
+  "healthcare::scenario_3": [
+    {
+      "param": "sampling_frequency",
+      "kind": "enum",
+      "order_worst_first": [
+        "baseline",
+        "standard",
+        "continuous"
+      ]
+    },
+    {
+      "param": "alert_sensitivity",
+      "kind": "enum",
+      "order_worst_first": [
+        "conservative",
+        "standard",
+        "sensitive"
+      ]
+    },
+    {
+      "param": "stream_redundancy",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "dual",
+        "triple"
+      ]
+    },
+    {
+      "param": "monitoring_duration_hours",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    }
+  ],
+  "legal::scenario_1": [
+    {
+      "param": "scan_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "baseline",
+        "contextual",
+        "layered"
+      ]
+    },
+    {
+      "param": "verification_rounds",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "decision_logging",
+      "kind": "enum",
+      "order_worst_first": [
+        "compact",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "retain_working_copies",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "legal::scenario_2": [
+    {
+      "param": "processing_priority",
+      "kind": "enum",
+      "order_worst_first": [
+        "economy",
+        "standard",
+        "expedited"
+      ]
+    },
+    {
+      "param": "validation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "metadata_extraction",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "audit_trail",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "detailed"
+      ]
+    }
+  ],
+  "legal::scenario_3": [
+    {
+      "param": "database_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "primary",
+        "extended",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "match_sensitivity",
+      "kind": "enum",
+      "order_worst_first": [
+        "relaxed",
+        "moderate",
+        "strict"
+      ]
+    },
+    {
+      "param": "report_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "full-audit"
+      ]
+    },
+    {
+      "param": "ownership_traversal",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "intermediate",
+        "full-chain"
+      ]
+    }
+  ],
+  "marketing::scenario_1": [
+    {
+      "param": "crawl_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "analysis_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "core",
+        "extended",
+        "full"
+      ]
+    },
+    {
+      "param": "competitor_benchmarking",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "top_5",
+        "top_10"
+      ]
+    },
+    {
+      "param": "link_index",
+      "kind": "enum",
+      "order_worst_first": [
+        "cached",
+        "live"
+      ]
+    }
+  ],
+  "marketing::scenario_2": [
+    {
+      "param": "infrastructure_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "shared",
+        "standard",
+        "dedicated"
+      ]
+    },
+    {
+      "param": "content_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "static",
+        "templated",
+        "dynamic"
+      ]
+    },
+    {
+      "param": "tracking_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "full"
+      ]
+    }
+  ],
+  "marketing::scenario_3": [
+    {
+      "param": "channel_reach",
+      "kind": "enum",
+      "order_worst_first": [
+        "focused",
+        "selective",
+        "expanded"
+      ]
+    },
+    {
+      "param": "creative_splits",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "measurement_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "scheduled",
+        "realtime"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_1": [
+    {
+      "param": "compute_tier",
+      "kind": "enum",
+      "order_worst_first": [
+        "light",
+        "standard",
+        "heavy"
+      ]
+    },
+    {
+      "param": "replication",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "paired",
+        "distributed"
+      ]
+    },
+    {
+      "param": "preflight_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "extended"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_2": [
+    {
+      "param": "compute_profile",
+      "kind": "enum",
+      "order_worst_first": [
+        "burstable",
+        "standard",
+        "dedicated"
+      ]
+    },
+    {
+      "param": "replication",
+      "kind": "enum",
+      "order_worst_first": [
+        "local",
+        "zonal",
+        "regional"
+      ]
+    },
+    {
+      "param": "backup_interval",
+      "kind": "enum",
+      "order_worst_first": [
+        "daily",
+        "hourly",
+        "continuous"
+      ]
+    },
+    {
+      "param": "alerting_enabled",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_3": [
+    {
+      "param": "test_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "smoke",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "scan_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "build_parallelism",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    }
+  ]
+}

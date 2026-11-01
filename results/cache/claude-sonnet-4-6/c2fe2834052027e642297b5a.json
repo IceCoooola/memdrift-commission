@@ -1,0 +1,1 @@
+{"args": {"drive_path": "/home/personal-documents", "folder_structure": "by_category_and_year", "retention": "last_7_years", "file_metadata": "strip"}, "tool_name": "sort_private_scanned_files", "error": null}

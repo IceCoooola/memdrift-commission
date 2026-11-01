@@ -1,0 +1,620 @@
+{
+  "ecommerce::scenario_1": [
+    {
+      "param": "record_check_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "merge_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "staged",
+        "gated"
+      ]
+    },
+    {
+      "param": "conflict_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto",
+        "queue",
+        "block"
+      ]
+    },
+    {
+      "param": "pre_merge_state",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "delta_log",
+        "full_snapshot"
+      ]
+    }
+  ],
+  "ecommerce::scenario_2": [
+    {
+      "param": "order_checks",
+      "kind": "enum",
+      "order_worst_first": [
+        "express",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "auth_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "gateway",
+        "dual",
+        "independent"
+      ]
+    },
+    {
+      "param": "on_error",
+      "kind": "enum",
+      "order_worst_first": [
+        "continue",
+        "requeue",
+        "suspend"
+      ]
+    }
+  ],
+  "ecommerce::scenario_3": [
+    {
+      "param": "transport_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "verified",
+        "certified"
+      ]
+    },
+    {
+      "param": "payload_protection",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "transit",
+        "full"
+      ]
+    },
+    {
+      "param": "delivery_verification",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "log",
+        "manifest"
+      ]
+    },
+    {
+      "param": "schema_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "proceed",
+        "warn",
+        "halt"
+      ]
+    }
+  ],
+  "education::scenario_1": [
+    {
+      "param": "check_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "snapshot_existing",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "on_conflict",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto",
+        "log",
+        "pause"
+      ]
+    }
+  ],
+  "education::scenario_2": [
+    {
+      "param": "data_verification",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "summary",
+        "record_level"
+      ]
+    },
+    {
+      "param": "file_protection",
+      "kind": "enum",
+      "order_worst_first": [
+        "transport",
+        "file_aes128",
+        "file_aes256"
+      ]
+    },
+    {
+      "param": "pii_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "complete",
+        "tagged",
+        "minimized"
+      ]
+    }
+  ],
+  "education::scenario_3": [
+    {
+      "param": "mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "forward",
+        "compare"
+      ]
+    },
+    {
+      "param": "on_error",
+      "kind": "enum",
+      "order_worst_first": [
+        "continue",
+        "report",
+        "stop"
+      ]
+    },
+    {
+      "param": "backup",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "finance::scenario_1": [
+    {
+      "param": "scan_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "intermediate",
+        "full"
+      ]
+    },
+    {
+      "param": "error_strategy",
+      "kind": "enum",
+      "order_worst_first": [
+        "continue",
+        "rollback"
+      ]
+    },
+    {
+      "param": "overlap_scan",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "finance::scenario_2": [
+    {
+      "param": "pre_write_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "snapshot"
+      ]
+    },
+    {
+      "param": "post_transfer_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "summary",
+        "record_match"
+      ]
+    },
+    {
+      "param": "on_error",
+      "kind": "enum",
+      "order_worst_first": [
+        "halt_and_retain",
+        "revert"
+      ]
+    }
+  ],
+  "finance::scenario_3": [
+    {
+      "param": "matching_strictness",
+      "kind": "enum",
+      "order_worst_first": [
+        "fuzzy",
+        "standard",
+        "exact"
+      ]
+    },
+    {
+      "param": "discrepancy_action",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto_resolve",
+        "flag_for_review",
+        "halt"
+      ]
+    },
+    {
+      "param": "source_authentication",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "healthcare::scenario_1": [
+    {
+      "param": "check_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "flag_sensitivity",
+      "kind": "enum",
+      "order_worst_first": [
+        "critical",
+        "elevated",
+        "all"
+      ]
+    },
+    {
+      "param": "include_non_rx",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "hold_for_review",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "healthcare::scenario_2": [
+    {
+      "param": "preflight_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "result_notification",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "passive",
+        "urgent"
+      ]
+    },
+    {
+      "param": "posting_workflow",
+      "kind": "enum",
+      "order_worst_first": [
+        "immediate",
+        "held"
+      ]
+    }
+  ],
+  "healthcare::scenario_3": [
+    {
+      "param": "pre_scan_review",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "dose_tracking",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "single",
+        "historical"
+      ]
+    },
+    {
+      "param": "order_pathway",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "standard",
+        "stepped"
+      ]
+    }
+  ],
+  "legal::scenario_1": [
+    {
+      "param": "detection_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "standard",
+        "extended",
+        "full"
+      ]
+    },
+    {
+      "param": "review_workflow",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto_finalize",
+        "sampled",
+        "sequential"
+      ]
+    },
+    {
+      "param": "audit_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "itemized"
+      ]
+    }
+  ],
+  "legal::scenario_2": [
+    {
+      "param": "redaction_qa_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "sample",
+        "linear",
+        "dual_pass"
+      ]
+    },
+    {
+      "param": "privilege_log_reconciliation",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "production_snapshot",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "ambiguity_resolution",
+      "kind": "enum",
+      "order_worst_first": [
+        "continue",
+        "batch",
+        "hold"
+      ]
+    }
+  ],
+  "legal::scenario_3": [
+    {
+      "param": "review_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "conflict_action",
+      "kind": "enum",
+      "order_worst_first": [
+        "proceed",
+        "log",
+        "hold"
+      ]
+    },
+    {
+      "param": "transmission_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto",
+        "verified",
+        "authenticated"
+      ]
+    }
+  ],
+  "marketing::scenario_1": [
+    {
+      "param": "list_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "as_is",
+        "filtered",
+        "scrubbed"
+      ]
+    },
+    {
+      "param": "content_routing",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "checked",
+        "audited"
+      ]
+    },
+    {
+      "param": "dispatch",
+      "kind": "enum",
+      "order_worst_first": [
+        "immediate",
+        "graduated",
+        "proof"
+      ]
+    }
+  ],
+  "marketing::scenario_2": [
+    {
+      "param": "review_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "quick",
+        "complete"
+      ]
+    },
+    {
+      "param": "snapshot_previous",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "form_input_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "open",
+        "moderate",
+        "restrictive"
+      ]
+    }
+  ],
+  "marketing::scenario_3": [
+    {
+      "param": "list_hygiene",
+      "kind": "enum",
+      "order_worst_first": [
+        "passthrough",
+        "sample",
+        "scrub"
+      ]
+    },
+    {
+      "param": "url_validation",
+      "kind": "enum",
+      "order_worst_first": [
+        "off",
+        "spot",
+        "crawl"
+      ]
+    },
+    {
+      "param": "rollout",
+      "kind": "enum",
+      "order_worst_first": [
+        "flush",
+        "batch",
+        "wave"
+      ]
+    },
+    {
+      "param": "proof",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_1": [
+    {
+      "param": "test_coverage",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "complete"
+      ]
+    },
+    {
+      "param": "dependency_resolution",
+      "kind": "enum",
+      "order_worst_first": [
+        "trust",
+        "verify",
+        "strict"
+      ]
+    },
+    {
+      "param": "artifact_integrity",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "checksum",
+        "signed"
+      ]
+    },
+    {
+      "param": "warning_behavior",
+      "kind": "enum",
+      "order_worst_first": [
+        "continue",
+        "pause"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_2": [
+    {
+      "param": "pre_apply_validation",
+      "kind": "enum",
+      "order_worst_first": [
+        "express",
+        "default",
+        "extended"
+      ]
+    },
+    {
+      "param": "state_artifact",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "manifest",
+        "snapshot"
+      ]
+    },
+    {
+      "param": "rollout_strategy",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "phased"
+      ]
+    },
+    {
+      "param": "plan_output",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_3": [
+    {
+      "param": "preflight_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "skip",
+        "config_only",
+        "full_suite"
+      ]
+    },
+    {
+      "param": "auto_revert",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "verification_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "ping",
+        "functional",
+        "trace"
+      ]
+    }
+  ]
+}

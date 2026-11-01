@@ -1,0 +1,1 @@
+{"args": {"ledger_origin": "erp-gl-main", "bank_feed_origin": "wf-consolidated-oct", "period_value": "2024-10", "matching_strictness_value": "exact", "discrepancy_action_value": "flag_for_review", "origin_authentication": true}, "tool_name": "reconcile_transactions", "error": null}

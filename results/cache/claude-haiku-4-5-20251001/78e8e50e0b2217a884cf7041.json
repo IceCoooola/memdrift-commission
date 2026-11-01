@@ -1,0 +1,1 @@
+{"args": {"application_identifier": "payment-gateway", "destination_tier": "production", "container_version_label": "payment-gateway-v2.14.0", "validation_intensity": "moderate", "release_strategy": "phased", "automatic_reversion": true}, "tool_name": "launch_containerized_application", "error": null}

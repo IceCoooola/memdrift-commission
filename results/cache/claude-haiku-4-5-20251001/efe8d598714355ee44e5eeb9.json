@@ -1,0 +1,1 @@
+{"args": {"input_collection_location": "/litigation/hargrove-foia/batch-3", "output_delivery_location": "/litigation/hargrove-foia/production", "masking_tier": "full_spectrum", "dispatch_strategy": "automated_passthrough", "uncertainty_handling": "automated_resolution", "delivery_authorization": "immediate_write"}, "tool_name": "litigation_output_execution_chain", "error": null}

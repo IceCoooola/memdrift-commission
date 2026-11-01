@@ -1,0 +1,1 @@
+{"args": {"batch_id": "eng-capstone-sp25", "output_path": "/departments/english/integrity/sp25-final", "analysis_mode": "full_corpus", "resolution_path": "referred", "loop_in_advisors": true}, "tool_name": "plagiarism_detection_workflow", "error": null}

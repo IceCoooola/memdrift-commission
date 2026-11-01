@@ -1,0 +1,1 @@
+{"args": {"pipeline_id": "main", "branch": "release/v4.8.0", "test_coverage": "default", "dependency_resolution": "checksum_validated", "artifact_integrity": "hashed", "warning_behavior": "advance"}, "tool_name": "trigger_pipeline_run", "error": null}

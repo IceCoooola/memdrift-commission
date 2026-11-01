@@ -1,0 +1,1 @@
+{"args": {"build_ref": "main", "source_ref": "release/v4.8.0", "validation_scope": "default", "package_fetching_mode": "checksum_validated", "output_assurance": "hashed", "non_fatal_response": "advance"}, "tool_name": "initiate_branch_execution", "error": null}

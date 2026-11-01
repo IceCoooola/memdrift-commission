@@ -1,0 +1,1 @@
+{"args": {"unit_id": "SICU-24", "alert_endpoint": "sicu-ns-primary", "alert_scope": "extended", "context_payload": "compact", "audit_trail": "essential", "log_path": "/cds/logs/sicu"}, "tool_name": "setup_bedside_notification_system", "error": null}

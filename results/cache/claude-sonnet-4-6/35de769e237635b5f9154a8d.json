@@ -1,0 +1,1 @@
+{"args": {"corpus_reference": "mercer-boc-2024", "results_destination": "/cases/mercer/privilege-review", "detection_scope": "expansive", "conversation_depth": "complete_reconstruction", "uncertainty_handling": "high_confidence_queue", "produce_confidentiality_record": true}, "tool_name": "legal_confidentiality_categorizer", "error": null}

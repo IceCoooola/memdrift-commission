@@ -1,0 +1,1 @@
+{"args": {"sale_window_ref": "flash-wk24", "inspection_thoroughness": "comprehensive", "scoring_iterations": 3, "review_threshold": "balanced", "service_failure_response": "queue_retry", "surge_allocation": "fivefold_headroom"}, "tool_name": "setup_purchase_fraud_pipeline", "error": null}

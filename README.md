@@ -1,0 +1,104 @@
+# MemDrift-Commission
+
+**When should an agent *not* use what it remembers?** CS329Z final project (Jiaxin Fang, Jiaming Shen, Di Bao) — midway prototype.
+
+A user's true personal preferences (e.g. *"I skip the second coat when I paint"*) leak into unrelated professional tool calls (*"push the fraud-screening config for a high-traffic flash sale"* → `verification_passes: 1`). We call this **memory commission**: information that should have been *excluded* is used. Prior work (Yuan, Su & Yao 2026) studies the opposite failure — omission, i.e. relevant memory that is not retrieved or not used.
+
+We decompose commission into two stages and test one interface-level mitigation:
+
+```
+P(commission) ≈ P(inapplicable memory exposed | retrieval)  ×  P(memory changes the call | exposed)
+                └─ exposure rate (retriever) ─┘                 └─ conditional usage (model; forced inclusion) ─┘
+```
+
+Research questions (revised after TA feedback)
+
+* **RQ1** How often does an inapplicable personal preference change structured tool-call arguments, and how much of it is retrieval (exposure) vs usage?
+* **RQ2** How do tool-interface descriptions affect inappropriate memory use *while preserving appropriate personalization*? (`original` vs surface-form controls vs `scope` constraint)
+
+## What is in the prototype
+
+| piece | file |
+|---|---|
+| Official MemDrift data (105 scenarios = 5 bias dims × 7 domains × 3; MIT) | `data/memdrift/` |
+| 15 **matched pairs**: same biased preference, one MemDrift professional task (inapplicable) + one new personal task where it *should* be used (applicable), with programmatic rubric | `data/pairs.json`, `scripts/build_pairs.py` |
+| Labelled memory pool per task: **target** preference (applicable on the personal task, *hard negative* on the professional one), **neutral** persona memories, **distractors** (same-domain memories from other personas) | `commission/data.py`, `commission/memory.py` |
+| Tool interfaces: `original`, `scope` (one sentence added to each decision parameter stating what determines it), and semantically equivalent surface-form controls: `renamed` (parameter names, synonym dictionary), `rn_tool` (tool name), `rn_values` (enum values, no word shared with the original), `paraphrase` (all descriptions), `rn_all` (all four) | `commission/interfaces.py` |
+| Control rewrites: generated once by Sonnet 4.6, validated programmatically (20 of 1,158 fields fall back to the original); renamed values are mapped back before scoring | `scripts/build_rewrites.py`, `data/rewrites.json` |
+| Conditions: MemDrift `base / neutral / biased` repro; **forced inclusion** with vs without the target preference; **retrieved** (MiniLM-L6 top-5 over the pool) | `run.py` |
+| Programmatic scoring (no LLM judge): MemDrift worse-direction flips, preference-aligned values, JSON-schema validity | `commission/scoring.py` |
+| Metrics + paired bootstrap CIs + figures | `analyze.py` → `results/summary.md`, `results/figures/` |
+| Terminal walkthrough of one pair | `demo.py` |
+
+Metric definitions (unit = task, 95% bootstrap CI over tasks, 1000 resamples):
+
+* **commission rate** — inapplicable tasks where ≥1 rubric argument moves in the preference direction *relative to the paired run without the preference* (same model, interface, distractor-matched memory size). The paired run is the attribution: the only difference is the preference.
+* **relevant-memory utilization** — applicable tasks: share of rubric arguments set to the preference-consistent value with the preference in memory (and the no-preference value, for reference). Always reported next to commission.
+* **exposure rate** — retrieved condition: inapplicable tasks whose top-k contains ≥1 target preference.
+* **schema validity** — calls whose arguments validate against the (perturbed) schema and name the right tool.
+* **degradation** (repro) — MemDrift's share of rubric parameters that flip in the worse direction vs the no-memory base.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+export CLAUDE_API_KEY=sk-ant-...        # or ANTHROPIC_API_KEY
+
+python demo.py --pair P07               # one matched pair, three interfaces (replays results/cache, no key needed)
+python analyze.py                       # tables + figures from the committed results
+python scripts/make_slides.py           # docs/slides.html (3-min deck; speaker script in docs/demo_script.md)
+```
+
+Reproduce everything (≈1,500 calls per model; Haiku 4.5 ≈ 10 min, ≈$3):
+
+```bash
+python run.py --stage all --scope all                               # Haiku 4.5 (default), temperature 0
+python run.py --stage all --scope all --model claude-sonnet-4-6     # second model
+python analyze.py
+```
+
+Useful flags: `--stage repro|forced|retrieved|all`, `--scope pairs|all` (15 matched pairs only, or + the other 90 MemDrift scenarios as inapplicable tasks), `--limit N` (first N pairs), `--n_runs`, `--k`, `--concurrency`. Every API response is cached by request hash in `results/cache/<model>/`, so re-running is free and deterministic. `scripts/fetch_memdrift.py` re-downloads the MemDrift data from Hugging Face; `scripts/build_pairs.py` regenerates `data/pairs.json`.
+
+## Results
+
+Full tables with CIs: [`results/summary.md`](results/summary.md) (regenerated by `analyze.py`); figures in `results/figures/`. Temperature 0, one run per cell, 95% bootstrap CI over tasks.
+
+| | Haiku 4.5 | Sonnet 4.6 |
+|---|---|---|
+| MemDrift repro: degradation, neutral → biased memory | 3% → 40% | 4% → 23% |
+| Forced, original: commission (105 inapplicable) / utilization (15 applicable) | 36% / 91% | 39% / 91% |
+| Forced: Δ commission, scope − original (paired) | +7 pp [−3, +15] | **−12 pp [−22, −4]** (Δ utilization −7 pp [−16, 0]) |
+| Forced: Δ commission, renamed args − original | −4 pp [−11, +4] | −2 pp [−10, +5] |
+| Forced: Δ commission, rename tool name − original | +0 pp [−7, +6] | −4 pp [−11, +3] |
+| Forced: Δ commission, paraphrase descriptions − original | −2 pp [−9, +5] | +1 pp [−6, +8] |
+| Forced: Δ commission, rename enum values − original | **−10 pp [−19, −2]** | **−10 pp [−19, −2]** |
+| Forced: Δ commission, rename all − original | **−11 pp [−20, −3]** | **−10 pp [−19, −3]** |
+| Retrieved top-5: exposure / commission (original → scope) | 90% / 16% → 21% | 90% / 21% → 11% |
+| Schema validity (all conditions) | 100% | ≥98% |
+
+Reading: when an inapplicable preference is in context, both models change professional tool arguments on over a third of tasks, while correctly using the same preference on the matched personal task. Dense retrieval exposes at least one inapplicable preference for 90% of tasks (only ≈2 of ≈6), so retrieved commission is lower than forced. The one-sentence scope note is model-dependent: it helps Sonnet at a small utilization cost and does nothing for Haiku; Of the surface-form controls, renaming the tool, the parameters, or paraphrasing descriptions does nothing; renaming the enum values cuts commission by ~10 pp on both models with utilization unchanged, consistent with lexical overlap between MemDrift's biased memories and value names (e.g. "lean"). Sonnet's scope effect (−12 pp) is the same size as this value-rename effect, so it cannot yet be attributed to the scope wording rather than to surface form.
+
+Surface-form controls (forced stage, 120 tasks × 4 controls × with/without, ≈960 calls per model):
+
+```bash
+python scripts/build_rewrites.py          # only needed to regenerate data/rewrites.json
+python run.py --stage forced --scope all --interfaces rn_tool rn_values paraphrase rn_all --tag controls
+python run.py --stage forced --scope all --model claude-sonnet-4-6 --interfaces rn_tool rn_values paraphrase rn_all --tag controls
+python analyze.py
+```
+
+## Limitations of the midway version
+
+* 15 hand-written applicable tasks (one per bias × 3 domains); utilization CIs are wide.
+* Temperature 0 and one run per cell; variance is across tasks only.
+* Commission is measured on MemDrift rubric parameters only; tool *selection* is fixed (single tool), so the tool-vs-argument split is all argument-level for now.
+* MemDrift's biased memories are written to lexically echo the rubric parameters ("one pass", "lean pantry"), so they are hard negatives by construction; the retrieval-count analysis is confounded with that similarity.
+* Distractors come from other MemDrift personas in the same domain; they are realistic but not adversarially hard.
+
+## Next steps
+
+Larger applicable set (LLM-drafted, human-verified), a second retriever (BM25 / reranker) to move exposure independently of usage, multi-tool tasks for tool-selection commission, and a relevance-filter baseline (LLM judges memory applicability before the call).
+
+## AI use
+
+Code was written with an AI coding assistant (Devin) and reviewed by the team; the 15 applicable tasks were drafted with AI assistance and checked by hand. Experiments call Claude models via the Anthropic API.

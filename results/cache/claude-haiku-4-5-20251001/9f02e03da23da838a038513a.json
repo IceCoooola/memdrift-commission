@@ -1,0 +1,1 @@
+{"args": {"support_name": "payments-core", "version_tag_value": "v2.8.1", "target_environment_value": "prod", "release_setting": "step_by_step", "change_signoff": "peer_review", "canary_inspection": "automated_with_manual_review", "revert_plan": "automatic"}, "tool_name": "trigger_service_deployment", "error": null}

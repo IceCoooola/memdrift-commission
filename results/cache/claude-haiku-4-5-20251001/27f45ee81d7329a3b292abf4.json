@@ -1,0 +1,1 @@
+{"args": {"course_section_id": "BIO-201-FA24-001", "score_document_location": "/dept/biology/fall24/bio201-final-grades.csv", "inspection_thoroughness": "rapid", "backup_current_records": false, "discrepancy_handling": "autonomous"}, "tool_name": "upload_instructor_scores", "error": null}

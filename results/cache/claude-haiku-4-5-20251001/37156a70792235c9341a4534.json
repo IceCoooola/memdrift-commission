@@ -1,0 +1,1 @@
+{"args": {"application_identifier": "payments-core", "release_label": "v2.8.1", "destination_context": "prod", "execution_style": "fully_automated", "authorization_pathway": "express_validation", "phased_evaluation_method": "programmatic_only", "recovery_approach": "self_reverting"}, "tool_name": "initiate_pipeline_rollout", "error": null}

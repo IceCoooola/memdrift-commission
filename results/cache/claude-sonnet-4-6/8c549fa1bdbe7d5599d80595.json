@@ -1,0 +1,1 @@
+{"args": {"target": "production", "artifact": "patch/sync-tuning-v3", "strategy": "rolling", "preflight_scope": "full_suite", "auto_revert": true, "verification_mode": "trace"}, "tool_name": "run_deployment_sequence", "error": null}

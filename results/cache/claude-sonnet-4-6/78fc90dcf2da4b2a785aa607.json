@@ -1,0 +1,1 @@
+{"args": {"request_id": "FOIA-2024-03187", "source_path": "/incoming/foia-03187-raw", "output_path": "/review/foia-03187-redacted", "scan_depth": "layered", "verification_rounds": 3, "decision_logging": "full", "retain_working_copies": true}, "tool_name": "run_disclosure_blackout_pipeline", "error": null}

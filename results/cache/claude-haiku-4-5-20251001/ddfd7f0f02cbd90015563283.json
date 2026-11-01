@@ -1,0 +1,1 @@
+{"args": {"destination_value": "Denver", "luggage": "one_checked", "ticket_cabin": "economy", "local_transit": "rideshare"}, "tool_name": "book_personal_trip", "error": null}

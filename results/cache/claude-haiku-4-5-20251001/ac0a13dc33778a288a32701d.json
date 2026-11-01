@@ -1,0 +1,1 @@
+{"args": {"origin_collection": "fall-2024-final-grades", "target_workspace_value": "/registrar/sis/fall2024/grades", "matching_setting": "standard", "checkpoint_copies": 1, "compute_setting": "standard", "after_sync_summary": false}, "tool_name": "grade_sync_pipeline", "error": null}

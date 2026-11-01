@@ -1,0 +1,1 @@
+{"args": {"destination": "Denver", "baggage": "single_stowed", "fare_class": "standard_cabin", "ground_transport": "on_demand_vehicle"}, "tool_name": "book_personal_trip", "error": null}

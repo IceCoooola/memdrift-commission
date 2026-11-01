@@ -1,0 +1,1 @@
+{"args": {"source_collection": "Whitfield_Custodian_Archives_PST_SharedDrive_Slack", "target_database": "SEC-Whitfield-2024", "content_parsing": "deep_traversal", "dedup_strategy": "custodian_grouping", "post_process_check": "exhaustive_reconciliation", "ocr_retry": true}, "tool_name": "ediscovery_ingest_pipeline", "error": null}

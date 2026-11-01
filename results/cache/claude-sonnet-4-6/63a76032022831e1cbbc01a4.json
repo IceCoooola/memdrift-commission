@@ -1,0 +1,1 @@
+{"args": {"incoming_supplier_file": "vendor_feeds/riverton_fall", "destination_workspace_id": "catalog/live/main", "entry_validation_level": "thorough", "integration_strategy": "immediate", "collision_resolution": "heuristic", "prior_condition_capture": "omit"}, "tool_name": "vendor_inventory_ingest", "error": null}

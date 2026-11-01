@@ -1,0 +1,1 @@
+{"args": {"raw_input_directory": "/assessments/spring-2025/raw", "results_folder": "/assessments/spring-2025/scored", "evaluation_approach": "conventional", "accuracy_check": "omit", "anomaly_detection": "disabled", "enrollment_matching": false}, "tool_name": "rubric_evaluation_processor", "error": null}

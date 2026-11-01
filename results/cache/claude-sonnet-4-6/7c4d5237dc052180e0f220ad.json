@@ -1,0 +1,1 @@
+{"args": {"configuration_identifier": "rec-model-v3.2-summer", "destination_node_group": "prod-rec-east", "release_approach": "full_cutover", "launch_checkpoint": "unrestricted", "monitoring_depth": "enhanced", "rollback_behavior": "permanent_finalization"}, "tool_name": "push_suggestion_engine_to_serving", "error": null}

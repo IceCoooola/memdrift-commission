@@ -1,0 +1,1 @@
+{"args": {"hospital_record_identifier": "4827-1190", "originating_ward": "4 South", "record_thoroughness_tier": "exhaustive", "rx_review_intensity": "exhaustive_matrix", "outpatient_appointment_handling": "booked_verified", "assemble_teaching_materials": true}, "tool_name": "execute_inpatient_release_pipeline", "error": null}

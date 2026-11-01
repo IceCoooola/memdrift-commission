@@ -1,0 +1,1 @@
+{"args": {"batch_id_value": "CL-2024-Q4-0087", "result_directory": "/compliance/screening/cl-batch-0087", "scan_setting": "deep", "reference_breadth": "global", "name_matching_value": "broad"}, "tool_name": "screen_entity_batch", "error": null}

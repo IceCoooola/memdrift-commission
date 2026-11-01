@@ -1,0 +1,1 @@
+{"args": {"source_path": "/legal/foia/henderson-batch", "output_path": "/legal/foia/henderson-redacted", "pass_mode": "redundant", "output_detail": "clean", "entity_scope": "extended", "layer_coverage": "deep"}, "tool_name": "exemption_marking_processor", "error": null}

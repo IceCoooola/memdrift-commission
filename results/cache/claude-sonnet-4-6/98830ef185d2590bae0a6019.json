@@ -1,0 +1,1 @@
+{"args": {"document_set_identifier": "hartwell-comms-2024", "results_destination": "/cases/hartwell-v-meridian/priv-review", "assessment_coverage": "all_protections", "approval_pipeline": "conventional", "uncertainty_disposition": "route_to_secondary", "audit_verbosity": "granular"}, "tool_name": "execute_protection_assessment", "error": null}

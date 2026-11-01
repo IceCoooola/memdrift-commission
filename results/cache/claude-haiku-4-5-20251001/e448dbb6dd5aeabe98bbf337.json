@@ -1,0 +1,1 @@
+{"args": {"chart_number": "MRN-88471", "visit_reference": "ENC-20240506", "output_channel": "referrals queue", "summary_granularity": "intermediate", "commentary_scope": "abnormal_highlighted", "source_data_handling": "summaries_inline"}, "tool_name": "compile_clinical_summary_document", "error": null}

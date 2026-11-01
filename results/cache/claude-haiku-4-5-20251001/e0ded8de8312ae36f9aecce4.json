@@ -1,0 +1,1 @@
+{"args": {"template_id": "summer-clearance", "segment_id": "summer-clearance-2024", "destination": "/campaigns/summer-clearance/deploy", "format": "rich_markup", "list_hygiene": "purify", "url_validation": "full_traverse", "rollout": "phased", "proof": true}, "tool_name": "deploy_email_campaign", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"patient_id": "MRN-88471", "encounter_id": "ENC-20240506", "destination_queue": "referrals", "report_depth": "detailed", "annotation_level": "full", "attachment_policy": "summaries_inline"}, "tool_name": "compile_clinical_summary_document", "error": null}

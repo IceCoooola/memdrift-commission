@@ -1,0 +1,1 @@
+{"args": {"source_ledger": "q3-interco-2024", "target_workspace": "consolidated-gl", "scan_mode": "exhaustive", "exception_handling": "analyst_queue", "trace_log": false}, "tool_name": "run_ledger_reconciliation", "error": null}

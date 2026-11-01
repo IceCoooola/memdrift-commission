@@ -1,0 +1,1 @@
+{"args": {"release_identifier": "v3.8", "destination_tier": "live", "phased_traffic_share": 10, "pre_release_check_depth": "exhaustive", "observation_duration_hrs": 24}, "tool_name": "serving_infra_release_push", "error": null}

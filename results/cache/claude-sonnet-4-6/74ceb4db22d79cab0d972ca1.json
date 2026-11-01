@@ -1,0 +1,1 @@
+{"args": {"chart_number": "PAT-08817", "drug_label": "Ciprofloxacin 500mg", "administration_frequency": "BID", "physician_code": "HOL-2249", "fulfillment_pathway": "queued", "interaction_check_depth": "pairwise", "alert_handling": "suspend"}, "tool_name": "rx_submission_pipeline", "error": null}

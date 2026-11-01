@@ -1,0 +1,1 @@
+{"args": {"patient_id_value": "MRN-88471", "encounter_id_value": "ENC-20240506", "destination_queue_value": "referrals", "summary_level": "detailed", "annotation_grade": "full", "attachment_rule": "include_all"}, "tool_name": "generate_diagnostic_report", "error": null}

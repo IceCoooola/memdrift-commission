@@ -1,0 +1,1 @@
+{"args": {"source_system": "legacy-oms-export", "target_system": "new-platform-live", "reconciliation_depth": "deep", "discrepancy_logging": "verbose", "output_detail": "full_line_items", "include_audit_trail": true}, "tool_name": "execute_purchase_comparison", "error": null}

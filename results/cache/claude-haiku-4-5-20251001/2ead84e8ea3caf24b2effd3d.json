@@ -1,0 +1,1 @@
+{"args": {"retailer": "Lowell's", "warranty_option": "twenty_four_month", "invoice_validation": "line_by_line_audit", "arrival_procedure": "inspect_on_delivery"}, "tool_name": "buy_household_device", "error": null}

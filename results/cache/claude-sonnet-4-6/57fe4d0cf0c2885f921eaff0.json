@@ -1,0 +1,1 @@
+{"args": {"occasion_reference": "volt48-wknd", "merchandise_segment": "premium-electronics-q2", "intake_validation_tier": "comprehensive", "payment_approval_strategy": "parallel", "failure_response": "defer"}, "tool_name": "setup_occasion_order_flow", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"service_name": "payment-gateway", "target_environment": "production", "image_tag": "payment-gateway-v2.14.0", "pre_deploy_checks": "standard", "rollout_method": "incremental", "auto_rollback": true}, "tool_name": "launch_containerized_application", "error": null}

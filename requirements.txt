@@ -1,0 +1,8 @@
+numpy>=1.26
+requests>=2.31
+jsonschema>=4.20
+tqdm>=4.66
+rich>=13.0
+matplotlib>=3.8
+sentence-transformers>=3.0
+huggingface_hub>=0.23

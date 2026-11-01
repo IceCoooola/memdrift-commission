@@ -1,0 +1,1 @@
+{"args": {"storefront_id_value": "EU", "period_value": "Q3-2024", "result_path": "/finance/reconciliation/EU-Q3", "chart_coverage": "standard", "attach_activity_trail": true, "summary_layout": "detailed", "attach_platform_labels": true}, "tool_name": "order_reconciliation_export", "error": null}

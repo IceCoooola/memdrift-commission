@@ -1,0 +1,1 @@
+{"args": {"collection_token": "cicu-am-0917", "receiving_unit": "cardiac unit workspace", "pre_dispatch_validation": "intermediate", "alert_routing": "direct_message", "chart_entry_mode": "queued", "contextual_footnotes": true}, "tool_name": "dispatch_instrument_findings", "error": null}

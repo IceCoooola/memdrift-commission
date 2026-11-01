@@ -1,0 +1,1 @@
+{"args": {"collection_id": "morrison-emp-2024", "output_workspace": "/cases/morrison-v-tekcorp/review-set", "processing_priority": "next_available", "validation_depth": "intermediate", "metadata_extraction": "expanded", "audit_trail": "condensed"}, "tool_name": "run_esi_processing", "error": null}

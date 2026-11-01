@@ -1,0 +1,1 @@
+{"args": {"model_tag_value": "rec-model-v3.2-summer", "cluster_value": "prod-rec-east", "launch_plan": "direct", "before_release_guard": "passthrough", "monitoring_class": "core", "undo_rule": "commit"}, "tool_name": "deploy_recommendation_model", "error": null}

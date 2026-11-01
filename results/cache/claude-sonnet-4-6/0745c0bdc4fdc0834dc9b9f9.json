@@ -1,0 +1,1 @@
+{"args": {"mapping_source": "cs-2025-revmap", "target_cohort": "CS majors", "output_target": "/registrar/degree-audits/cs", "review_mode": "direct", "propagation_mode": "immediate", "audit_level": "field-level"}, "tool_name": "bulk_degree_audit_update", "error": null}

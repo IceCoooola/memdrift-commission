@@ -1,0 +1,1 @@
+{"args": {"primary_origin": "legacy-oms-export", "comparison_endpoint": "new-platform-live", "evaluation_granularity": "itemized", "mismatch_capture_mode": "exhaustive", "result_verbosity": "complete_item_breakdown", "attach_verification_log": true}, "tool_name": "execute_purchase_comparison", "error": null}

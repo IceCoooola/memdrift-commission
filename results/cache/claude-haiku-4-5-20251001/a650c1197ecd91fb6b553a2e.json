@@ -1,0 +1,1 @@
+{"args": {"entity_origin": "meridian_apex_parties.json", "matter_id_value": "MA-2024-0892", "database_coverage": "comprehensive", "match_threshold": "strict", "summary_layout": "standard", "ownership_traversal_value": "full-chain"}, "tool_name": "run_compliance_screening", "error": null}

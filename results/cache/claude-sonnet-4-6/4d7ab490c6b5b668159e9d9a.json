@@ -1,0 +1,1 @@
+{"args": {"unit_id_value": "SICU-24", "alert_endpoint_value": "sicu-ns-primary", "alert_coverage": "critical", "context_payload_value": "compact", "audit_trail_value": "essential", "log_path_value": "/cds/logs/sicu"}, "tool_name": "configure_clinical_alerts", "error": null}

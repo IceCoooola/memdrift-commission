@@ -1,0 +1,1 @@
+{"args": {"request_id": "FOIA-2024-03187", "source_path": "/incoming/foia-03187-raw", "output_path": "/review/foia-03187-redacted", "scan_depth": "comprehensive_multilayer", "verification_rounds": 1, "decision_logging": "exhaustive", "retain_working_copies": false}, "tool_name": "execute_foia_redaction", "error": null}

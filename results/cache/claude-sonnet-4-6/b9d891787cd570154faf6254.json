@@ -1,0 +1,1 @@
+{"args": {"internal_gl_feed_id": "erp-gl-main", "bank_feed_source": "wf-consolidated-oct", "fiscal_interval": "2024-10", "alignment_precision": "precise", "mismatch_handling_policy": "compile_exceptions", "provenance_verification_enabled": true}, "tool_name": "balance_statement_matching", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"source_feed_id": "hartfield-summer-2024", "target_catalog": "prod-catalog-main", "validation_mode": "thorough", "duplicate_detection": "approximate", "rollback_snapshot": true}, "tool_name": "catalog_sync_merge", "error": null}

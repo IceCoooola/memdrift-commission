@@ -1,0 +1,1 @@
+{"args": {"release_tag": "v3.8.2-stable", "target_env": "live", "approval_workflow": "initiator_certified", "execution_oversight": "fully_automated", "post_deploy_check": "critical_path_assertions"}, "tool_name": "trigger_release_pipeline", "error": null}

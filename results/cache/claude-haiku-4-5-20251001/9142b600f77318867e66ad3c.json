@@ -1,0 +1,1 @@
+{"args": {"patient_id_value": "PAT-08817", "medication_value": "Cipro 500mg", "dose_plan": "BID", "prescriber_id_value": "HOL-2249", "request_dispatch": "direct", "screening_coverage": "standard", "alert_response": "continue"}, "tool_name": "clinical_order_entry", "error": null}

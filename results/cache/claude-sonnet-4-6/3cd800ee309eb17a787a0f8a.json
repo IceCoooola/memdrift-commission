@@ -1,0 +1,1 @@
+{"args": {"source_branch": "feature/pipeline-v2", "target_branch": "main", "pre_merge_checks": "full", "conflict_resolution": "manual_review", "post_merge_validation": true}, "tool_name": "combine_git_refs", "error": null}

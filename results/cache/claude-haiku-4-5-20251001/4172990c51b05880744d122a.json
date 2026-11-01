@@ -1,0 +1,1 @@
+{"args": {"submissions_path_value": "/submissions/spring-2025/english-theses", "result_path": "/reviews/spring-2025/thesis-screening", "inspection_setting": "deep", "paraphrase_finding": "advanced", "origin_coverage": "global", "attach_origin_annotations": true}, "tool_name": "plagiarism_detection_scan", "error": null}

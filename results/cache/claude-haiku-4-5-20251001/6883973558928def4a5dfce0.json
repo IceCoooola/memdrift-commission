@@ -1,0 +1,1 @@
+{"args": {"patient_id": "ICU-KOW-2024-0892", "bed_assignment": "Cardiac ICU Bay 12", "sampling_frequency": "continuous", "alert_sensitivity": "standard", "stream_redundancy": "dual", "monitoring_duration_hours": 48}, "tool_name": "icu_bedside_surveillance_setup", "error": null}

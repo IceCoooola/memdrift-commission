@@ -1,0 +1,1 @@
+{"args": {"deployment_identifier": "order-mgmt-api", "verbosity_tier": "lifecycle_plus", "span_capture_fraction": 0.1, "notification_coverage": "expanded", "panel_granularity": "mid_level", "attach_invocation_context": true, "storage_duration": "moderate"}, "tool_name": "setup_production_observability", "error": null}

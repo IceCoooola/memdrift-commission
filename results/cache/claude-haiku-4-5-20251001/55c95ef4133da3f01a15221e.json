@@ -1,0 +1,1 @@
+{"args": {"incoming_supplier_ref": "hartfield-summer-2024", "destination_inventory_id": "prod-catalog-main", "verification_depth": "thorough", "redundancy_identification_scope": "approximate", "pre_integration_backup": true}, "tool_name": "supplier_feed_integration_apply", "error": null}

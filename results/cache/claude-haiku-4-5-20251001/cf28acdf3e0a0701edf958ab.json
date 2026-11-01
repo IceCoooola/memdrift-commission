@@ -1,0 +1,1 @@
+{"args": {"bulk_reference_code": "hcp-q3-interco-2024", "destination_book": "/ledgers/consolidated/q3-final", "rule_checking_depth": "exhaustive", "reattempt_ceiling": 1, "log_granularity": "moderate", "pre_posting_capture": true}, "tool_name": "execute_bulk_postings", "error": null}

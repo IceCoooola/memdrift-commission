@@ -1,0 +1,1 @@
+{"args": {"origin_collection": "Whitfield_Custodian_Archives", "target_database_value": "SEC-Whitfield-2024", "content_parsing_value": "recursive", "dedup_plan": "family_aware", "after_process_verification": "full_sweep", "ocr_retry_value": true}, "tool_name": "ediscovery_ingest_pipeline", "error": null}

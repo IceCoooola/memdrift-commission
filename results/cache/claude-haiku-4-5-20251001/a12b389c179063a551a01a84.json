@@ -1,0 +1,1 @@
+{"args": {"event_id": "Summer Blitz", "volume_profile": "peak_load", "screening_disposition": "inline_resolution", "escalation_routing": "rule_based_closure", "batch_gate": "unrestricted_flow", "alert_routing": "interval_summary"}, "tool_name": "configure_fraud_screening", "error": null}

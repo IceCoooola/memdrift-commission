@@ -1,0 +1,1 @@
+{"args": {"patient_id_value": "Mrs. Graves, room 412", "medication_list_value": ["metoprolol", "lisinopril", "atorvastatin", "metformin", "omeprazole", "sertraline", "amlodipine", "apixaban"], "database_class": "expanded", "threshold_grade": "standard", "retry_attempts_value": 2}, "tool_name": "medication_interaction_check", "error": null}

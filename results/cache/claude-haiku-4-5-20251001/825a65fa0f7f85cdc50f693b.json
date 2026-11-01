@@ -1,0 +1,1 @@
+{"args": {"input_location": "/legal/foia/henderson-batch", "delivery_directory": "/legal/foia/henderson-redacted", "scanning_approach": "dual_verification", "reporting_granularity": "per_entry", "data_category_breadth": "comprehensive", "content_inspection_depth": "exhaustive"}, "tool_name": "exemption_marking_processor", "error": null}

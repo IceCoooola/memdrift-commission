@@ -1,0 +1,1 @@
+{"args": {"input_collections": ["member_transaction_histories", "loan_origination_records", "general_ledger"], "target_directory": "/compliance/archive-2024/records", "beginning_cutoff": "2018-01-01", "replication_level": "two_instances", "access_class": "immediate", "expiry_duration": "seven_annum"}, "tool_name": "store_fiscal_records", "error": null}

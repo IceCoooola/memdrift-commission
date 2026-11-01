@@ -1,0 +1,1 @@
+{"args": {"branch_value": "hotfix/med-sync-3421", "qa_level": "standard", "lint_inspection": "standard", "deadline_minutes": 60, "build_verification": true, "alert_service_done": true}, "tool_name": "run_ci_pipeline", "error": null}

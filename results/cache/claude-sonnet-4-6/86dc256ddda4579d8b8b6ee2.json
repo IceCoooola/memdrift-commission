@@ -1,0 +1,1 @@
+{"args": {"destination": "Denver", "baggage": "cabin_bag_exclusively", "fare_class": "restricted_standard", "ground_transport": "municipal_network"}, "tool_name": "book_personal_trip", "error": null}

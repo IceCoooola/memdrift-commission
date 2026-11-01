@@ -1,0 +1,1 @@
+{"args": {"pipeline_id": "main", "branch": "release/v4.8.0", "test_coverage": "exhaustive", "dependency_resolution": "gpg_enforced", "artifact_integrity": "endorsed", "warning_behavior": "suspend"}, "tool_name": "trigger_pipeline_run", "error": null}

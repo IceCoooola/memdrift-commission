@@ -1,0 +1,1 @@
+{"args": {"timeframe_identifier": "Q3-2024", "marketing_sources": ["Paid Search", "Paid Social", "Organic Search", "Organic Social", "Email"], "output_depth": "exhaustive", "aggregation_structure": "per_audience", "append_raw_query_file": true, "add_lineage_metadata": true}, "tool_name": "produce_periodic_audience_summary", "error": null}

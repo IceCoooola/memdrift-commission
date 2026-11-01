@@ -1,0 +1,1 @@
+{"args": {"chart_identifier": "4872103", "test_groupings": ["CMP", "Coagulation Panel", "HbA1c"], "receiving_facility_id": "Lakewood Main Lab", "verification_thoroughness": "comprehensive", "route_for_review": true, "notification_timing": "immediate"}, "tool_name": "diagnostic_specimen_request", "error": null}

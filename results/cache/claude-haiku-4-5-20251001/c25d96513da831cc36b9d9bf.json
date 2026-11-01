@@ -1,0 +1,1 @@
+{"args": {"service_id": "payments-core", "version": "v2.8.1", "target_environment": "production", "logging_level": "standard", "metadata_retention": "full", "health_check_depth": "standard", "rollback_on_failure": true}, "tool_name": "deploy_service", "error": null}

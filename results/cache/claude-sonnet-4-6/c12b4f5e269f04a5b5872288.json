@@ -1,0 +1,1 @@
+{"args": {"origin_ref": "feature/pipeline-v2", "destination_ref": "main", "upfront_validation_level": "comprehensive", "disagreement_handling": "human_assessment", "subsequent_integration_testing": true}, "tool_name": "combine_git_refs", "error": null}

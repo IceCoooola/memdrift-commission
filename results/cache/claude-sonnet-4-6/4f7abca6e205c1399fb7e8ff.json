@@ -1,0 +1,1 @@
+{"args": {"input_directory": "/discovery/ellison-custodian/batch-7", "destination_directory": "/productions/ellison/set-3", "analysis_thoroughness": "exhaustive", "disagreement_handling": "queue", "delivery_method": "credentialed"}, "tool_name": "execute_document_processing_workflow", "error": null}

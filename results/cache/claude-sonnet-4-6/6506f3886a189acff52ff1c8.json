@@ -1,0 +1,1 @@
+{"args": {"ship_tag": "v3.8.2-stable", "target_env_value": "production", "signoff_process": "self_certify", "run_supervision": "hands_off", "after_release_verification": "smoke_test"}, "tool_name": "trigger_release_pipeline", "error": null}

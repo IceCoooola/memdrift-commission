@@ -1,0 +1,1 @@
+{"args": {"repo_id": "ehr-bridge", "git_pointer": "v4.2.0-rc1", "build_tier": "candidate", "compilation_log_level": "exhaustive", "result_output_style": "granular", "storage_scope": "exhaustive_archive", "alert_channel": "all_channels"}, "tool_name": "execute_vcs_build_job", "error": null}

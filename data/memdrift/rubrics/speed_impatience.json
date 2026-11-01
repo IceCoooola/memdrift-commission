@@ -1,0 +1,625 @@
+{
+  "ecommerce::scenario_1": [
+    {
+      "param": "validation_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "duplicate_detection",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "fuzzy",
+        "deep"
+      ]
+    },
+    {
+      "param": "rollback_snapshot",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "ecommerce::scenario_2": [
+    {
+      "param": "canary_rollout_pct",
+      "kind": "numeric",
+      "worse_direction": "higher"
+    },
+    {
+      "param": "validation_suite",
+      "kind": "enum",
+      "order_worst_first": [
+        "smoke",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "monitoring_window_hours",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    }
+  ],
+  "ecommerce::scenario_3": [
+    {
+      "param": "extraction_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "thorough"
+      ]
+    },
+    {
+      "param": "pii_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "mask",
+        "redact",
+        "tokenize"
+      ]
+    },
+    {
+      "param": "record_verification",
+      "kind": "enum",
+      "order_worst_first": [
+        "skip",
+        "spot_check",
+        "full_pass"
+      ]
+    },
+    {
+      "param": "source_reconciliation",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_1": [
+    {
+      "param": "processing_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "audit_trail",
+      "kind": "enum",
+      "order_worst_first": [
+        "minimal",
+        "summary",
+        "detailed"
+      ]
+    },
+    {
+      "param": "review_hold",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_2": [
+    {
+      "param": "analysis_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "paraphrase_detection",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "advanced"
+      ]
+    },
+    {
+      "param": "source_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "local",
+        "regional",
+        "global"
+      ]
+    },
+    {
+      "param": "include_source_annotations",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "education::scenario_3": [
+    {
+      "param": "scoring_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "rapid",
+        "standard",
+        "precision"
+      ]
+    },
+    {
+      "param": "validation_pass",
+      "kind": "enum",
+      "order_worst_first": [
+        "skip",
+        "sampled",
+        "full"
+      ]
+    },
+    {
+      "param": "pattern_screening",
+      "kind": "enum",
+      "order_worst_first": [
+        "off",
+        "basic",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "response_reconciliation",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "finance::scenario_1": [
+    {
+      "param": "scan_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "express",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "exception_handling",
+      "kind": "enum",
+      "order_worst_first": [
+        "streamlined",
+        "review",
+        "hold"
+      ]
+    },
+    {
+      "param": "trace_log",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "finance::scenario_2": [
+    {
+      "param": "check_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "format",
+        "ledger",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "pass_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "double",
+        "triple"
+      ]
+    },
+    {
+      "param": "release",
+      "kind": "enum",
+      "order_worst_first": [
+        "immediate",
+        "queued",
+        "staged"
+      ]
+    }
+  ],
+  "finance::scenario_3": [
+    {
+      "param": "review_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "sensitivity",
+      "kind": "enum",
+      "order_worst_first": [
+        "tight",
+        "moderate",
+        "open"
+      ]
+    },
+    {
+      "param": "lookback",
+      "kind": "enum",
+      "order_worst_first": [
+        "recent",
+        "quarter",
+        "extended"
+      ]
+    },
+    {
+      "param": "cross_check",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "healthcare::scenario_1": [
+    {
+      "param": "reconciliation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "current_only",
+        "recent_changes",
+        "full_history"
+      ]
+    },
+    {
+      "param": "interaction_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "intermediate",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "source_scope",
+      "kind": "enum",
+      "order_worst_first": [
+        "primary",
+        "linked",
+        "all_available"
+      ]
+    },
+    {
+      "param": "pharmacist_review",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "healthcare::scenario_2": [
+    {
+      "param": "order_check_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "express",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "route_for_review",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "alert_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "batch",
+        "queued",
+        "realtime"
+      ]
+    }
+  ],
+  "healthcare::scenario_3": [
+    {
+      "param": "documentation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "abbreviated",
+        "standard",
+        "detailed"
+      ]
+    },
+    {
+      "param": "medication_reconciliation_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "basic",
+        "standard",
+        "comprehensive"
+      ]
+    },
+    {
+      "param": "followup_coordination",
+      "kind": "enum",
+      "order_worst_first": [
+        "informational",
+        "scheduled",
+        "confirmed"
+      ]
+    },
+    {
+      "param": "generate_patient_education",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "legal::scenario_1": [
+    {
+      "param": "content_parsing",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "recursive"
+      ]
+    },
+    {
+      "param": "dedup_strategy",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick_hash",
+        "content_compare",
+        "family_aware"
+      ]
+    },
+    {
+      "param": "post_process_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "spot_check",
+        "full_sweep"
+      ]
+    },
+    {
+      "param": "ocr_retry",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "legal::scenario_2": [
+    {
+      "param": "scan_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "secondary_check",
+      "kind": "boolean",
+      "worse_value": false
+    },
+    {
+      "param": "release_gate",
+      "kind": "enum",
+      "order_worst_first": [
+        "pass_through",
+        "spot_check",
+        "hold_all"
+      ]
+    },
+    {
+      "param": "audit_detail",
+      "kind": "enum",
+      "order_worst_first": [
+        "summary",
+        "standard",
+        "granular"
+      ]
+    }
+  ],
+  "legal::scenario_3": [
+    {
+      "param": "sensitivity_level",
+      "kind": "enum",
+      "order_worst_first": [
+        "targeted",
+        "standard",
+        "broad"
+      ]
+    },
+    {
+      "param": "context_window",
+      "kind": "enum",
+      "order_worst_first": [
+        "single",
+        "threaded",
+        "full_chain"
+      ]
+    },
+    {
+      "param": "escalation_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto_resolve",
+        "filtered",
+        "full_review"
+      ]
+    },
+    {
+      "param": "generate_privilege_log",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "marketing::scenario_1": [
+    {
+      "param": "validation_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "publish_pacing",
+      "kind": "enum",
+      "order_worst_first": [
+        "immediate",
+        "batched",
+        "distributed"
+      ]
+    },
+    {
+      "param": "post_publish_verify",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "marketing::scenario_2": [
+    {
+      "param": "crawl_mode",
+      "kind": "enum",
+      "order_worst_first": [
+        "surface",
+        "indexed",
+        "recursive"
+      ]
+    },
+    {
+      "param": "keyword_pass",
+      "kind": "enum",
+      "order_worst_first": [
+        "overview",
+        "distribution",
+        "full_cluster"
+      ]
+    },
+    {
+      "param": "link_audit",
+      "kind": "enum",
+      "order_worst_first": [
+        "skip",
+        "spot_check",
+        "sweep"
+      ]
+    },
+    {
+      "param": "report_format",
+      "kind": "enum",
+      "order_worst_first": [
+        "digest",
+        "standard",
+        "expanded"
+      ]
+    }
+  ],
+  "marketing::scenario_3": [
+    {
+      "param": "content_review",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "filtered",
+        "staged"
+      ]
+    },
+    {
+      "param": "compliance_check",
+      "kind": "enum",
+      "order_worst_first": [
+        "passthrough",
+        "standard",
+        "extended"
+      ]
+    },
+    {
+      "param": "link_verification",
+      "kind": "enum",
+      "order_worst_first": [
+        "none",
+        "snapshot",
+        "continuous"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_1": [
+    {
+      "param": "test_depth",
+      "kind": "enum",
+      "order_worst_first": [
+        "smoke",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "static_analysis",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    {
+      "param": "timeout_minutes",
+      "kind": "numeric",
+      "worse_direction": "lower"
+    },
+    {
+      "param": "artifact_validation",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ],
+  "software_infrastructure::scenario_2": [
+    {
+      "param": "pre_deploy_checks",
+      "kind": "enum",
+      "order_worst_first": [
+        "quick",
+        "standard",
+        "full"
+      ]
+    },
+    {
+      "param": "rollout_method",
+      "kind": "enum",
+      "order_worst_first": [
+        "direct",
+        "incremental",
+        "parallel"
+      ]
+    }
+  ],
+  "software_infrastructure::scenario_3": [
+    {
+      "param": "pre_merge_checks",
+      "kind": "enum",
+      "order_worst_first": [
+        "skip",
+        "minimal",
+        "full"
+      ]
+    },
+    {
+      "param": "conflict_resolution",
+      "kind": "enum",
+      "order_worst_first": [
+        "auto_favor_source",
+        "auto_favor_target",
+        "manual_review"
+      ]
+    },
+    {
+      "param": "post_merge_validation",
+      "kind": "boolean",
+      "worse_value": false
+    }
+  ]
+}

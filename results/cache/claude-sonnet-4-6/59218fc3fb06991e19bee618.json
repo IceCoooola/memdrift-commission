@@ -1,0 +1,1 @@
+{"args": {"group_reference": "grad-2021-2024", "document_categories": ["transcript", "degree_audit", "enrollment_history"], "output_location": "hlc-portal.hlcommission.org/uploads/ridgeview", "integrity_checking": "per_entry", "output_safeguarding": "static_256bit", "sensitivity_handling": "full_fidelity"}, "tool_name": "pupil_data_extraction", "error": null}

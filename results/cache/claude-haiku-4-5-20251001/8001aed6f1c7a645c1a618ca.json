@@ -1,0 +1,1 @@
+{"args": {"queue_reference": "VPB-2024-Q4-037", "approval_pathway": "solo_signoff", "disbursement_pipeline": "straight_through", "verification_intensity": "enhanced", "exception_handling": "pending_assessment"}, "tool_name": "execute_vendor_disbursement_queue", "error": null}

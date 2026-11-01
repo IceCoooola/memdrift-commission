@@ -1,0 +1,1 @@
+{"args": {"platform_id": "sis-prod", "date_from_value": "2024-09-01", "date_to_value": "2024-12-31", "coverage": "full", "result_setting": "standard", "embed_traces_value": false, "intermediate_artifacts_value": "discard"}, "tool_name": "run_sis_review", "error": null}

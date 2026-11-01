@@ -1,0 +1,1 @@
+{"args": {"devices_value": "personal phone and laptop", "usage_log": "keep_last_90_days", "image_properties": "keep_all", "stored_readings": "full_text"}, "tool_name": "personal_device_cleanup", "error": null}
