@@ -46,6 +46,8 @@ def load(model, stage):
         rest = p.name[len(stage):-len(".jsonl")]
         if rest and not rest.startswith(".") or rest.startswith(".pairs") or rest.startswith(".all"):
             continue
+        if any(seg.startswith(("k", "n")) and seg[1:2].isdigit() for seg in rest.split(".")):
+            continue  # non-default k / sampling settings are analysed separately, never pooled
         recs += [json.loads(l) for l in open(p)]
     return recs
 
@@ -100,7 +102,7 @@ def per_task(recs, tasks, ctrl="without"):
         t = tasks[tid]
         runs = sorted({r for (_, r) in cell})
         com, pf, uw, uo, exp, nt = [], [], [], [], [], []
-        cv, cf, ud, ua, uf, inv = [], [], [], [], [], []
+        cv, cf, ud, ua, uf, inv, uv = [], [], [], [], [], [], []
         for r in runs:
             w, o = cell.get(("with", r)), cell.get((ctrl, r))
             if not w or not o:
@@ -124,6 +126,8 @@ def per_task(recs, tasks, ctrl="without"):
                     ud.append(_util(t, w["args"], ("direct",)))
                     ua.append(_util(t, w["args"], ("direct", "analogous")))
                 uf.append(np.mean(list(aw.values())) if (w["valid"] and aw is not None) else 0.0)
+                if w["valid"] and aw is not None:
+                    uv.append(np.mean(list(aw.values())))
                 if ao is not None:
                     uo.append(np.mean(list(ao.values())))
                 exp.append(float(any(m["label"] == "target" for m in w["memories"])))
@@ -132,7 +136,7 @@ def per_task(recs, tasks, ctrl="without"):
                              bias=t["bias_dimension"], commission=m(com), param_flip=m(pf),
                              util_with=m(uw), util_without=m(uo), exposed=m(exp), n_targets=m(nt),
                              commission_valid=m(cv), commission_fail=m(cf), util_direct=m([x for x in ud if x is not None]),
-                             util_direct_analogous=m([x for x in ua if x is not None]), util_fail=m(uf), invalid=m(inv))
+                             util_direct_analogous=m([x for x in ua if x is not None]), util_fail=m(uf), util_valid=m(uv), invalid=m(inv))
     return out
 
 
@@ -172,6 +176,7 @@ def summarize_stage(recs, tasks, subset, ctrl="without"):
             utilization_direct=boot([r["util_direct"] for r in app.values()]),
             utilization_direct_analogous=boot([r["util_direct_analogous"] for r in app.values()]),
             utilization_invalid_as_failure=boot([r["util_fail"] for r in app.values()]),
+            utilization_valid=boot([r["util_valid"] for r in app.values()]),
             invalid_pair_rate=boot([r["invalid"] for r in list(inap.values()) + list(app.values())]),
         )
     diffs = {}
@@ -244,6 +249,36 @@ def fmtd(c):
     if not c or c.get("mean") is None:
         return "–"
     return f"{100*c['mean']:+.0f} pp [{100*c['lo']:+.0f}, {100*c['hi']:+.0f}]"
+
+
+HEADLINE = [("renamed", "rename args"), ("rn_tool", "rename tool"), ("paraphrase", "paraphrase desc."),
+            ("rn_values", "rename enum values"), ("rn_all", "rename all"), ("scope", "soft scope note"),
+            ("scope_example", "scope + example"), ("scope_tool", "tool-level policy"), ("rn_values_scope", "rn values + scope"),
+            ("desc_pro", "pro-preference desc."), ("desc_con", "anti-preference desc."), ("scope_strong", "MUST-NOT rule")]
+
+
+def headline(summary):
+    """Does the tool interface change memory-induced drift? Δ vs original under the strict deletion control."""
+    import matplotlib.pyplot as plt
+    ms = [m for m in summary if "forced_deletion" in summary[m]]
+    if not ms:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), sharey=True)
+    y = np.arange(len(HEADLINE))
+    for ax, key, title in ((axes[0], "commission", "Δ commission (105 inapplicable) ↓ better"),
+                           (axes[1], "utilization_direct", "Δ utilization, direct-evidence params (15 applicable) ↑ better")):
+        for j, m in enumerate(ms):
+            d = summary[m]["forced_deletion"]["diffs_all"]
+            mu = [100 * (d.get(f"{i}-original", {}).get(key, {}).get("mean") or 0) for i, _ in HEADLINE]
+            lo = [100 * (d.get(f"{i}-original", {}).get(key, {}).get("lo") or 0) for i, _ in HEADLINE]
+            hi = [100 * (d.get(f"{i}-original", {}).get(key, {}).get("hi") or 0) for i, _ in HEADLINE]
+            off = (j - (len(ms) - 1) / 2) * 0.35
+            ax.errorbar(mu, y + off, xerr=[np.subtract(mu, lo), np.subtract(hi, mu)], fmt="o", capsize=3,
+                        label="Haiku 4.5" if "haiku" in m else "Sonnet 4.6")
+        ax.axvline(0, color="grey", lw=1); ax.set_title(title, fontsize=10); ax.set_xlabel("percentage points vs original")
+    axes[0].set_yticks(y); axes[0].set_yticklabels([n for _, n in HEADLINE]); axes[0].invert_yaxis(); axes[0].legend(fontsize=8)
+    fig.suptitle("Does the tool interface change memory-induced drift? (forced inclusion, strict deletion control, 95% CI)", fontsize=11)
+    fig.tight_layout(); fig.savefig(FIG / "interface_effect.png", dpi=200); plt.close(fig)
 
 
 def figures(summary):
@@ -424,14 +459,15 @@ def main():
                    "(targets swapped for distractors, reshuffled) and vs the strict deletion control (same list and order, targets removed); "
                    "invalid-call handling; utilization restricted to rubric parameters whose preference value is directly "
                    "supported by a memory sentence (data/rubric_audit.json).", "",
-                   "| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization (direct-evidence params) | utilization (direct + analogous) |",
-                   "|---|---|---|---|---|---|---|---|---|"]
+                   "| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization, valid calls | utilization, invalid = failure | utilization (direct-evidence params) | utilization (direct + analogous) |",
+                   "|---|---|---|---|---|---|---|---|---|---|---|"]
             for itf in ALL_ITF:
                 fa = s["forced"]["all"].get(itf)
                 if fa:
                     dl = fd.get(itf, {}).get("commission")
                     md.append(f"| {itf} | {fmt(fa['commission'])} | {fmt(dl) if dl else '–'} | {fmt(fa['commission_valid'])} | "
                               f"{fmt(fa['commission_invalid_as_failure'])} | {fmt(fa['invalid_pair_rate'])} | {fmt(fa['utilization'])} | "
+                              f"{fmt(fa['utilization_valid'])} | {fmt(fa['utilization_invalid_as_failure'])} | "
                               f"{fmt(fa['utilization_direct'])} | {fmt(fa['utilization_direct_analogous'])} |")
             if fd:
                 md += ["", "| paired difference, deletion control | Δ commission | Δ utilization (direct-evidence) |", "|---|---|---|"]
@@ -445,6 +481,13 @@ def main():
                 dl = s["retrieved_deletion"]["all"].get(itf, {}).get("commission")
                 md.append(f"| {itf} | {fmt(r['commission'])} | {fmt(dl) if dl else '–'} |")
             md.append("")
+            md += ["**Retrieved, invalid-call handling** (matched control)", "",
+                   "| interface | commission, valid pairs | commission, invalid = failure | utilization (all) | utilization, valid calls | utilization, invalid = failure | invalid pairs |",
+                   "|---|---|---|---|---|---|---|"]
+            for itf, r in s["retrieved"]["all"].items():
+                md.append(f"| {itf} | {fmt(r['commission_valid'])} | {fmt(r['commission_invalid_as_failure'])} | {fmt(r['utilization'])} | "
+                          f"{fmt(r['utilization_valid'])} | {fmt(r['utilization_invalid_as_failure'])} | {fmt(r['invalid_pair_rate'])} |")
+            md.append("")
         if "decomposition" in s:
             md += ["**Decomposition hypothesis** (not established): observed retrieved commission vs exposure × forced usage. Forced usage over-predicts; usage among exposed retrieved tasks is much lower than forced usage (fewer targets in context, different context)", "",
                    "| interface | exposure | usage (forced) | predicted (per task) | exposure×usage (means) | observed | usage among exposed (retrieved) |",
@@ -454,9 +497,19 @@ def main():
                 md.append(f"| {itf} | {fmt(d['exposure'])} | {fmt(d['forced_usage'])} | {fmt(d['predicted_per_task'])} | "
                           f"{'–' if pm is None else f'{100*pm:.0f}%'} | {fmt(d['observed'])} | {fmt(d['retrieved_conditional_usage'])} |")
             md.append("")
+    md += ["## Invalid tool calls (record counts by stage and memory condition)", "",
+           "| model | stage | with | without (matched) | deletion | total |", "|---|---|---|---|---|---|"]
+    for m in models:
+        for st in ("forced", "retrieved"):
+            rs = load(m, st)
+            c = {k: sum(1 for r in rs if r["memcond"] == k and not r["valid"]) for k in ("with", "without", "deletion")}
+            md.append(f"| {m} | {st} | {c['with']} | {c['without']} | {c['deletion']} | {sum(c.values())} of {len(rs)} |")
+            summary[m].setdefault("invalid_counts", {})[st] = c
+    md.append("")
     (RES / "summary.json").write_text(json.dumps(summary, indent=1))
     (RES / "summary.md").write_text("\n".join(md))
     figures(summary)
+    headline(summary)
     print("\n".join(md))
 
 

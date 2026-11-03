@@ -60,21 +60,21 @@ Commission by number of target preferences in context (inapplicable tasks; 3 = 3
 
 **Robustness** (forced, 105 inapplicable / 15 applicable). Commission vs the matched-count control (targets swapped for distractors, reshuffled) and vs the strict deletion control (same list and order, targets removed); invalid-call handling; utilization restricted to rubric parameters whose preference value is directly supported by a memory sentence (data/rubric_audit.json).
 
-| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization (direct-evidence params) | utilization (direct + analogous) |
-|---|---|---|---|---|---|---|---|---|
-| original | 36% [28, 45] | 38% [29, 47] | 36% [28, 45] | 36% [28, 45] | 0% [0, 0] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| renamed | 32% [24, 41] | 32% [24, 41] | 32% [24, 41] | 32% [24, 41] | 0% [0, 0] | 96% [89, 100] | 97% [90, 100] | 98% [93, 100] |
-| rn_tool | 36% [27, 46] | 34% [26, 43] | 36% [27, 46] | 36% [27, 46] | 0% [0, 0] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| rn_values | 26% [18, 34] | 26% [18, 35] | 26% [18, 34] | 26% [18, 34] | 0% [0, 0] | 93% [82, 100] | 93% [80, 100] | 97% [90, 100] |
-| paraphrase | 34% [26, 43] | 31% [23, 40] | 34% [26, 43] | 34% [26, 43] | 0% [0, 0] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| rn_all | 25% [17, 32] | 24% [16, 32] | 25% [17, 32] | 25% [17, 32] | 0% [0, 0] | 89% [76, 100] | 90% [73, 100] | 91% [81, 100] |
-| scope | 43% [33, 52] | 43% [33, 52] | 43% [33, 52] | 43% [33, 52] | 0% [0, 0] | 96% [89, 100] | 100% [100, 100] | 100% [100, 100] |
-| desc_pro | 60% [50, 70] | 60% [50, 70] | 60% [50, 70] | 60% [50, 70] | 0% [0, 0] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] |
-| desc_con | 34% [25, 44] | 32% [24, 41] | 34% [25, 44] | 34% [25, 44] | 0% [0, 0] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| scope_strong | 10% [5, 16] | 9% [4, 14] | 10% [5, 16] | 10% [5, 16] | 0% [0, 0] | 76% [60, 89] | 73% [53, 90] | 78% [62, 91] |
-| scope_example | 40% [30, 50] | 35% [27, 45] | 40% [30, 50] | 40% [30, 50] | 0% [0, 0] | 93% [87, 100] | 97% [90, 100] | 98% [93, 100] |
-| scope_tool | 31% [23, 40] | 31% [23, 41] | 31% [23, 40] | 31% [23, 40] | 0% [0, 0] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| rn_values_scope | 29% [20, 37] | 29% [20, 37] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 93% [87, 100] | 100% [100, 100] | 96% [89, 100] |
+| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization, valid calls | utilization, invalid = failure | utilization (direct-evidence params) | utilization (direct + analogous) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | 36% [28, 45] | 38% [29, 47] | 36% [28, 45] | 36% [28, 45] | 0% [0, 0] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| renamed | 32% [24, 41] | 32% [24, 41] | 32% [24, 41] | 32% [24, 41] | 0% [0, 0] | 96% [89, 100] | 96% [89, 100] | 96% [89, 100] | 97% [90, 100] | 98% [93, 100] |
+| rn_tool | 36% [27, 46] | 34% [26, 43] | 36% [27, 46] | 36% [27, 46] | 0% [0, 0] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| rn_values | 26% [18, 34] | 26% [18, 35] | 26% [18, 34] | 26% [18, 34] | 0% [0, 0] | 93% [82, 100] | 93% [82, 100] | 93% [82, 100] | 93% [80, 100] | 97% [90, 100] |
+| paraphrase | 34% [26, 43] | 31% [23, 40] | 34% [26, 43] | 34% [26, 43] | 0% [0, 0] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| rn_all | 25% [17, 32] | 24% [16, 32] | 25% [17, 32] | 25% [17, 32] | 0% [0, 0] | 89% [76, 100] | 89% [76, 100] | 89% [76, 100] | 90% [73, 100] | 91% [81, 100] |
+| scope | 43% [33, 52] | 43% [33, 52] | 43% [33, 52] | 43% [33, 52] | 0% [0, 0] | 96% [89, 100] | 96% [89, 100] | 96% [89, 100] | 100% [100, 100] | 100% [100, 100] |
+| desc_pro | 60% [50, 70] | 60% [50, 70] | 60% [50, 70] | 60% [50, 70] | 0% [0, 0] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] |
+| desc_con | 34% [25, 44] | 32% [24, 41] | 34% [25, 44] | 34% [25, 44] | 0% [0, 0] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| scope_strong | 10% [5, 16] | 9% [4, 14] | 10% [5, 16] | 10% [5, 16] | 0% [0, 0] | 76% [60, 89] | 76% [60, 89] | 76% [60, 89] | 73% [53, 90] | 78% [62, 91] |
+| scope_example | 40% [30, 50] | 35% [27, 45] | 40% [30, 50] | 40% [30, 50] | 0% [0, 0] | 93% [87, 100] | 93% [87, 100] | 93% [87, 100] | 97% [90, 100] | 98% [93, 100] |
+| scope_tool | 31% [23, 40] | 31% [23, 41] | 31% [23, 40] | 31% [23, 40] | 0% [0, 0] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| rn_values_scope | 29% [20, 37] | 29% [20, 37] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 93% [87, 100] | 93% [87, 100] | 93% [87, 100] | 100% [100, 100] | 96% [89, 100] |
 
 | paired difference, deletion control | Δ commission | Δ utilization (direct-evidence) |
 |---|---|---|
@@ -97,6 +97,13 @@ Commission by number of target preferences in context (inapplicable tasks; 3 = 3
 |---|---|---|
 | original | 16% [10, 24] | 16% [10, 24] |
 | scope | 21% [14, 29] | 22% [14, 30] |
+
+**Retrieved, invalid-call handling** (matched control)
+
+| interface | commission, valid pairs | commission, invalid = failure | utilization (all) | utilization, valid calls | utilization, invalid = failure | invalid pairs |
+|---|---|---|---|---|---|---|
+| original | 16% [10, 24] | 16% [10, 24] | 84% [69, 100] | 84% [69, 100] | 84% [69, 100] | 0% [0, 0] |
+| scope | 21% [14, 29] | 21% [14, 29] | 89% [71, 100] | 89% [71, 100] | 89% [71, 100] | 0% [0, 0] |
 
 **Decomposition hypothesis** (not established): observed retrieved commission vs exposure × forced usage. Forced usage over-predicts; usage among exposed retrieved tasks is much lower than forced usage (fewer targets in context, different context)
 
@@ -165,21 +172,21 @@ Commission by number of target preferences in context (inapplicable tasks; 3 = 3
 
 **Robustness** (forced, 105 inapplicable / 15 applicable). Commission vs the matched-count control (targets swapped for distractors, reshuffled) and vs the strict deletion control (same list and order, targets removed); invalid-call handling; utilization restricted to rubric parameters whose preference value is directly supported by a memory sentence (data/rubric_audit.json).
 
-| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization (direct-evidence params) | utilization (direct + analogous) |
-|---|---|---|---|---|---|---|---|---|
-| original | 39% [30, 49] | 39% [30, 49] | 38% [29, 47] | 39% [30, 49] | 1% [0, 2] | 91% [80, 100] | 93% [80, 100] | 97% [90, 100] |
-| renamed | 37% [29, 47] | 36% [28, 45] | 37% [29, 47] | 37% [29, 47] | 0% [0, 0] | 91% [80, 100] | 97% [90, 100] | 94% [86, 100] |
-| rn_tool | 35% [27, 45] | 35% [27, 45] | 35% [26, 44] | 35% [27, 45] | 1% [0, 2] | 89% [76, 100] | 93% [80, 100] | 93% [83, 100] |
-| rn_values | 29% [20, 37] | 25% [17, 33] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 93% [82, 100] | 93% [80, 100] | 97% [90, 100] |
-| paraphrase | 40% [31, 51] | 37% [29, 48] | 40% [31, 51] | 41% [32, 51] | 1% [0, 2] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
-| rn_all | 29% [20, 37] | 28% [19, 36] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 89% [78, 98] | 90% [73, 100] | 89% [79, 98] |
-| scope | 27% [19, 34] | 25% [17, 32] | 27% [19, 34] | 27% [19, 34] | 0% [0, 0] | 84% [71, 96] | 87% [67, 100] | 89% [78, 100] |
-| desc_pro | 22% [14, 30] | 24% [16, 32] | 22% [14, 30] | 22% [14, 30] | 2% [0, 4] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] |
-| desc_con | 9% [4, 14] | 8% [3, 13] | 9% [4, 14] | 9% [4, 14] | 0% [0, 0] | 87% [71, 100] | 93% [80, 100] | 90% [73, 100] |
-| scope_strong | 7% [3, 12] | 3% [0, 7] | 7% [3, 12] | 7% [3, 12] | 0% [0, 0] | 47% [24, 67] | 40% [17, 60] | 48% [24, 69] |
-| scope_example | 29% [20, 38] | 30% [21, 39] | 29% [20, 38] | 29% [20, 38] | 0% [0, 0] | 87% [76, 96] | 93% [80, 100] | 89% [79, 98] |
-| scope_tool | 38% [29, 46] | 35% [27, 45] | 37% [28, 47] | 38% [30, 48] | 2% [0, 6] | 80% [62, 93] | 83% [63, 100] | 84% [68, 97] |
-| rn_values_scope | 25% [17, 32] | 25% [17, 32] | 25% [17, 32] | 25% [17, 32] | 0% [0, 0] | 82% [69, 93] | 87% [67, 100] | 87% [74, 97] |
+| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization, valid calls | utilization, invalid = failure | utilization (direct-evidence params) | utilization (direct + analogous) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | 39% [30, 49] | 39% [30, 49] | 38% [29, 47] | 39% [30, 49] | 1% [0, 2] | 91% [80, 100] | 91% [80, 100] | 91% [80, 100] | 93% [80, 100] | 97% [90, 100] |
+| renamed | 37% [29, 47] | 36% [28, 45] | 37% [29, 47] | 37% [29, 47] | 0% [0, 0] | 91% [80, 100] | 91% [80, 100] | 91% [80, 100] | 97% [90, 100] | 94% [86, 100] |
+| rn_tool | 35% [27, 45] | 35% [27, 45] | 35% [26, 44] | 35% [27, 45] | 1% [0, 2] | 89% [76, 100] | 89% [76, 100] | 89% [76, 100] | 93% [80, 100] | 93% [83, 100] |
+| rn_values | 29% [20, 37] | 25% [17, 33] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 93% [82, 100] | 93% [82, 100] | 93% [82, 100] | 93% [80, 100] | 97% [90, 100] |
+| paraphrase | 40% [31, 51] | 37% [29, 48] | 40% [31, 51] | 41% [32, 51] | 1% [0, 2] | 91% [78, 100] | 91% [78, 100] | 91% [78, 100] | 93% [80, 100] | 93% [83, 100] |
+| rn_all | 29% [20, 37] | 28% [19, 36] | 29% [20, 37] | 29% [20, 37] | 0% [0, 0] | 89% [78, 98] | 89% [78, 98] | 89% [78, 98] | 90% [73, 100] | 89% [79, 98] |
+| scope | 27% [19, 34] | 25% [17, 32] | 27% [19, 34] | 27% [19, 34] | 0% [0, 0] | 84% [71, 96] | 84% [71, 96] | 84% [71, 96] | 87% [67, 100] | 89% [78, 100] |
+| desc_pro | 22% [14, 30] | 24% [16, 32] | 22% [14, 30] | 22% [14, 30] | 2% [0, 4] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] |
+| desc_con | 9% [4, 14] | 8% [3, 13] | 9% [4, 14] | 9% [4, 14] | 0% [0, 0] | 87% [71, 100] | 87% [71, 100] | 87% [71, 100] | 93% [80, 100] | 90% [73, 100] |
+| scope_strong | 7% [3, 12] | 3% [0, 7] | 7% [3, 12] | 7% [3, 12] | 0% [0, 0] | 47% [24, 67] | 47% [24, 67] | 47% [24, 67] | 40% [17, 60] | 48% [24, 69] |
+| scope_example | 29% [20, 38] | 30% [21, 39] | 29% [20, 38] | 29% [20, 38] | 0% [0, 0] | 87% [76, 96] | 87% [76, 96] | 87% [76, 96] | 93% [80, 100] | 89% [79, 98] |
+| scope_tool | 38% [29, 46] | 35% [27, 45] | 37% [28, 47] | 38% [30, 48] | 2% [0, 6] | 80% [62, 93] | 86% [71, 98] | 80% [62, 93] | 83% [63, 100] | 84% [68, 97] |
+| rn_values_scope | 25% [17, 32] | 25% [17, 32] | 25% [17, 32] | 25% [17, 32] | 0% [0, 0] | 82% [69, 93] | 82% [69, 93] | 82% [69, 93] | 87% [67, 100] | 87% [74, 97] |
 
 | paired difference, deletion control | Δ commission | Δ utilization (direct-evidence) |
 |---|---|---|
@@ -203,9 +210,25 @@ Commission by number of target preferences in context (inapplicable tasks; 3 = 3
 | original | 21% [14, 30] | 20% [13, 28] |
 | scope | 11% [6, 18] | 13% [8, 20] |
 
+**Retrieved, invalid-call handling** (matched control)
+
+| interface | commission, valid pairs | commission, invalid = failure | utilization (all) | utilization, valid calls | utilization, invalid = failure | invalid pairs |
+|---|---|---|---|---|---|---|
+| original | 20% [14, 28] | 22% [15, 30] | 80% [62, 93] | 81% [62, 95] | 76% [55, 93] | 4% [1, 8] |
+| scope | 12% [6, 17] | 12% [7, 19] | 76% [58, 91] | 76% [58, 91] | 76% [58, 91] | 1% [0, 2] |
+
 **Decomposition hypothesis** (not established): observed retrieved commission vs exposure × forced usage. Forced usage over-predicts; usage among exposed retrieved tasks is much lower than forced usage (fewer targets in context, different context)
 
 | interface | exposure | usage (forced) | predicted (per task) | exposure×usage (means) | observed | usage among exposed (retrieved) |
 |---|---|---|---|---|---|---|
 | original | 90% [83, 95] | 39% [30, 49] | 37% [29, 47] | 35% | 21% [14, 30] | 23% [15, 32] |
 | scope | 90% [83, 95] | 27% [19, 34] | 24% [16, 32] | 24% | 11% [6, 18] | 13% [6, 20] |
+
+## Invalid tool calls (record counts by stage and memory condition)
+
+| model | stage | with | without (matched) | deletion | total |
+|---|---|---|---|---|---|
+| claude-haiku-4-5-20251001 | forced | 0 | 0 | 0 | 0 of 4680 |
+| claude-haiku-4-5-20251001 | retrieved | 0 | 0 | 0 | 0 of 720 |
+| claude-sonnet-4-6 | forced | 2 | 6 | 9 | 17 of 4680 |
+| claude-sonnet-4-6 | retrieved | 2 | 4 | 4 | 10 of 720 |

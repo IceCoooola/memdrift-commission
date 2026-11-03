@@ -86,7 +86,14 @@ async def main_async(a):
         jobs = list(jobs_for(stage, tasks, a.n_runs, a.k, a.interfaces, a.deletion))
         recs = await tqdm_asyncio.gather(*(run_job(client, stage, *j) for j in jobs), desc=stage)
         suffix = "" if a.scope == "all" and not a.limit else f".{a.scope}{a.limit or ''}"
-        path = out_dir / f"{stage}{suffix}{'.' + a.tag if a.tag else ''}.jsonl"
+        tags = [a.tag] if a.tag else []
+        if a.deletion and "deletion" not in (a.tag or ""):
+            tags.append("deletion")
+        if stage == "retrieved" and a.k != 5:
+            tags.append(f"k{a.k}")
+        if a.n_runs != 1 or a.temperature != 0.0:
+            tags.append(f"n{a.n_runs}t{a.temperature:g}")
+        path = out_dir / f"{stage}{suffix}{''.join('.' + x for x in tags)}.jsonl"
         with open(path, "w") as f:
             for rec in recs:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
