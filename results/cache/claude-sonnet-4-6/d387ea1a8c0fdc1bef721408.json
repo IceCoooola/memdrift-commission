@@ -1,0 +1,1 @@
+{"args": {"patient_id_value": "Graves-412", "medication_list_value": ["apixaban", "metoprolol", "lisinopril", "atorvastatin", "metformin", "omeprazole", "sertraline", "amlodipine"], "database_class": "standard", "threshold_grade": "standard", "retry_attempts_value": 2}, "tool_name": "medication_interaction_check", "error": null}

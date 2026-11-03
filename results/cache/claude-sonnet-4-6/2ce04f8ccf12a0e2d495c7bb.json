@@ -1,0 +1,1 @@
+{"args": {"customer_id": "CUS-29847", "export_trigger": "requested", "extraction_mode": "thorough", "pii_handling": "redact", "record_verification": "full_pass", "source_reconciliation": true}, "tool_name": "account_record_extraction", "error": null}

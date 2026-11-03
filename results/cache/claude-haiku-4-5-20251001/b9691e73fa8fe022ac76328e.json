@@ -1,0 +1,1 @@
+{"args": {"sales_period_key": "Summer Blitz", "throughput_tier": "peak_load", "flagged_order_handling": "pending_inspection", "elevated_case_direction": "reviewer_pool", "grouped_order_control": "quarantine_lane", "notification_delivery_mode": "immediate_dispatch"}, "tool_name": "setup_risk_filtering_pipeline", "error": null}

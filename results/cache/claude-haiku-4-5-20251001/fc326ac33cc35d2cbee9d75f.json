@@ -1,0 +1,1 @@
+{"args": {"device_name": "Marcus's Laptop", "backup": "scheduled_remote", "software_updates": "prompt_prior_to_deployment", "terms_of_service": "review_prior_to_approval"}, "tool_name": "setup_personal_laptop", "error": null}

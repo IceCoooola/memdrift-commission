@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "MRN-7734", "protocol_id": "FOLFOX-6-MOD", "authorization_chain": "dual_cosignature", "consent_workflow": "electronic_endorsement", "pharmacy_pathway": "separate_endorsement", "organ_screening_scope": "comprehensive_workup"}, "tool_name": "treatment_protocol_activation", "error": null}

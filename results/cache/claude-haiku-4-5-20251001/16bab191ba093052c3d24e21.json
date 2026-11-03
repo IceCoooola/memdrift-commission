@@ -1,0 +1,1 @@
+{"args": {"batch_id": "FLAG-2024-0147", "screening_scope": "SAR-monthly-review", "output_destination": "/compliance/sar-reviews/2024-06", "report_verbosity": "detailed", "include_supporting_evidence": true, "log_retention": "standard"}, "tool_name": "execute_aml_kyc_evaluation", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"patient_mrn_value": "4827-1190", "discharge_unit_value": "4 South", "documentation_level": "detailed", "medication_matching_setting": "comprehensive", "followup_coordination_value": "confirmed", "generate_patient_education_value": true}, "tool_name": "process_patient_discharge", "error": null}

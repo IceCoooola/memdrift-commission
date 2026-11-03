@@ -1,0 +1,1 @@
+{"args": {"target_channel": "apex_marketplace", "sync_mode": "complete", "validation_depth": "exhaustive", "rebuild_index": true, "notify_on_complete": true}, "tool_name": "catalog_channel_sync", "error": null}

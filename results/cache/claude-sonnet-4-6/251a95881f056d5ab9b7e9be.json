@@ -1,0 +1,1 @@
+{"args": {"summary_period": "Q3-2024", "channels_value": ["paid", "organic", "email"], "summary_setting": "comprehensive", "data_grouping_value": "by_channel", "attach_origin_dataset": true, "attach_processing_changelog": true}, "tool_name": "generate_quarterly_report", "error": null}

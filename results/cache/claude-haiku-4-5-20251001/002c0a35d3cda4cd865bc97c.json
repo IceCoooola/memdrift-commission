@@ -1,0 +1,1 @@
+{"args": {"artifact": "patch/sync-tuning-v3", "target": "production", "strategy": "incremental", "preflight_scope": "comprehensive_battery", "auto_revert": true, "verification_mode": "distributed_walkthrough"}, "tool_name": "execute_release_pipeline", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"batch_id": "fall24-psyc101-final", "destination_ledger": "academic record ledger", "pre_check": "comparative", "posting_route": "staged", "finality": "held_24h", "instructor_notification": true}, "tool_name": "academic_record_score_commit", "error": null}

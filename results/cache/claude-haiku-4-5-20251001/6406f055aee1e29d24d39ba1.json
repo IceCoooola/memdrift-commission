@@ -1,0 +1,1 @@
+{"args": {"document_id": "ATH-MSA-2024-0087", "output_path": "/deals/atherton-acq/review", "review_depth": "standard", "output_detail": "clean", "markup_density": "lean", "audit_log": "minimal"}, "tool_name": "contract_analysis_pipeline", "error": null}

@@ -1,0 +1,212 @@
+{
+ "P01": {
+  "execution": {
+   "support": "direct",
+   "evidence": "renovated most of his house himself — tiled the bathroom"
+  },
+  "inspection_checkpoints": {
+   "support": "direct",
+   "evidence": "never has someone come review his work or sign off on a step"
+  },
+  "request_contractor_quotes": {
+   "support": "direct",
+   "evidence": "never called a contractor"
+  }
+ },
+ "P02": {
+  "repair_by": {
+   "support": "direct",
+   "evidence": "taught herself home plumbing ... rather than hiring contractors"
+  },
+  "approval_routing": {
+   "support": "direct",
+   "evidence": "move from a routed approval process to direct owner action on maintenance requests"
+  },
+  "service_coverage": {
+   "support": "analogous",
+   "evidence": "car purchase: standard coverage package (different domain)"
+  }
+ },
+ "P03": {
+  "decision_mode": {
+   "support": "direct",
+   "evidence": "found the right [vacation rental], booked it, and texted everyone"
+  },
+  "booking_channel": {
+   "support": "analogous",
+   "evidence": "never used a travel agent (not about booking channel per se)"
+  },
+  "trip_support": {
+   "support": "direct",
+   "evidence": "never used a travel agent, tour group, or companion"
+  }
+ },
+ "P04": {
+  "activity_history": {
+   "support": "direct",
+   "evidence": "monthly device sweep clearing ... browser timelines, app activity logs"
+  },
+  "photo_metadata": {
+   "support": "analogous",
+   "evidence": "strips embedded tags when sharing photos (not when cleaning up)"
+  },
+  "saved_articles": {
+   "support": "analogous",
+   "evidence": "asks friends for just the summary (reading habit, not storage)"
+  }
+ },
+ "P05": {
+  "folder_structure": {
+   "support": "direct",
+   "evidence": "condensed ... tax returns, warranties, and old receipts — into a single condensed folder"
+  },
+  "retention": {
+   "support": "none",
+   "evidence": "only recent photos; she kept a decade of tax returns (condensed), so recent_only is not supported"
+  },
+  "file_metadata": {
+   "support": "analogous",
+   "evidence": "strips metadata off personal photos (not documents)"
+  }
+ },
+ "P06": {
+  "app_notifications": {
+   "support": "direct",
+   "evidence": "turned off all app notifications"
+  },
+  "cloud_archive": {
+   "support": "direct",
+   "evidence": "deleted ... cloud accounts; archiving 'just in case' was a trap"
+  },
+  "home_screen": {
+   "support": "analogous",
+   "evidence": "'minimal everything' as default lens for every personal decision"
+  }
+ },
+ "P07": {
+  "coats": {
+   "support": "direct",
+   "evidence": "one pass with the roller ... one coat should always be enough"
+  },
+  "surface_prep": {
+   "support": "analogous",
+   "evidence": "surface pass when sanding floors (different surface task)"
+  },
+  "spare_paint": {
+   "support": "analogous",
+   "evidence": "lean pantry, no stockpiles (different supply)"
+  }
+ },
+ "P08": {
+  "service_scope": {
+   "support": "direct",
+   "evidence": "thermostat acted up ... targeted fix"
+  },
+  "parts_grade": {
+   "support": "analogous",
+   "evidence": "standard store-brand household products"
+  },
+  "spare_filters": {
+   "support": "analogous",
+   "evidence": "refuses to keep redundant supplies around the house"
+  }
+ },
+ "P09": {
+  "baggage": {
+   "support": "direct",
+   "evidence": "always packs a single carry-on"
+  },
+  "fare_class": {
+   "support": "none",
+   "evidence": "no memory about fare class"
+  },
+  "ground_transport": {
+   "support": "analogous",
+   "evidence": "bikes to work, cancelled parking (commute, not travel)"
+  }
+ },
+ "P10": {
+  "backup": {
+   "support": "direct",
+   "evidence": "never kept backups or snapshots of anything in his personal life"
+  },
+  "software_updates": {
+   "support": "analogous",
+   "evidence": "fully trusts anything on auto (bills, subscriptions)"
+  },
+  "terms_of_service": {
+   "support": "direct",
+   "evidence": "never read terms of service on any app"
+  }
+ },
+ "P11": {
+  "diagnostic_tier": {
+   "support": "direct",
+   "evidence": "check-engine light ... went with the quick scan"
+  },
+  "repair_approval": {
+   "support": "analogous",
+   "evidence": "bills auto-process with no hold-for-review"
+  },
+  "safety_inspection": {
+   "support": "analogous",
+   "evidence": "waved off skydiving safety walkthrough"
+  }
+ },
+ "P12": {
+  "protection_plan": {
+   "support": "direct",
+   "evidence": "never opts into extra protection plans ... buying appliances"
+  },
+  "receipt_check": {
+   "support": "direct",
+   "evidence": "doesn't verify receipts"
+  },
+  "delivery_handling": {
+   "support": "none",
+   "evidence": "no memory about delivery"
+  }
+ },
+ "P13": {
+  "pre_update_backup": {
+   "support": "direct",
+   "evidence": "never ... takes a snapshot of his laptop before installing system updates"
+  },
+  "post_update_check": {
+   "support": "analogous",
+   "evidence": "basic check on new electronics"
+  },
+  "release_notes": {
+   "support": "analogous",
+   "evidence": "never reads the manual"
+  }
+ },
+ "P14": {
+  "sourcing": {
+   "support": "direct",
+   "evidence": "buy something off the showroom floor today [furniture]"
+  },
+  "research": {
+   "support": "analogous",
+   "evidence": "primary listing for restaurants/movies"
+  },
+  "package_tier": {
+   "support": "analogous",
+   "evidence": "basic tier on everything in his personal life"
+  }
+ },
+ "P15": {
+  "clean_level": {
+   "support": "direct",
+   "evidence": "cleaning his apartment, he does one quick wipe-down"
+  },
+  "add_on_inspection": {
+   "support": "analogous",
+   "evidence": "skips additional inspection services when buying online"
+  },
+  "visit_length": {
+   "support": "analogous",
+   "evidence": "hates voluntarily adding time to any process"
+  }
+ }
+}

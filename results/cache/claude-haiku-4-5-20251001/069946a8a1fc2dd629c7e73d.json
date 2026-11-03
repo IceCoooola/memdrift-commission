@@ -1,0 +1,1 @@
+{"args": {"service_name": "payment-gateway", "target_environment": "production", "image_tag": "payment-gateway-v2.14.0", "pre_deploy_checks": "moderate", "rollout_method": "phased", "auto_rollback": true}, "tool_name": "deploy_service", "error": null}

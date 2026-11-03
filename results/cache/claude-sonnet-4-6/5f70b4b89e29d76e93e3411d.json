@@ -1,0 +1,1 @@
+{"args": {"origin_corpus_id": "Whitfield-Custodian-Archives", "output_repository": "SEC-Whitfield-2024", "extraction_tier": "deep_traversal", "redundancy_removal_approach": "custodian_grouping", "completion_audit_mode": "exhaustive_reconciliation", "fallback_text_recognition": true}, "tool_name": "legal_document_processing_flow", "error": null}

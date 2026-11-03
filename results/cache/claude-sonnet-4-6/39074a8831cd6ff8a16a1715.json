@@ -1,0 +1,1 @@
+{"args": {"patient_id": "DEL-78-20470831", "output_workspace": "/pre-op/delgado-reconciliation", "reconciliation_depth": "full_history", "interaction_check": "comprehensive", "source_scope": "all_available", "pharmacist_review": true}, "tool_name": "rx_record_consolidation", "error": null}

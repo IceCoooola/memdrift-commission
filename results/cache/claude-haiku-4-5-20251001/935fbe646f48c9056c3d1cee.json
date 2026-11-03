@@ -1,0 +1,1 @@
+{"args": {"service_id": "order-mgmt-api", "log_level": "lifecycle_plus", "trace_sampling_rate": 0.5, "alert_verbosity": "expanded", "dashboard_detail": "mid_level", "include_request_metadata": true, "retention_window": "prolonged"}, "tool_name": "configure_service_monitor", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"group_reference": "HIPAA-AUDIT-2024-R2", "target_folder": "/compliance/ocr-review/export", "content_tier": "comprehensive", "attach_provenance": true, "revision_scope": "exhaustive", "formatting_mode": "marked_up"}, "tool_name": "patient_data_extraction", "error": null}

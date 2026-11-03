@@ -1,0 +1,1 @@
+{"args": {"blast_reference": "jointflex-q1", "recipient_roster_id": "main-280k", "creative_asset_path": "/campaigns/jointflex/final", "delivery_interval": "2025-01-20T08:00Z/2025-01-20T10:00Z", "ip_allocation_tier": "campaign_level", "assembly_approach": "uniform", "instrumentation_depth": "mid_tier"}, "tool_name": "send_newsletter_blast", "error": null}

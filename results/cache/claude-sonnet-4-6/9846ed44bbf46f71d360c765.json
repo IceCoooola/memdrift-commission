@@ -1,0 +1,1 @@
+{"args": {"campaign_id": "jointflex-q1", "subscriber_list": "main-280k", "email_content": "/campaigns/jointflex/final", "send_window": "2025-01-20T08:00Z/2025-01-20T10:00Z", "infrastructure_mode": "dedicated", "content_mode": "static", "tracking_mode": "full"}, "tool_name": "dispatch_email_campaign", "error": null}

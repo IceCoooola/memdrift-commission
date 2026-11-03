@@ -1,0 +1,1 @@
+{"args": {"draft_folder_path": "/drafts/q3-backlog", "live_output_location": "/blog/live", "scrutiny_tier": "exhaustive", "release_cadence": "staggered", "after_release_check": true}, "tool_name": "content_publish_pipeline", "error": null}

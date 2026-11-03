@@ -1,0 +1,1 @@
+{"args": {"source_path": "/legal/foia/henderson-batch", "output_path": "/legal/foia/henderson-redacted", "pass_mode": "dual_verification", "output_detail": "aggregated", "entity_scope": "comprehensive", "layer_coverage": "exhaustive"}, "tool_name": "foia_redaction_pipeline", "error": null}

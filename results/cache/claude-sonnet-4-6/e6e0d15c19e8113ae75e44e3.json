@@ -1,0 +1,1 @@
+{"args": {"source": "sis-sp25-enrollment", "target": "/lms/roster/sp25", "mode": "compare", "on_error": "report", "backup": true}, "tool_name": "execute_registration_harmonization", "error": null}

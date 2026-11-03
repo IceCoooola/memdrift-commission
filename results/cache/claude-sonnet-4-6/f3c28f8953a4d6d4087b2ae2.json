@@ -1,0 +1,1 @@
+{"args": {"batch_id": "delgado-foia-2024-0187", "output_path": "/foia/responses/delgado-0187/redacted", "detection_scope": "full", "review_workflow": "sequential", "audit_depth": "itemized", "exemption_tagging": true}, "tool_name": "document_redaction_pipeline", "error": null}

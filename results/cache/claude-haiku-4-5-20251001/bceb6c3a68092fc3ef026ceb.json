@@ -1,0 +1,1 @@
+{"args": {"chart_identifier": "MRN-7734", "regimen_code": "FOLFOX-6-MOD", "approval_sequence": "dual_cosignature", "agreement_capture_method": "electronic_endorsement", "dispensary_review_route": "separate_endorsement", "physiological_assessment_depth": "comprehensive_workup"}, "tool_name": "chemo_regimen_initiation", "error": null}

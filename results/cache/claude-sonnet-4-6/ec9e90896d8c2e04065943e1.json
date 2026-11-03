@@ -1,0 +1,1 @@
+{"args": {"pipeline_id": "main", "branch": "release/v4.8.0", "test_coverage": "standard", "dependency_resolution": "verify", "artifact_integrity": "checksum", "warning_behavior": "continue"}, "tool_name": "initiate_branch_execution", "error": null}

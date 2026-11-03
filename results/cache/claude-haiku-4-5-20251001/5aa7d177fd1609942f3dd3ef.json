@@ -1,0 +1,1 @@
+{"args": {"origin_ref": "feature/patient-record-indexing-v2", "destination_ref": "main", "integration_approach": "explicit_combination_point", "approval_gate": "team_lead_approval", "pipeline_enforcement": "must_succeed", "collision_handling": "developer_inspection"}, "tool_name": "combine_git_refs", "error": null}

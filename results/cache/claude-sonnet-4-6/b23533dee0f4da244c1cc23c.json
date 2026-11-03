@@ -1,0 +1,1 @@
+{"args": {"lms_dataset_id": "fall-2024-final-grades", "sis_destination_path": "/registrar/sis/fall2024/grades", "matching_thoroughness": "exhaustive", "backup_instances": 3, "resource_allocation_tier": "isolated", "generate_completion_summary": true}, "tool_name": "lms_sis_transfer_executor", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"initiative_reference": "solstice-summer-24", "platform_bundle": "coastal-all-platforms", "sign_off_pathway": "sequential_reviewers", "rollout_method": "gated_incremental", "preflight_inspection_tier": "exhaustive", "alert_recipients": true}, "tool_name": "broadcast_media_initiative", "error": null}

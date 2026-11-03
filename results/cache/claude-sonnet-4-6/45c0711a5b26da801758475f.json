@@ -1,0 +1,1 @@
+{"args": {"pacs_record_identifier": "CT-2024-08-4471", "delivery_target": "/onc-review/active", "image_fidelity_level": "peak", "evaluation_thoroughness": "exhaustive", "independent_iteration_count": 3}, "tool_name": "ct_scan_ai_evaluation", "error": null}

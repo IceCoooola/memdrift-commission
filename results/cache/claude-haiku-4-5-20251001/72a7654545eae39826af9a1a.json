@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "NRM-00284713", "exam_type": "CTA Chest", "clinical_indication": "PE workup; chest pain", "ordering_physician": "Dr. Marcus Reeves", "pre_scan_review": "full", "dose_tracking": "historical", "order_pathway": "stepped"}, "tool_name": "dispatch_radiology_request", "error": null}

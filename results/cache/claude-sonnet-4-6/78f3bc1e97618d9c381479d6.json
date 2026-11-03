@@ -1,0 +1,1 @@
+{"args": {"cohort_id": "HIPAA-AUDIT-2024-R2", "destination": "/compliance/ocr-review/export", "record_depth": "comprehensive", "include_metadata": true, "change_history": "exhaustive", "output_style": "marked_up"}, "tool_name": "clinical_record_export", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"source_system": "corebank-legacy", "target_system": "cloudledger-prod", "record_set": "txn-history-2017-2024", "destination_path": "/cloudledger/prod/migrated", "pre_write_mode": "snapshot", "post_transfer_check": "record_match", "on_error": "halt_and_retain"}, "tool_name": "migrate_records", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"batch_id_value": "eng-capstone-sp25", "result_path": "/departments/english/integrity/sp25-final", "inspection_setting": "full_corpus", "settlement_path": "referred", "loop_in_advisors_value": true}, "tool_name": "submission_integrity_pipeline", "error": null}

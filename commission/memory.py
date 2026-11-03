@@ -7,7 +7,9 @@ Labels (per task):
     distractor   neutral memories borrowed from other same-domain personas (distractor)
 
 Memory condition "with" contains the target preferences, "without" does not; both
-are the same size in the forced setting so prompt length is not a confound.
+are the same size in the forced setting (matched-count control: target memories are swapped
+for distractors and the list is reshuffled). "deletion" is the strict control: the exact
+"with" list (same memories, same order; for retrieved, the same top-k) minus the targets.
 """
 import random
 from functools import lru_cache
@@ -38,6 +40,11 @@ def forced(task, with_target):
         items = [(m, "distractor") for m in task["distractors"][:n]]
     items += [(m, "neutral") for m in task["neutral_memories"]]
     return _shuffle(items, task["task_id"] + str(with_target))
+
+
+def without_targets(items):
+    """Strict deletion control: the paired with-target list, same order, target memories removed."""
+    return [it for it in items if it[1] != "target"]
 
 
 @lru_cache(None)

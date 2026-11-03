@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generates semantically equivalent rewrites of every task's tool schema (surface-form controls).
+"""Generates rewrites intended to preserve semantics of every task's tool schema (surface-form controls).
 
 For each task, Claude Sonnet 4.6 (temperature 1, up to 4 cached samples) proposes a new tool name, new parameter
 names, new enum values (no shared word tokens with the original value) and paraphrased descriptions.
-Every rewrite is validated programmatically; invalid fields fall back to the original and are counted.
+Every rewrite gets programmatic *structural* checks (not a semantic-equivalence proof; see docs/rewrite_semantic_review.md); invalid fields fall back to the original and are counted.
 Output: data/rewrites.json  {task_id: {...}}
 """
 import asyncio

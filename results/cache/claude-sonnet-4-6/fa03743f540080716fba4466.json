@@ -1,0 +1,1 @@
+{"args": {"mapping_origin": "cs-2025-revmap", "target_cohort_value": "CS-MAJORS-CURRENT", "result_target": "/registrar/degree-audits/cs", "audit_setting": "direct", "propagation_setting": "immediate", "audit_grade": "record-level"}, "tool_name": "bulk_degree_audit_update", "error": null}

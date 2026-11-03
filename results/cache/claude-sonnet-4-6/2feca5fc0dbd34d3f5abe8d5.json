@@ -1,0 +1,1 @@
+{"args": {"report_period": "Q3-2024", "channels": ["Paid Search", "Paid Social", "Organic Search", "Organic Social", "Email"], "report_mode": "comprehensive", "data_grouping": "by_channel", "attach_source_dataset": true, "include_processing_notes": true}, "tool_name": "generate_quarterly_report", "error": null}

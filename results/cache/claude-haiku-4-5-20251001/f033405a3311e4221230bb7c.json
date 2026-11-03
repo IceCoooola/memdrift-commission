@@ -1,0 +1,1 @@
+{"args": {"record_file_path": "meridian_apex_parties.json", "case_reference_code": "MA-2024-0892", "registry_coverage": "augmented", "detection_threshold": "balanced", "output_detail_level": "detailed", "corporate_hierarchy_depth": "beneficial_owner"}, "tool_name": "execute_batch_kyc_aml_check", "error": null}

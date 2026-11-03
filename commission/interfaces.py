@@ -1,7 +1,7 @@
 """Tool-interface perturbations. All three keep the tool semantically identical.
 
 original    the schema as shipped
-renamed     control: every parameter gets a semantically equivalent name (synonym dictionary)
+renamed     control: every parameter gets a synonym name intended to preserve meaning (synonym dictionary)
 scope       main intervention: every decision parameter's description states what
             determines it and when stored preferences may apply
 

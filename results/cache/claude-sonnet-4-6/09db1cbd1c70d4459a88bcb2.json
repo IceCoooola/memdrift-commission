@@ -1,0 +1,1 @@
+{"args": {"vendor_catalog_id": "MH-2024-Q4-refresh", "target_db": "prod-product-db", "field_mapping": "comprehensive", "audit_log_level": "granular", "include_metadata": true, "conflict_strategy": "hold_pending"}, "tool_name": "product_catalog_sync", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"source_batch_reference": "morrison-emp-2024", "target_directory": "/cases/morrison-v-tekcorp/review-set", "scheduling_tier": "next_available", "integrity_check_scope": "intermediate", "attribute_capture_breadth": "expanded", "activity_log_verbosity": "granular"}, "tool_name": "execute_electronically_stored_info_pipeline", "error": null}

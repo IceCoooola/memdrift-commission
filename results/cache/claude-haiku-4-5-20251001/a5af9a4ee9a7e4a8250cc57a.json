@@ -1,0 +1,1 @@
+{"args": {"collection_path": "/discovery/thornton-v-meridian/intake", "matter_id": "thornton-v-meridian", "output_format": "comprehensive_reasoning", "logging_detail": "batch_events", "review_queue": "hold_low_confidence", "output_path": "/discovery/thornton-v-meridian/classified"}, "tool_name": "privilege_classification_engine", "error": null}

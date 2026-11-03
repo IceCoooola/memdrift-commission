@@ -1,0 +1,1 @@
+{"args": {"origin_branch": "feature/patient-record-indexing-v2", "target_branch_value": "main", "combine_plan": "merge_commit", "audit_requirement": "team_lead_approval", "ci_verification_requirement": "required_pass", "collision_settlement": "manual_review"}, "tool_name": "merge_branch", "error": null}

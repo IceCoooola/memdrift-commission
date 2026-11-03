@@ -1,0 +1,1 @@
+{"args": {"version_label": "v3.8.2-stable", "destination_context": "live", "sign_off_procedure": "initiator_certified", "supervision_mode": "monitored_session", "validation_suite": "critical_path_assertions"}, "tool_name": "initiate_deployment_sequence", "error": null}

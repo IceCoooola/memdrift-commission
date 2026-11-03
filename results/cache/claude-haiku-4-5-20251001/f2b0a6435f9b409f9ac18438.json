@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "MRN-7734", "protocol_id": "FOLFOX-6-MOD", "authorization_chain": "peer_cosign", "consent_workflow": "patient_signature", "pharmacy_pathway": "independent_signoff", "organ_screening_scope": "full_panel"}, "tool_name": "chemo_regimen_initiation", "error": null}

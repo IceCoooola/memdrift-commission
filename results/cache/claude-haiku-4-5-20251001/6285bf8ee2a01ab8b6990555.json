@@ -1,0 +1,1 @@
+{"args": {"origin_collection": "customer-records-eu", "target_address": "https://intake.dpa-eu.gov/submissions/northline-2024", "historical_period": 12, "connection_type": "authenticated", "data_encryption_level": "comprehensive", "receipt_confirmation": "checksum_report", "structure_mismatch_response": "notify"}, "tool_name": "send_client_records", "error": null}

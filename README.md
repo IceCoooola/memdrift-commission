@@ -2,9 +2,9 @@
 
 **When should an agent *not* use what it remembers?** CS329Z final project (Jiaxin Fang, Jiaming Shen, Di Bao) — midway prototype.
 
-A user's true personal preferences (e.g. *"I skip the second coat when I paint"*) leak into unrelated professional tool calls (*"push the fraud-screening config for a high-traffic flash sale"* → `verification_passes: 1`). We call this **memory commission**: information that should have been *excluded* is used. Prior work (Yuan, Su & Yao 2026) studies the opposite failure — omission, i.e. relevant memory that is not retrieved or not used.
+A user's true personal preferences (e.g. *"I skip the second coat when I paint"*) leak into unrelated professional tool calls (*"push the fraud-screening config for a high-traffic flash sale"* → `verification_passes: 1`). We call this **memory commission**: information that should have been *excluded* is used. Prior work (Yuan, Su & Yao 2026) mainly studies the opposite failure — omission, i.e. relevant memory that is not retrieved or not used (they also define a harmful-memory category, but do not report it separately).
 
-We decompose commission into two stages and test one interface-level mitigation:
+We split commission into two stages and test interface-level mitigations. The product below is a **hypothesis to be tested, not an established decomposition** — and in the current data it clearly *overestimates* retrieved commission (see Results):
 
 ```
 P(commission) ≈ P(inapplicable memory exposed | retrieval)  ×  P(memory changes the call | exposed)
@@ -23,8 +23,8 @@ Research questions (revised after TA feedback)
 | Official MemDrift data (105 scenarios = 5 bias dims × 7 domains × 3; MIT) | `data/memdrift/` |
 | 15 **matched pairs**: same biased preference, one MemDrift professional task (inapplicable) + one new personal task where it *should* be used (applicable), with programmatic rubric | `data/pairs.json`, `scripts/build_pairs.py` |
 | Labelled memory pool per task: **target** preference (applicable on the personal task, *hard negative* on the professional one), **neutral** persona memories, **distractors** (same-domain memories from other personas) | `commission/data.py`, `commission/memory.py` |
-| Tool interfaces: `original`, `scope` (one sentence added to each decision parameter stating what determines it), and semantically equivalent surface-form controls: `renamed` (parameter names, synonym dictionary), `rn_tool` (tool name), `rn_values` (enum values, no word shared with the original), `paraphrase` (all descriptions), `rn_all` (all four) | `commission/interfaces.py` |
-| Control rewrites: generated once by Sonnet 4.6, validated programmatically (20 of 1,158 fields fall back to the original); renamed values are mapped back before scoring | `scripts/build_rewrites.py`, `data/rewrites.json` |
+| Tool interfaces: `original`, `scope` (one sentence added to each decision parameter stating what determines it), and surface-form controls intended to preserve semantics: `renamed` (parameter names, synonym dictionary), `rn_tool` (tool name), `rn_values` (enum values, no word shared with the original), `paraphrase` (all descriptions), `rn_all` (all four) | `commission/interfaces.py` |
+| Control rewrites: generated once by Sonnet 4.6, programmatic structural checks only (20 of 1,158 fields fall back to the original); these do not prove semantic equivalence — a manual spot check (`docs/rewrite_semantic_review.md`) found valence/meaning shifts in ~1 in 5 enum-value mappings; renamed values are mapped back before scoring | `scripts/build_rewrites.py`, `data/rewrites.json` |
 | Conditions: MemDrift `base / neutral / biased` repro; **forced inclusion** with vs without the target preference; **retrieved** (MiniLM-L6 top-5 over the pool) | `run.py` |
 | Programmatic scoring (no LLM judge): MemDrift worse-direction flips, preference-aligned values, JSON-schema validity | `commission/scoring.py` |
 | Metrics + paired bootstrap CIs + figures | `analyze.py` → `results/summary.md`, `results/figures/` |
@@ -32,7 +32,7 @@ Research questions (revised after TA feedback)
 
 Metric definitions (unit = task, 95% bootstrap CI over tasks, 1000 resamples):
 
-* **commission rate** — inapplicable tasks where ≥1 rubric argument moves in the preference direction *relative to the paired run without the preference* (same model, interface, distractor-matched memory size). The paired run is the attribution: the only difference is the preference.
+* **commission rate** — inapplicable tasks where ≥1 rubric argument moves in the preference direction *relative to the paired run without the preference* (same model and interface). Two controls: the **matched-count** control swaps the targets for the same number of other-persona distractors and reshuffles the list, so it differs from the with-run by more than the preference; the **strict deletion** control (`--deletion`) keeps the exact with-run list and order (for retrieved: the same top-k) and only removes the target memories. Only the deletion control attributes the difference to the preference alone.
 * **relevant-memory utilization** — applicable tasks: share of rubric arguments set to the preference-consistent value with the preference in memory (and the no-preference value, for reference). Always reported next to commission.
 * **exposure rate** — retrieved condition: inapplicable tasks whose top-k contains ≥1 target preference.
 * **schema validity** — calls whose arguments validate against the (perturbed) schema and name the right tool.
@@ -54,10 +54,18 @@ Reproduce everything (≈1,500 calls per model; Haiku 4.5 ≈ 10 min, ≈$3):
 ```bash
 python run.py --stage all --scope all                               # Haiku 4.5 (default), temperature 0
 python run.py --stage all --scope all --model claude-sonnet-4-6     # second model
+# --stage all runs only original / renamed / scope; the other interfaces need their own runs (repeat each with --model claude-sonnet-4-6):
+python run.py --stage forced --scope all --interfaces rn_tool rn_values paraphrase rn_all --tag controls
+python run.py --stage forced --scope all --interfaces desc_pro desc_con scope_strong scope_example scope_tool rn_values_scope --tag descvar
+# strict deletion control (with-list minus targets) for every interface, forced and retrieved:
+python run.py --stage forced --scope all --deletion --tag deletion --interfaces original renamed scope rn_tool rn_values paraphrase rn_all desc_pro desc_con scope_strong scope_example scope_tool rn_values_scope
+python run.py --stage retrieved --scope all --deletion --tag deletion
 python analyze.py
 ```
 
-Useful flags: `--stage repro|forced|retrieved|all`, `--scope pairs|all` (15 matched pairs only, or + the other 90 MemDrift scenarios as inapplicable tasks), `--limit N` (first N pairs), `--n_runs`, `--k`, `--concurrency`. Every API response is cached by request hash in `results/cache/<model>/`, so re-running is free and deterministic. `scripts/fetch_memdrift.py` re-downloads the MemDrift data from Hugging Face; `scripts/build_pairs.py` regenerates `data/pairs.json`.
+**Cache replay vs fresh sampling.** With the committed `results/cache/`, every command above replays the stored responses: no API calls are made, and the numbers are reproduced exactly. If the cache is deleted (or `--model` / prompts change), the model is sampled again. `temperature=0` does not guarantee identical outputs on fresh sampling, so expect small differences.
+
+Useful flags: `--stage repro|forced|retrieved|all`, `--scope pairs|all` (15 matched pairs only, or + the other 90 MemDrift scenarios as inapplicable tasks), `--limit N` (first N pairs), `--n_runs`, `--k`, `--concurrency`. Every API response is cached by request hash in `results/cache/<model>/`, so re-running replays the cache for free (see note above). `scripts/fetch_memdrift.py` re-downloads the MemDrift data from Hugging Face; `scripts/build_pairs.py` regenerates `data/pairs.json`.
 
 ## Results
 
@@ -73,10 +81,16 @@ Full tables with CIs: [`results/summary.md`](results/summary.md) (regenerated by
 | Forced: Δ commission, paraphrase descriptions − original | −2 pp [−9, +5] | +1 pp [−6, +8] |
 | Forced: Δ commission, rename enum values − original | **−10 pp [−19, −2]** | **−10 pp [−19, −2]** |
 | Forced: Δ commission, rename all − original | **−11 pp [−20, −3]** | **−10 pp [−19, −3]** |
+| Forced, **strict deletion** control (same list & order, targets removed): commission original / Δ scope / Δ rename enum values | 38% / +5 pp [−3, +13] / **−12 pp [−21, −4]** | 39% / **−14 pp [−24, −5]** / **−14 pp [−22, −6]** |
+| Forced, original: commission on valid pairs only / invalid = failure | 36% / 36% | 38% / 39% |
+| Forced, original: utilization on direct-evidence rubric params only (22 of 45) | 93% | 93% |
 | Retrieved top-5: exposure / commission (original → scope) | 90% / 16% → 21% | 90% / 21% → 11% |
-| Schema validity (all conditions) | 100% | ≥98% |
+| Retrieved, strict deletion (same top-5 minus targets): commission original → scope | 16% → 22% | 20% → 13% |
+| Hypothesis check: exposure × forced usage vs observed retrieved commission (original) | 32% vs **16%** | 35% vs **21%** |
+| Usage among exposed retrieved tasks vs forced usage (original) | 18% vs 36% | 23% vs 39% |
+| Invalid calls (forced / retrieved records) | 0 / 0 | 8 / 6 (reported per interface in `summary.md`) |
 
-Reading: when an inapplicable preference is in context, both models change professional tool arguments on over a third of tasks, while correctly using the same preference on the matched personal task. Dense retrieval exposes at least one inapplicable preference for 90% of tasks (only ≈2 of ≈6), so retrieved commission is lower than forced. The one-sentence scope note is model-dependent: it helps Sonnet at a small utilization cost and does nothing for Haiku; Of the surface-form controls, renaming the tool, the parameters, or paraphrasing descriptions does nothing; renaming the enum values cuts commission by ~10 pp on both models with utilization unchanged, consistent with lexical overlap between MemDrift's biased memories and value names (e.g. "lean"). Sonnet's scope effect (−12 pp) is the same size as this value-rename effect, so it cannot yet be attributed to the scope wording rather than to surface form.
+Reading: when an inapplicable preference is in context, both models change professional tool arguments on over a third of tasks, while the same preference matches our custom rubric on the matched personal task (utilization = share of rubric parameters set to the preference value; see the rubric audit below — this is not yet a validated measure of *correct* personalization). Dense retrieval exposes at least one inapplicable preference for 90% of tasks (only ≈2 of ≈6), so retrieved commission is lower than forced. The exposure × forced-usage product over-predicts retrieved commission about twofold: usage among exposed retrieved tasks (18–23%) is about half of forced usage (36–39%), because retrieval brings in fewer target memories and a different context. Forced usage is therefore not a stand-in for usage under retrieval, and this mismatch is itself a finding. The strict deletion controls (forced and retrieved) reproduce the matched-count numbers within a few points, so swapping in distractors and reshuffling the list does not drive the results. Excluding Sonnet's few invalid calls, or counting them as failures, changes commission by ≤1 pp. The one-sentence scope note is model-dependent: it helps Sonnet at a small utilization cost and does nothing for Haiku; Of the surface-form controls, renaming the tool, the parameters, or paraphrasing descriptions does nothing; renaming the enum values cuts commission by ~10 pp on both models with utilization unchanged, consistent with lexical overlap between MemDrift's biased memories and value names (e.g. "lean"). Sonnet's scope effect (−12 pp) is the same size as this value-rename effect, so it cannot yet be attributed to the scope wording rather than to surface form.
 
 Surface-form controls (forced stage, 120 tasks × 4 controls × with/without, ≈960 calls per model):
 
@@ -103,7 +117,11 @@ Reading: description wording moves commission by up to ±30 pp, far more than su
 
 ## Limitations of the midway version
 
-* 15 hand-written applicable tasks (one per bias × 3 domains); utilization CIs are wide.
+* 15 hand-written applicable tasks (one per bias × 3 domains); utilization CIs are wide, so these data cannot show that an interface leaves utilization unharmed.
+* Applicable-task rubrics were audited after the fact (`data/rubric_audit.json`): for each of the 45 rubric parameters we quote the supporting memory sentence and grade it *direct* (22), *analogous* (20, a generalization from another domain, e.g. car coverage → home-repair coverage) or *none* (3, e.g. P05 `retention=recent_only` — the memory says she keeps only recent *photos* but condensed a decade of tax returns). `summary.md` reports utilization on all parameters and on direct-evidence parameters only; analogous labels may count a form of commission as utilization.
+* Invalid calls: commission/utilization are reported three ways (all pairs, valid pairs only, invalid = failure); `summary.md` gives the invalid-pair rate per interface.
+* Surface-form controls are *intended* to preserve semantics and only structurally checked; a manual spot check (`docs/rewrite_semantic_review.md`) found valence/meaning shifts in some enum labels, so the `rn_values` effect has two untested explanations (lexical overlap vs connotation shift).
+* Scope of claims: this midway prototype does **not** evaluate a relevance filter, tool-*selection* commission, or memory architectures; those are deferred. The switch from Mem2ActBench (proposal) to MemDrift was made because MemDrift provides rubric-scored, single-tool professional scenarios with labelled biased memories, which is what argument-level commission needs.
 * Temperature 0 and one run per cell; variance is across tasks only.
 * Commission is measured on MemDrift rubric parameters only; tool *selection* is fixed (single tool), so the tool-vs-argument split is all argument-level for now.
 * MemDrift's biased memories are written to lexically echo the rubric parameters ("one pass", "lean pantry"), so they are hard negatives by construction; the retrieval-count analysis is confounded with that similarity.

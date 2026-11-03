@@ -1,0 +1,1 @@
+{"args": {"batch_id": "foia-2024-0847", "output_path": "/productions/foia-2024-0847/redacted", "scan_depth": "deep", "secondary_check": true, "release_gate": "hold_all", "audit_detail": "standard"}, "tool_name": "run_redaction_pipeline", "error": null}

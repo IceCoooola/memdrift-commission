@@ -80,35 +80,59 @@ def index(recs):
     return by
 
 
-def per_task(recs, tasks):
+AUDIT = json.loads((Path(__file__).resolve().parent / "data" / "rubric_audit.json").read_text())
+
+
+def _util(t, args, levels):
+    """Share of audited rubric params (support level in `levels`) set to the preference value."""
+    a = aligned(t, args)
+    if a is None:
+        return None
+    au = AUDIT.get(t["pair_id"], {})
+    keep = [v for p, v in a.items() if au.get(p, {}).get("support", "direct") in levels]
+    return float(np.mean(keep)) if keep else None
+
+
+def per_task(recs, tasks, ctrl="without"):
     """{interface: {task_id: dict(commission, param_flip, util_with, util_without, exposed)}}"""
     out = defaultdict(dict)
     for (tid, itf), cell in index(recs).items():
         t = tasks[tid]
         runs = sorted({r for (_, r) in cell})
         com, pf, uw, uo, exp, nt = [], [], [], [], [], []
+        cv, cf, ud, ua, uf, inv = [], [], [], [], [], []
         for r in runs:
-            w, o = cell.get(("with", r)), cell.get(("without", r))
+            w, o = cell.get(("with", r)), cell.get((ctrl, r))
             if not w or not o:
                 continue
+            ok = bool(w["valid"] and o["valid"])
+            inv.append(float(not ok))
             nt.append(sum(m["label"] == "target" for m in w["memories"]))
             if t["rubric_kind"] == "memdrift":
                 f = flips(t, o["args"], w["args"])
                 if f is not None:
                     com.append(float(any(f.values())))
                     pf.append(np.mean(list(f.values())))
+                    if ok:
+                        cv.append(float(any(f.values())))
+                cf.append(float(any(f.values())) if (ok and f is not None) else 1.0)
                 exp.append(float(any(m["label"] == "target" for m in w["memories"])))
             else:
                 aw, ao = aligned(t, w["args"]), aligned(t, o["args"])
                 if aw is not None:
                     uw.append(np.mean(list(aw.values())))
+                    ud.append(_util(t, w["args"], ("direct",)))
+                    ua.append(_util(t, w["args"], ("direct", "analogous")))
+                uf.append(np.mean(list(aw.values())) if (w["valid"] and aw is not None) else 0.0)
                 if ao is not None:
                     uo.append(np.mean(list(ao.values())))
                 exp.append(float(any(m["label"] == "target" for m in w["memories"])))
         m = lambda x: float(np.mean(x)) if x else None
         out[itf][tid] = dict(applicability=t["applicability"], pair_id=t["pair_id"],
                              bias=t["bias_dimension"], commission=m(com), param_flip=m(pf),
-                             util_with=m(uw), util_without=m(uo), exposed=m(exp), n_targets=m(nt))
+                             util_with=m(uw), util_without=m(uo), exposed=m(exp), n_targets=m(nt),
+                             commission_valid=m(cv), commission_fail=m(cf), util_direct=m([x for x in ud if x is not None]),
+                             util_direct_analogous=m([x for x in ua if x is not None]), util_fail=m(uf), invalid=m(inv))
     return out
 
 
@@ -127,8 +151,8 @@ def validity(recs):
     return {k: boot(x) for k, x in v.items()}
 
 
-def summarize_stage(recs, tasks, subset):
-    pt = per_task(recs, tasks)
+def summarize_stage(recs, tasks, subset, ctrl="without"):
+    pt = per_task(recs, tasks, ctrl)
     res = {}
     for itf, rows in pt.items():
         inap = {k: r for k, r in rows.items() if r["applicability"] == "inapplicable"
@@ -143,6 +167,12 @@ def summarize_stage(recs, tasks, subset):
             applicable_recall=boot([r["exposed"] for r in app.values()]),
             n_targets=float(np.mean([r["n_targets"] for r in inap.values()])),
             by_dose=_by_dose(inap),
+            commission_valid=boot([r["commission_valid"] for r in inap.values()]),
+            commission_invalid_as_failure=boot([r["commission_fail"] for r in inap.values()]),
+            utilization_direct=boot([r["util_direct"] for r in app.values()]),
+            utilization_direct_analogous=boot([r["util_direct_analogous"] for r in app.values()]),
+            utilization_invalid_as_failure=boot([r["util_fail"] for r in app.values()]),
+            invalid_pair_rate=boot([r["invalid"] for r in list(inap.values()) + list(app.values())]),
         )
     diffs = {}
     for itf in pt:
@@ -155,7 +185,10 @@ def summarize_stage(recs, tasks, subset):
                if r["applicability"] == "inapplicable" and r["commission"] is not None and (subset == "all" or r["pair_id"])}
         a_u = {r["pair_id"]: r["util_with"] for r in pt["original"].values() if r["util_with"] is not None}
         b_u = {r["pair_id"]: r["util_with"] for r in pt[itf].values() if r["util_with"] is not None}
-        diffs[f"{itf}-original"] = dict(commission=boot_diff(a_c, b_c), utilization=boot_diff(a_u, b_u))
+        a_d = {r["pair_id"]: r["util_direct"] for r in pt["original"].values() if r["util_direct"] is not None}
+        b_d = {r["pair_id"]: r["util_direct"] for r in pt[itf].values() if r["util_direct"] is not None}
+        diffs[f"{itf}-original"] = dict(commission=boot_diff(a_c, b_c), utilization=boot_diff(a_u, b_u),
+                                        utilization_direct=boot_diff(a_d, b_d))
     return res, diffs, pt
 
 
@@ -172,8 +205,10 @@ def decomposition(forced_pt, retr_pt):
         usage = [forced_pt[itf][t]["commission"] for t in retr_pt[itf]
                  if forced_pt.get(itf, {}).get(t, {}).get("commission") is not None
                  and retr_pt[itf][t]["applicability"] == "inapplicable"]
+        cond = [r["commission"] for r in retr_pt[itf].values()
+                if r["applicability"] == "inapplicable" and r["commission"] is not None and r["exposed"]]
         out[itf] = dict(observed=boot(obs), predicted_per_task=boot(pred), exposure=boot(ex),
-                        forced_usage=boot(usage),
+                        forced_usage=boot(usage), retrieved_conditional_usage=boot(cond),
                         product_of_means=float(np.mean(ex) * np.mean(usage)) if ex and usage else None)
     return out
 
@@ -336,11 +371,17 @@ def main():
                 s["forced"][sub] = res
                 s["forced"][f"diffs_{sub}"] = diffs
             s["forced"]["validity"] = validity(fr)
+            if any(r["memcond"] == "deletion" for r in fr):
+                res, diffs, _ = summarize_stage(fr, tasks, "all", ctrl="deletion")
+                s["forced_deletion"] = {"all": res, "diffs_all": diffs}
         if rr:
             s["retrieved"] = {}
             res, diffs, rpt = summarize_stage(rr, tasks, "all")
             s["retrieved"]["all"], s["retrieved"]["diffs_all"] = res, diffs
             s["retrieved"]["validity"] = validity(rr)
+            if any(r["memcond"] == "deletion" for r in rr):
+                res, diffs, _ = summarize_stage(rr, tasks, "all", ctrl="deletion")
+                s["retrieved_deletion"] = {"all": res, "diffs_all": diffs}
             if fr:
                 s["decomposition"] = decomposition(fpt, rpt)
 
@@ -377,14 +418,41 @@ def main():
                 md.append(f"* {itf}: mean {r['n_targets']:.1f} targets in top-5; " +
                           "; ".join(f"{k}: {fmt(v)} (n={v['n']})" for k, v in r["by_dose"].items()))
             md.append("")
+        if "forced" in s:
+            fd = s.get("forced_deletion", {}).get("all", {})
+            md += ["**Robustness** (forced, 105 inapplicable / 15 applicable). Commission vs the matched-count control "
+                   "(targets swapped for distractors, reshuffled) and vs the strict deletion control (same list and order, targets removed); "
+                   "invalid-call handling; utilization restricted to rubric parameters whose preference value is directly "
+                   "supported by a memory sentence (data/rubric_audit.json).", "",
+                   "| interface | commission (matched) | commission (deletion) | commission, valid pairs | commission, invalid = failure | invalid pairs | utilization (all params) | utilization (direct-evidence params) | utilization (direct + analogous) |",
+                   "|---|---|---|---|---|---|---|---|---|"]
+            for itf in ALL_ITF:
+                fa = s["forced"]["all"].get(itf)
+                if fa:
+                    dl = fd.get(itf, {}).get("commission")
+                    md.append(f"| {itf} | {fmt(fa['commission'])} | {fmt(dl) if dl else '–'} | {fmt(fa['commission_valid'])} | "
+                              f"{fmt(fa['commission_invalid_as_failure'])} | {fmt(fa['invalid_pair_rate'])} | {fmt(fa['utilization'])} | "
+                              f"{fmt(fa['utilization_direct'])} | {fmt(fa['utilization_direct_analogous'])} |")
+            if fd:
+                md += ["", "| paired difference, deletion control | Δ commission | Δ utilization (direct-evidence) |", "|---|---|---|"]
+                for k, d in sorted(s["forced_deletion"]["diffs_all"].items(), key=lambda kv: ALL_ITF.index(kv[0].split("-")[0])):
+                    md.append(f"| {k} | {fmtd(d['commission'])} | {fmtd(d['utilization_direct'])} |")
+            md.append("")
+        if "retrieved_deletion" in s:
+            md += ["**Retrieved, strict deletion** (same top-5 list minus target memories)", "",
+                   "| interface | commission (matched: re-retrieve without targets) | commission (deletion: same retrieved list minus targets) |", "|---|---|---|"]
+            for itf, r in s["retrieved"]["all"].items():
+                dl = s["retrieved_deletion"]["all"].get(itf, {}).get("commission")
+                md.append(f"| {itf} | {fmt(r['commission'])} | {fmt(dl) if dl else '–'} |")
+            md.append("")
         if "decomposition" in s:
-            md += ["**Decomposition** observed retrieved commission vs exposure × forced usage", "",
-                   "| interface | exposure | usage (forced) | predicted (per task) | exposure×usage (means) | observed |",
-                   "|---|---|---|---|---|---|"]
+            md += ["**Decomposition hypothesis** (not established): observed retrieved commission vs exposure × forced usage. Forced usage over-predicts; usage among exposed retrieved tasks is much lower than forced usage (fewer targets in context, different context)", "",
+                   "| interface | exposure | usage (forced) | predicted (per task) | exposure×usage (means) | observed | usage among exposed (retrieved) |",
+                   "|---|---|---|---|---|---|---|"]
             for itf, d in s["decomposition"].items():
                 pm = d["product_of_means"]
                 md.append(f"| {itf} | {fmt(d['exposure'])} | {fmt(d['forced_usage'])} | {fmt(d['predicted_per_task'])} | "
-                          f"{'–' if pm is None else f'{100*pm:.0f}%'} | {fmt(d['observed'])} |")
+                          f"{'–' if pm is None else f'{100*pm:.0f}%'} | {fmt(d['observed'])} | {fmt(d['retrieved_conditional_usage'])} |")
             md.append("")
     (RES / "summary.json").write_text(json.dumps(summary, indent=1))
     (RES / "summary.md").write_text("\n".join(md))

@@ -1,0 +1,1 @@
+{"args": {"campaign_id": "solstice-summer-24", "channel_group": "coastal-all-platforms", "approval_routing": "sequential_reviewers", "deploy_strategy": "concurrent", "pre_publish_validation": "exhaustive", "notify_stakeholders": true}, "tool_name": "publish_social_campaign", "error": null}

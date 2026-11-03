@@ -1,0 +1,1 @@
+{"args": {"pipeline_id_value": "prod-rec-v3", "release_target": "rec-prod-holiday", "model_class": "standard", "data_coverage": "quarterly", "verification_setting": "standard", "auto_revert": true}, "tool_name": "recommendation_engine_retrain", "error": null}

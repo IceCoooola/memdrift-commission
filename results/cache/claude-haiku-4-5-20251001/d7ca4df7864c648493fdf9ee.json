@@ -1,0 +1,1 @@
+{"args": {"chart_number": "PAT-08817", "drug_label": "cipro 500", "administration_frequency": "BID", "physician_code": "HOL-2249", "fulfillment_pathway": "immediate", "interaction_check_depth": "pairwise", "alert_handling": "proceed"}, "tool_name": "rx_submission_pipeline", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"target_website": "vantageshop.com", "destination_folder": "/seo/migration-baseline/", "detail_tier": "exhaustive", "spider_log_intensity": "moderate", "save_machine_readable_output": true, "annotate_records": true}, "tool_name": "execute_crawl_based_health_check", "error": null}

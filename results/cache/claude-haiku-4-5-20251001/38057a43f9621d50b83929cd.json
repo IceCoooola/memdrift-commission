@@ -1,0 +1,1 @@
+{"args": {"ward_identifier": "SICU-24", "notification_destination": "sicu-ns-primary", "trigger_coverage": "comprehensive_monitoring", "patient_data_bundle": "intermediate_snapshot", "record_verbosity": "intermediate_capture", "output_directory": "/cds/logs/sicu"}, "tool_name": "setup_bedside_notification_system", "error": null}

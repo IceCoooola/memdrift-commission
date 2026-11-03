@@ -1,0 +1,1 @@
+{"args": {"file_reference": "ATH-MSA-2024-0087", "results_directory": "/deals/atherton-acq/review", "examination_scope": "entire_corpus", "reporting_granularity": "verbatim_plus_interpretation", "flagging_intensity": "exhaustive_coverage", "activity_record": "full_trace"}, "tool_name": "legal_agreement_review_engine", "error": null}

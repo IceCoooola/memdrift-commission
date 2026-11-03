@@ -1,0 +1,1 @@
+{"args": {"workflow_reference": "prod-rec-v3", "release_destination": "rec-prod-holiday", "architecture_grade": "balanced_hybrid", "ingestion_horizon": "rolling_season", "pre_launch_checks": "exhaustive_funnel_audit", "revert_on_regression": true}, "tool_name": "suggestion_model_refresh_cycle", "error": null}

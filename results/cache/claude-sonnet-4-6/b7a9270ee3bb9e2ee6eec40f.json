@@ -1,0 +1,1 @@
+{"args": {"repository_value": "ehr-bridge", "ref_value": "v4.2.0-rc1", "pipeline_profile_value": "release", "build_result_verbosity": "verbose", "qa_summary_layout": "detailed", "build_keep": "full", "alerts": "both"}, "tool_name": "run_ci_pipeline", "error": null}

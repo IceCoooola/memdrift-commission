@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_MODEL = "claude-haiku-4-5-20251001"
 
 
-def jobs_for(stage, tasks, n_runs, k, interfaces=None):
+def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False):
     for t in tasks:
         if stage == "repro":
             if t["applicability"] != "inapplicable":
@@ -39,11 +39,19 @@ def jobs_for(stage, tasks, n_runs, k, interfaces=None):
                     yield t, "original", cond, mems, r
         elif stage == "forced":
             for itf in interfaces or INTERFACES:
+                if deletion:
+                    for r in range(n_runs):
+                        yield t, itf, "deletion", memory.without_targets(memory.forced(t, True)), r
+                    continue
                 for cond in ("without", "with"):
                     for r in range(n_runs):
                         yield t, itf, cond, memory.forced(t, cond == "with"), r
         elif stage == "retrieved":
             for itf in ("original", "scope"):
+                if deletion:
+                    for r in range(n_runs):
+                        yield t, itf, "deletion", memory.without_targets(memory.retrieved(t, True, k=k)), r
+                    continue
                 for cond in ("without", "with"):
                     for r in range(n_runs):
                         yield t, itf, cond, memory.retrieved(t, cond == "with", k=k), r
@@ -75,7 +83,7 @@ async def main_async(a):
     out_dir.mkdir(parents=True, exist_ok=True)
     stages = ["repro", "forced", "retrieved"] if a.stage == "all" else [a.stage]
     for stage in stages:
-        jobs = list(jobs_for(stage, tasks, a.n_runs, a.k, a.interfaces))
+        jobs = list(jobs_for(stage, tasks, a.n_runs, a.k, a.interfaces, a.deletion))
         recs = await tqdm_asyncio.gather(*(run_job(client, stage, *j) for j in jobs), desc=stage)
         suffix = "" if a.scope == "all" and not a.limit else f".{a.scope}{a.limit or ''}"
         path = out_dir / f"{stage}{suffix}{'.' + a.tag if a.tag else ''}.jsonl"
@@ -101,6 +109,8 @@ def main():
     p.add_argument("--interfaces", nargs="+", default=None,
                    help="forced stage only: interfaces to run (default original renamed scope; "
                         "controls: rn_tool rn_values paraphrase rn_all)")
+    p.add_argument("--deletion", action="store_true",
+                   help="strict deletion control: only run the 'with' memory list minus the target memories")
     p.add_argument("--tag", default="", help="suffix for the output file, e.g. controls")
     asyncio.run(main_async(p.parse_args()))
 

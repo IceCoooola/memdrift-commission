@@ -1,0 +1,1 @@
+{"args": {"intake_folder": "/submissions/spring-2025/english-theses", "report_destination": "/reviews/spring-2025/thesis-screening", "examination_depth": "granular", "rewording_sensitivity": "comprehensive", "reference_coverage": "unrestricted", "attach_match_attribution": true}, "tool_name": "originality_check_runner", "error": null}

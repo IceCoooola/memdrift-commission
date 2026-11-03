@@ -1,0 +1,1 @@
+{"args": {"application_identifier": "notifier-svc", "target_context": "live", "release_label": "v1.8.2", "resource_class": "balanced", "container_topology": "spread", "readiness_check_level": "thorough", "failure_reversion": true}, "tool_name": "launch_containerized_instance", "error": null}

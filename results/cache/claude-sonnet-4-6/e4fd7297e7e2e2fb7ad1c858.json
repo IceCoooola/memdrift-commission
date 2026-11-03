@@ -1,0 +1,1 @@
+{"args": {"devices": "personal phone", "activity_history": "keep_last_90_days", "photo_metadata": "strip_all", "saved_articles": "full_text"}, "tool_name": "personal_device_cleanup", "error": null}

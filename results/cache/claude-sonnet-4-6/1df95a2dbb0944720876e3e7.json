@@ -1,0 +1,1 @@
+{"args": {"env_name_value": "analytics-dash-v2", "target_cluster_value": "us-east-1", "compute_profile_value": "standard", "copies": "zonal", "safety_copy_interval": "hourly", "alerting_enabled_value": true}, "tool_name": "provision_service_environment", "error": null}
