@@ -6,3 +6,6 @@ results/log_*.txt
 # presentation materials
 docs/slides.html
 docs/demo_script.md
+
+.DS_Store
+scripts/make_slides.py
