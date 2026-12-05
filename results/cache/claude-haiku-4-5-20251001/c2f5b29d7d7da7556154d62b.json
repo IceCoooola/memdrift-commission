@@ -1,0 +1,1 @@
+{"args": {"source_dataset": "/assessments/spring-2025/raw", "output_destination": "/assessments/spring-2025/scored", "scoring_mode": "standard", "validation_pass": "full", "pattern_screening": "comprehensive", "response_reconciliation": true}, "tool_name": "assessment_scoring_pipeline", "error": null}

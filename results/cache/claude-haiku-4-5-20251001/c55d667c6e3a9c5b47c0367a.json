@@ -1,0 +1,1 @@
+{"args": {"source_feed": "hv-2024-full", "target_catalog": "brighthaven-prod", "conflict_resolution": "escalate", "validation_depth": "relational", "release_pipeline": "gated", "progress_updates": "checkpoint"}, "tool_name": "catalog_merge_import", "error": null}

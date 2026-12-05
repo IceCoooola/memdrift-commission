@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "NRM-00284713", "exam_type": "CTA chest", "clinical_indication": "PE workup - chest pain, holding vitals", "ordering_physician": "Dr. Marcus Reeves", "pre_scan_review": "full", "dose_tracking": "historical", "order_pathway": "stepped"}, "tool_name": "submit_imaging_order", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"source_collection": "Whitfield-custodian-data", "target_database": "SEC-Whitfield-2024", "content_parsing": "standard", "dedup_strategy": "content_compare", "post_process_check": "spot_check", "ocr_retry": true}, "tool_name": "ediscovery_ingest_pipeline", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"branch": "hotfix/med-sync-3421", "test_depth": "full", "static_analysis": "deep", "timeout_minutes": 75, "artifact_validation": true, "notify_on_complete": true}, "tool_name": "run_ci_pipeline", "error": null}

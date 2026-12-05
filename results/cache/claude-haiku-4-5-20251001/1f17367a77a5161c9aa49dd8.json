@@ -1,0 +1,1 @@
+{"args": {"source_dataset": "customer-records-eu", "destination_url": "https://intake.dpa-eu.gov/submissions/northline-2024", "date_range_months": 12, "transport_mode": "certified", "payload_protection": "full", "delivery_verification": "manifest", "schema_handling": "halt"}, "tool_name": "export_customer_dataset", "error": null}

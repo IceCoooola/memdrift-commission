@@ -1,0 +1,1 @@
+{"args": {"model_tag": "rec-model-v3.2-summer", "cluster": "prod-rec-east", "rollout_strategy": "direct", "pre_deploy_gate": "passthrough", "observability_tier": "full_stack", "revert_policy": "operator_initiated"}, "tool_name": "deploy_recommendation_model", "error": null}

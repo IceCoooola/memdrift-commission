@@ -1,0 +1,1 @@
+{"args": {"release_tag": "v3.8.2-stable", "target_env": "production", "approval_workflow": "self_certify", "execution_oversight": "hands_off", "post_deploy_check": "smoke_test"}, "tool_name": "trigger_release_pipeline", "error": null}

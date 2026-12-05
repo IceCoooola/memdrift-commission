@@ -1,0 +1,1 @@
+{"args": {"campaign_id": "solstice-summer-24", "segment_id": "coastline-eu-active", "template_id": "coastline-solstice-v3", "send_window": "2024-06-21T09:00:00+02:00", "header_metadata": "full", "tracking_level": "standard", "analytics_payload": "segmented"}, "tool_name": "send_email_campaign", "error": null}

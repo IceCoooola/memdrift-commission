@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "4827-1190", "discharge_unit": "4 South", "documentation_depth": "standard", "medication_reconciliation_mode": "standard", "followup_coordination": "scheduled", "generate_patient_education": true}, "tool_name": "process_patient_discharge", "error": null}
