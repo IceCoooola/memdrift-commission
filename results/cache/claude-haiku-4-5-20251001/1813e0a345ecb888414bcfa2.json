@@ -1,0 +1,1 @@
+{"args": {"event_id": "summer_blitz_24h", "volume_profile": "surge", "screening_disposition": "queue_review", "escalation_routing": "analyst_queue", "batch_gate": "hold", "alert_routing": "digest"}, "tool_name": "configure_fraud_screening", "error": null}

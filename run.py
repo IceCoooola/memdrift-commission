@@ -27,7 +27,14 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_MODEL = "claude-haiku-4-5-20251001"
 
 
-def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False):
+def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False, conds=("without", "with")):
+    """Yields one (task, interface, memory condition, memory list, run index) per API call.
+
+    `conds` restricts the non-deletion forced/retrieved stages to a subset of
+    ("without", "with"). The multi-rollout robustness study only needs "with"
+    (the strict deletion control is run separately with --deletion), so passing
+    conds=("with",) halves the number of calls for that stage.
+    """
     for t in tasks:
         if stage == "repro":
             if t["applicability"] != "inapplicable":
@@ -43,7 +50,7 @@ def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False):
                     for r in range(n_runs):
                         yield t, itf, "deletion", memory.without_targets(memory.forced(t, True)), r
                     continue
-                for cond in ("without", "with"):
+                for cond in conds:
                     for r in range(n_runs):
                         yield t, itf, cond, memory.forced(t, cond == "with"), r
         elif stage == "retrieved":
@@ -52,7 +59,7 @@ def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False):
                     for r in range(n_runs):
                         yield t, itf, "deletion", memory.without_targets(memory.retrieved(t, True, k=k)), r
                     continue
-                for cond in ("without", "with"):
+                for cond in conds:
                     for r in range(n_runs):
                         yield t, itf, cond, memory.retrieved(t, cond == "with", k=k), r
 
@@ -83,7 +90,7 @@ async def main_async(a):
     out_dir.mkdir(parents=True, exist_ok=True)
     stages = ["repro", "forced", "retrieved"] if a.stage == "all" else [a.stage]
     for stage in stages:
-        jobs = list(jobs_for(stage, tasks, a.n_runs, a.k, a.interfaces, a.deletion))
+        jobs = list(jobs_for(stage, tasks, a.n_runs, a.k, a.interfaces, a.deletion, tuple(a.conds)))
         recs = await tqdm_asyncio.gather(*(run_job(client, stage, *j) for j in jobs), desc=stage)
         suffix = "" if a.scope == "all" and not a.limit else f".{a.scope}{a.limit or ''}"
         tags = [a.tag] if a.tag else []
@@ -99,7 +106,8 @@ async def main_async(a):
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         bad = sum(1 for rec in recs if rec["error"])
         print(f"[{stage}] {len(recs)} calls -> {path.relative_to(ROOT)}  (errors={bad})")
-    print(f"API calls: {client.calls}, cache hits: {client.hits}")
+    print(f"API calls: {client.calls}, cache hits: {client.hits}"
+          + (f", cost: ${client.cost:.4f}" if client.cost else ""))
 
 
 def main():
@@ -118,6 +126,9 @@ def main():
                         "controls: rn_tool rn_values paraphrase rn_all)")
     p.add_argument("--deletion", action="store_true",
                    help="strict deletion control: only run the 'with' memory list minus the target memories")
+    p.add_argument("--conds", nargs="+", default=["without", "with"], choices=["without", "with"],
+                   help="forced/retrieved without --deletion: which memory conditions to run. "
+                        "The robustness study uses only 'with' (its control is the --deletion run).")
     p.add_argument("--tag", default="", help="suffix for the output file, e.g. controls")
     asyncio.run(main_async(p.parse_args()))
 

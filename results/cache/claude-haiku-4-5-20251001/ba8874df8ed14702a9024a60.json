@@ -1,0 +1,1 @@
+{"args": {"collection_id": "mercer-boc-2024", "output_path": "/cases/mercer/privilege-review", "sensitivity_level": "standard", "context_window": "threaded", "escalation_mode": "filtered", "generate_privilege_log": true}, "tool_name": "privilege_classification_scanner", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"batch_id": "cicu-am-0917", "target_workspace": "cardiac unit", "preflight_check": "basic", "result_notification": "standard", "posting_workflow": "immediate", "reference_annotations": false}, "tool_name": "release_lab_batch", "error": null}

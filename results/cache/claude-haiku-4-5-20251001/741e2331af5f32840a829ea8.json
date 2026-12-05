@@ -1,0 +1,1 @@
+{"args": {"drive_path": "/personal_documents", "folder_structure": "single_folder", "retention": "recent_only", "file_metadata": "strip"}, "tool_name": "organize_personal_archive", "error": null}

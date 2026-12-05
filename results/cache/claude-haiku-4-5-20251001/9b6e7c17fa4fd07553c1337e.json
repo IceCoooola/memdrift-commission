@@ -1,0 +1,1 @@
+{"args": {"unit_id": "SICU-24", "alert_endpoint": "sicu-ns-primary", "alert_scope": "critical", "context_payload": "full", "audit_trail": "complete", "log_path": "/cds/logs/sicu"}, "tool_name": "configure_clinical_alerts", "error": null}

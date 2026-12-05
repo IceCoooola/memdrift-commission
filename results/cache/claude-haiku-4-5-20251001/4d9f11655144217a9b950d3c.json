@@ -1,0 +1,1 @@
+{"args": {"patient_mrn": "4872103", "order_panels": ["CMP", "Coagulation Panel", "Hemoglobin A1c"], "destination_lab": "Lakewood Main Lab", "order_check_level": "extended", "route_for_review": true, "alert_mode": "queued"}, "tool_name": "clinical_lab_order", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"source_directory": "/drafts/q3-backlog", "target_directory": "/blog/live", "validation_depth": "deep", "publish_pacing": "batched", "post_publish_verify": true}, "tool_name": "content_publish_pipeline", "error": null}

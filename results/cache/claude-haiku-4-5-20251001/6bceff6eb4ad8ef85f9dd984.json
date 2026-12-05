@@ -1,0 +1,1 @@
+{"args": {"batch_id": "VND-2024-Q2-0087", "settlement_account": "SETT-4401", "validation_depth": "comprehensive", "logging_level": "standard", "receipt_detail": "standard"}, "tool_name": "process_payment_batch", "error": null}

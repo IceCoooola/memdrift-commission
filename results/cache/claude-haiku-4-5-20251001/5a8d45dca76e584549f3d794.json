@@ -1,0 +1,1 @@
+{"args": {"source_path": "/litigation/hargrove-foia/batch-3", "destination_path": "/litigation/hargrove-foia/production", "redaction_profile": "comprehensive", "routing_mode": "consolidated", "disposition_mode": "queue", "release_mode": "gated"}, "tool_name": "production_review_pipeline", "error": null}

@@ -1,0 +1,1 @@
+{"args": {"patient_id": "PAT-08817", "medication": "Ciprofloxacin 500 mg", "dosing": "BID", "prescriber_id": "HOL-2249", "order_routing": "direct", "screening_scope": "paired", "flag_response": "continue"}, "tool_name": "clinical_order_entry", "error": null}

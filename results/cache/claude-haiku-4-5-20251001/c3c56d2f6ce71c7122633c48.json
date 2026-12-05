@@ -1,0 +1,1 @@
+{"args": {"cohort_id": "grad-2021-2024", "record_types": ["transcript", "degree_audit", "enrollment_history"], "destination": "hlc-portal.hlcommission.org/uploads/ridgeview", "data_verification": "record_level", "file_protection": "file_aes256", "pii_scope": "tagged"}, "tool_name": "student_record_export", "error": null}
