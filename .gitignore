@@ -1,6 +1,10 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+.venv/
+results/experiments/
 results/log_*.txt
 
 # presentation materials

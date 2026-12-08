@@ -19,7 +19,7 @@ from pathlib import Path
 from tqdm.asyncio import tqdm_asyncio
 
 from commission import data, memory
-from commission.interfaces import INTERFACES, make_interface
+from commission.interfaces import INTERFACES, CONTROLS, DESC_VARIANTS, make_interface
 from commission.llm import Client, system_prompt
 from commission.scoring import to_original, valid
 
@@ -54,7 +54,7 @@ def jobs_for(stage, tasks, n_runs, k, interfaces=None, deletion=False, conds=("w
                     for r in range(n_runs):
                         yield t, itf, cond, memory.forced(t, cond == "with"), r
         elif stage == "retrieved":
-            for itf in ("original", "scope"):
+            for itf in interfaces or ("original", "scope"):
                 if deletion:
                     for r in range(n_runs):
                         yield t, itf, "deletion", memory.without_targets(memory.retrieved(t, True, k=k)), r
@@ -121,8 +121,8 @@ def main():
     p.add_argument("--k", type=int, default=5, help="top-k for the retrieved stage")
     p.add_argument("--limit", type=int, default=0, help="only the first N matched pairs")
     p.add_argument("--concurrency", type=int, default=8)
-    p.add_argument("--interfaces", nargs="+", default=None,
-                   help="forced stage only: interfaces to run (default original renamed scope; "
+    p.add_argument("--interfaces", nargs="+", default=None, choices=INTERFACES + CONTROLS + DESC_VARIANTS,
+                   help="forced/retrieved interfaces (default forced: original renamed scope; retrieved: original scope; "
                         "controls: rn_tool rn_values paraphrase rn_all)")
     p.add_argument("--deletion", action="store_true",
                    help="strict deletion control: only run the 'with' memory list minus the target memories")

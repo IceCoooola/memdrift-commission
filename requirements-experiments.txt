@@ -1,0 +1,4 @@
+# Python 3.10+ and curl. No torch/model downloads needed for frozen retrieval.
+numpy>=1.26,<3
+jsonschema>=4.20,<5
+matplotlib>=3.8,<4

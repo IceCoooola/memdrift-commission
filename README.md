@@ -2,6 +2,11 @@
 
 CS329Z final project (Jiaxin Fang, Jiaming Shen, Di Bao). Work in progress.
 
+**New experiment runner:** [OpenRouter setup, configurable models/repeats, all 13 interfaces, and team commands](docs/experiments.md).
+The new suite defaults to **5 runs** for Haiku 4.5 and GPT-6 Luna, covering both forced and retrieved;
+use `--n-runs 1` for a single-run frontier-model study. Put your OpenRouter key in `.env`.
+The 10-run results described below are historical; the new full suite has not yet been run.
+
 **Question:** if we change how a tool is written (its name, its parameter names, its option labels, its description) but keep the meaning the same, does the agent call the tool differently? We look at one case where this matters most: the agent has personal memories in its context that should *not* affect a work task.
 
 ---

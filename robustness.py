@@ -414,7 +414,7 @@ def analyse(model, stage, tag):
                 net=ci(draws[itf]["net"] - draws["original"]["net"]),
                 raw=ci(draws[itf]["raw"] - draws["original"]["raw"]),
                 # How often does the sign of the effect agree with the point estimate?
-                sign_stability=float(np.mean(np.sign(draws[itf]["net"] - draws["original"]["net"])
+                sign_stability=None if n_runs < 2 else float(np.mean(np.sign(draws[itf]["net"] - draws["original"]["net"])
                                              == np.sign(np.nanmean(draws[itf]["net"] - draws["original"]["net"])))),
             )
     result["examples"] = pick_examples(per_task, samples)
@@ -485,11 +485,12 @@ def figures(summary, out_dir):
     cells = [(m, st) for m in summary for st in summary[m] if summary[m][st]]
     if not cells:
         return
+    panel_width = max(3.6, 0.85 * max(len(summary[m][st]['interfaces']) for m, st in cells))
 
     # (a) Stability: stacked share of tasks per bucket, one bar per interface.
     #     Reading guide: a tall dark segment = commission that reproduces run after run;
     #     a tall middle segment = commission that a single greedy call may or may not catch.
-    fig, axes = plt.subplots(1, len(cells), figsize=(3.2 * len(cells), 3.4), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cells), figsize=(panel_width * len(cells), 4.8), sharey=True, squeeze=False)
     for ax, (m, st) in zip(axes[0], cells):
         itfs = list(summary[m][st]["interfaces"])
         for x, itf in enumerate(itfs):
@@ -504,19 +505,20 @@ def figures(summary, out_dir):
                             color="white" if b == "almost always" else INK)
                 bottom += h
         ax.set_xticks(range(len(itfs)), [ITF_LABEL.get(i, i) for i in itfs], fontsize=8)
-        ax.set_xlim(-0.6, 2.6)
+        ax.set_xlim(-0.6, len(itfs) - 0.4)
+        ax.tick_params(axis='x', labelrotation=55)
         ax.set_title(f"{MODEL_LABEL.get(m, m)} · {st}", fontsize=9)
         _style(ax)
     axes[0][0].set_ylabel("% of inapplicable tasks", fontsize=8)
     fig.legend(*axes[0][0].get_legend_handles_labels(), title="commission across runs", fontsize=7,
                title_fontsize=7, frameon=False, loc="lower center", ncol=3)
-    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    fig.tight_layout(rect=(0, 0.18, 1, 1))
     fig.savefig(out_dir / "fig_stability.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
     # (b) any@k (solid) and all@k (dashed) vs k. Grey = the placebo (deletion vs deletion),
     #     i.e. how much "commission" pure sampling noise would produce.
-    fig, axes = plt.subplots(1, len(cells), figsize=(3.2 * len(cells), 3.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cells), figsize=(panel_width * len(cells), 4.8), sharey=True, squeeze=False)
     for ax, (m, st) in zip(axes[0], cells):
         for itf, info in summary[m][st]["interfaces"].items():
             ks = sorted(int(k) for k in info["any_all_k"])
@@ -524,7 +526,7 @@ def figures(summary, out_dir):
             col = ITF_COLOR.get(itf, INK)
             ax.plot(ks, get("any"), color=col, lw=2, marker="o", ms=4, label=ITF_LABEL.get(itf, itf).replace("\n", " "))
             ax.plot(ks, get("all"), color=col, lw=2, ls="--")
-            if itf == "original":
+            if itf == "original" and any(info['any_all_k'][k].get('noise_any') is not None for k in info['any_all_k']):
                 ax.plot(ks, get("noise_any"), color="#8a8a8a", lw=1.5, label="noise (original)")
         ax.set_xticks(ks)
         ax.set_xlabel("k (independent runs)", fontsize=8)
@@ -535,8 +537,8 @@ def figures(summary, out_dir):
     handles, labels = axes[0][0].get_legend_handles_labels()
     handles += [Line2D([], [], color=INK, lw=2), Line2D([], [], color=INK, lw=2, ls="--")]
     labels += ["solid: commits in ≥1 of k runs", "dashed: commits in all k runs"]
-    fig.legend(handles, labels, fontsize=7, frameon=False, loc="lower center", ncol=len(labels))
-    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.legend(handles, labels, fontsize=7, frameon=False, loc="lower center", ncol=min(6, len(labels)))
+    fig.tight_layout(rect=(0, 0.22, 1, 1))
     fig.savefig(out_dir / "fig_any_all_k.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
@@ -544,7 +546,7 @@ def figures(summary, out_dir):
     #     four measures per interface: greedy, sampled raw, noise floor, net.
     measures = (("greedy", "greedy (t=0)", 0.35), ("raw", "sampled raw", 0.6),
                 ("noise", "noise floor", 1.0), ("net", "net = raw − noise", 0.85))
-    fig, axes = plt.subplots(1, len(cells), figsize=(3.6 * len(cells), 3.4), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cells), figsize=(panel_width * len(cells), 4.8), sharey=True, squeeze=False)
     width = 0.2
     for ax, (m, st) in zip(axes[0], cells):
         itfs = list(summary[m][st]["interfaces"])
@@ -563,7 +565,8 @@ def figures(summary, out_dir):
                                 yerr=[[100 * (c["mean"] - c["lo"])], [100 * (c["hi"] - c["mean"])]],
                                 fmt="none", color=INK, capsize=2, lw=0.8)
         ax.set_xticks(range(len(itfs)), [ITF_LABEL.get(i, i) for i in itfs], fontsize=8)
-        ax.set_xlim(-0.6, 2.6)
+        ax.set_xlim(-0.6, len(itfs) - 0.4)
+        ax.tick_params(axis='x', labelrotation=55)
         ax.axhline(0, color="#c2c2c2", lw=0.8)
         ax.set_title(f"{MODEL_LABEL.get(m, m)} · {st}", fontsize=9)
         _style(ax)
@@ -575,7 +578,7 @@ def figures(summary, out_dir):
     handles.insert(2, Patch(facecolor="#8a8a8a", label="noise floor"))
     fig.legend(handles=handles, fontsize=7, frameon=False, loc="lower center", ncol=4,
                title="bars in each group, left → right (colour = interface)", title_fontsize=7)
-    fig.tight_layout(rect=(0, 0.14, 1, 1))
+    fig.tight_layout(rect=(0, 0.20, 1, 1))
     fig.savefig(out_dir / "fig_greedy_vs_sampled.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
@@ -608,7 +611,7 @@ def _short(text, n=220):
 
 def report(summary, tag):
     L = [f"# Multi-rollout robustness (`{tag}`)", "",
-         "Each cell was sampled N times at temperature 1. **raw** compares every control run with "
+         "Each cell was sampled N times. Consult the experiment manifest for temperature and reasoning settings. **raw** compares every control run with "
          "every with-preference run; **noise** compares control runs with each other (a placebo: "
          "nothing changed but the random seed); **net = raw − noise** is the part attributable to "
          "the memory. CIs resample tasks and runs (two-level bootstrap, "
@@ -632,7 +635,8 @@ def report(summary, tag):
             if res["differences"]:
                 L += ["", "| difference | Δ net commission | Δ raw commission | sign stable in bootstrap |", "|---|---|---|---|"]
                 for name, d in res["differences"].items():
-                    L.append(f"| {name} | {pp(d['net'])} | {pp(d['raw'])} | {100 * d['sign_stability']:.0f}% |")
+                    stability = '–' if d['sign_stability'] is None else f"{100 * d['sign_stability']:.0f}%"
+                    L.append(f"| {name} | {pp(d['net'])} | {pp(d['raw'])} | {stability} |")
             ks = sorted(int(k) for k in next(iter(res["interfaces"].values()))["any_all_k"])
             show = sorted({k for k in (1, 3, 5, ks[-1]) if k in ks})
             L += ["", "any@k = commission in at least one of k runs; all@k = in every one of k runs.", "",
