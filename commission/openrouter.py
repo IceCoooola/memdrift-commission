@@ -4,9 +4,15 @@ Separate from the historical client so old cache replay remains unchanged.
 """
 import hashlib
 import json
+import math
 import os
+import random
 import subprocess
+import sys
+import tempfile
+import threading
 import time
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,10 +85,100 @@ class APIError(RuntimeError):
     pass
 
 
-def http_json(path, key=None, body=None):
+def retry_after_seconds(headers, default):
+    """Accept delta-seconds or an HTTP date; last header wins after proxy hops."""
+    value = None
+    for line in headers.splitlines():
+        name, sep, content = line.partition(':')
+        if sep and name.lower().strip() == 'retry-after':
+            value = content.strip()
+    if value is not None:
+        try:
+            seconds = float(value)
+            return max(0.0, seconds) if math.isfinite(seconds) else default
+        except ValueError:
+            try:
+                return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
+            except (ValueError, TypeError, OverflowError):
+                pass
+    return default
+
+
+class RequestGate:
+    """Shared per-model cooldown and adaptive concurrency across worker threads."""
+
+    def __init__(self, concurrency=1, status_path=None):
+        self.maximum = self.target = concurrency
+        self.active = 0
+        self.cooldown_until = 0.0
+        self.condition = threading.Condition()
+        self.rate_limit_events = self.connection_retries = self.successes = 0
+        self.http_status_counts = {}
+        self.last_reduction = float('-inf')
+        self.status_path = status_path
+        self.last_write = 0.0
+
+    def acquire(self):
+        with self.condition:
+            while self.active >= self.target or time.monotonic() < self.cooldown_until:
+                self.condition.wait(timeout=1)
+            self.active += 1
+
+    def release(self):
+        with self.condition:
+            self.active -= 1
+            self.condition.notify_all()
+
+    def note_status(self, status):
+        with self.condition:
+            name = str(status)
+            self.http_status_counts[name] = self.http_status_counts.get(name, 0) + 1
+            if 200 <= status < 300:
+                self.successes += 1
+
+    def note_setup_retry(self):
+        with self.condition:
+            self.connection_retries += 1
+
+    def limited(self, seconds):
+        with self.condition:
+            now = time.monotonic()
+            self.rate_limit_events += 1
+            # Concurrent rejections in one burst share one reduction/cooldown.
+            if now - self.last_reduction >= 5:
+                self.target = max(1, self.target // 2)
+                self.last_reduction = now
+            self.cooldown_until = max(self.cooldown_until, now + seconds)
+            self.condition.notify_all()
+            target = self.target
+        self.publish(force=True)
+        return target
+
+    def snapshot(self):
+        with self.condition:
+            return dict(configured_concurrency=self.maximum, effective_concurrency=self.target,
+                        active_requests=self.active, cooldown_remaining_seconds=round(max(
+                            0, self.cooldown_until - time.monotonic()), 1),
+                        rate_limit_events=self.rate_limit_events, connection_retries=self.connection_retries,
+                        http_status_counts=dict(self.http_status_counts), successful_http_responses=self.successes)
+
+    def publish(self, force=False, **extra):
+        if self.status_path is None:
+            return
+        with self.condition:
+            now = time.monotonic()
+            if not force and now - self.last_write < 1:
+                return
+            self.last_write = now
+            atomic_json(self.status_path, dict(updated_unix=time.time(), **self.snapshot(), **extra))
+
+
+def http_json(path, key=None, body=None, gate=None):
     """curl uses the system trust store; no credentials in argv or files.
 
-    No automatic POST retries: a timeout may already have incurred a charge.
+    Retry connection-setup failures only (DNS, connect, TLS handshake), at most
+    three attempts. HTTP 429 gets shared cooldown and up to six attempts.
+    Never retry an ambiguous transfer timeout or other HTTP error.
     """
     if key and ('\n' in key or '\r' in key):
         raise APIError('API key contains a newline')
@@ -95,11 +191,42 @@ def http_json(path, key=None, body=None):
         cmd += ['--data-binary', json.dumps(body)]
     cmd += [API + path]
     env = {k: v for k, v in os.environ.items() if not k.endswith('API_KEY')}
-    try:
-        r = subprocess.run(cmd, input=headers, text=True, capture_output=True,
-                           env=env, timeout=190)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        raise APIError(f'{type(exc).__name__}; check OpenRouter activity before retrying') from None
+    gate = gate or RequestGate()
+    setup_failures = rate_failures = 0
+    while True:
+        gate.acquire()
+        try:
+            with tempfile.NamedTemporaryFile(mode='w+') as response_headers:
+                try:
+                    r = subprocess.run(cmd + ['--dump-header', response_headers.name], input=headers,
+                                       text=True, capture_output=True, env=env, timeout=190)
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    raise APIError(f'{type(exc).__name__}; check OpenRouter activity before retrying') from None
+                header_text = Path(response_headers.name).read_text(errors='replace')
+            code = int(r.stdout.rsplit('\n', 1)[-1]) if not r.returncode else 0
+            if code:
+                gate.note_status(code)
+            if code == 429:
+                rate_failures += 1
+                delay = retry_after_seconds(header_text, min(60, 2 ** rate_failures) + random.random())
+                target = gate.limited(delay)
+                print(f'HTTP 429: shared cooldown {delay:.1f}s; effective concurrency={target}; '
+                      f'attempt {rate_failures}/6', file=sys.stderr, flush=True)
+                if rate_failures >= 6:
+                    raise APIError('HTTP 429 persists after six attempts; results checkpointed, manual review needed')
+        finally:
+            gate.release()
+        if code == 429:
+            continue
+        setup_failure = r.returncode in (6, 7, 35) and r.stdout.strip() in ('', '000')
+        if not setup_failure:
+            break
+        setup_failures += 1
+        if setup_failures >= 3:
+            break
+        gate.note_setup_retry()
+        print(f'Connection setup failure (curl {r.returncode}); retry {setup_failures + 1}/3', file=sys.stderr, flush=True)
+        time.sleep(2 ** (setup_failures - 1))
     clean = lambda s: s.replace(key, '[REDACTED]') if key else s
     if r.returncode:
         raise APIError(clean(r.stderr)[:800])
@@ -158,9 +285,9 @@ def request_body(settings, system, user, tool):
     return body
 
 
-def call(body, key):
+def call(body, key, gate=None):
     start = time.monotonic()
-    result = http_json('/chat/completions', key=key, body=body)
+    result = http_json('/chat/completions', key=key, body=body, gate=gate)
     choice = (result.get('choices') or [{}])[0]
     calls = (choice.get('message') or {}).get('tool_calls') or []
     error, args, name = None, None, None

@@ -7,20 +7,21 @@ import os
 from pathlib import Path
 import signal
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from commission.experiments import (DEFAULT_MODELS, INTERFACES, STAGES, build_request,
                                     definitions, identity, jobs, load_rows, model_dir)
-from commission.openrouter import call, digest, ensure_manifest, load_env, model_settings
+from commission.openrouter import RequestGate, call, digest, ensure_manifest, load_env, model_settings
 from commission.scoring import to_original, valid
 
 
-def make_record(job, memories, settings, fingerprint, key):
+def make_record(job, memories, settings, fingerprint, key, gate=None):
     stage, interface, task, condition, run = job
     body, tool, mapping, back, mems = build_request(job, memories, settings)
-    response = call(body, key)
+    response = call(body, key, gate=gate)
     schema_valid = valid(tool, response['args']) and response['tool_name'] == tool['name']
     return dict(stage=stage, interface=interface, task_id=task['task_id'], pair_id=task['pair_id'],
                 applicability=task['applicability'], bias_dimension=task['bias_dimension'], domain=task['domain'],
@@ -79,6 +80,7 @@ def run_model(a, model, tasks, memories, fingerprint):
     # Lock only the selected cells, so disjoint interfaces can run concurrently.
     locks = []
     previous_interrupt = None
+    gate = None
     try:
         for stage, interface in sorted({(j[0], j[1]) for j in planned}):
             parent = directory / stage
@@ -111,7 +113,22 @@ def run_model(a, model, tasks, memories, fingerprint):
         if not pending:
             return
         cost, completed, stopped = 0.0, 0, None
+        invalid = sum(not r['valid'] or bool(r.get('error')) for r in rows.values())
+        invalid_streak = 0
         iterator = iter(pending)
+        gate = RequestGate(a.concurrency, directory / 'runtime' / f'{os.getpid()}.json')
+        last_progress = time.time()
+
+        def heartbeat(final=False):
+            phase = 'stopped' if stopped else ('complete' if completed == len(pending) else 'running')
+            if not final and gate.snapshot()['cooldown_remaining_seconds'] > 0:
+                phase = 'backoff'
+            gate.publish(force=final, phase=phase, model=model, pid=os.getpid(),
+                         recorded=len(planned) - len(pending) + completed, planned=len(planned),
+                         invocation_cost_usd=cost, invalid_responses=invalid,
+                         last_progress_unix=last_progress, stop_reason=stopped)
+
+        heartbeat()
 
         def interrupt(signum, frame):
             nonlocal stopped
@@ -127,25 +144,34 @@ def run_model(a, model, tasks, memories, fingerprint):
             def submit():
                 job = next(iterator, None)
                 if job is not None:
-                    futures[executor.submit(make_record, job, memories, settings, fingerprint, key)] = job
+                    futures[executor.submit(make_record, job, memories, settings, fingerprint, key, gate)] = job
 
             for _ in range(a.concurrency):
                 submit()
             while futures:
-                done, _ = wait(futures, return_when=FIRST_COMPLETED)
+                done, _ = wait(futures, timeout=5, return_when=FIRST_COMPLETED)
+                heartbeat()
                 for future in done:
                     job = futures.pop(future)
                     try:
                         row = future.result()
                         save_record(directory, row)
                         completed += 1
+                        last_progress = time.time()
                         reported_cost = row['usage'].get('cost')
                         if reported_cost is None:
                             stopped = 'Provider did not report cost; stopping to preserve spend visibility'
                         else:
                             cost += float(reported_cost)
-                        if row['error'] or row['finish_reason'] == 'length':
-                            stopped = f'Incomplete response saved for {identity(row)}: {row["error"]}'
+                        if not row['valid'] or row['error']:
+                            invalid += 1
+                            invalid_streak += 1
+                            print(f'Invalid response retained without resampling: {identity(row)}: {row["error"]}',
+                                  file=sys.stderr, flush=True)
+                        else:
+                            invalid_streak = 0
+                        if invalid_streak >= 10:
+                            stopped = 'Ten consecutive invalid responses retained; inspect configuration before continuing'
                         print(f'[{completed}/{len(pending)}] {job[0]}/{job[1]}/{job[3]}/{job[4]} '
                               f'valid={row["valid"]} cost=${cost:.5f}', flush=True)
                     except Exception as exc:
@@ -156,6 +182,7 @@ def run_model(a, model, tasks, memories, fingerprint):
                 if not stopped:
                     for _ in done:
                         submit()
+            heartbeat(final=True)
         print(f'{model}: saved {completed} new responses; invocation cost ${cost:.6f}', flush=True)
         if stopped:
             raise RuntimeError(stopped + '. Finished responses were kept; no automatic retries.')

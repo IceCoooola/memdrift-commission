@@ -8,11 +8,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
 from commission import experiments as exp
-from commission.openrouter import digest, load_env, model_settings, request_body
+from commission.openrouter import (APIError, RequestGate, digest, http_json, load_env,
+                                  model_settings, request_body, retry_after_seconds)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,6 +60,72 @@ class ExperimentTests(unittest.TestCase):
             settings = model_settings('anthropic/claude-haiku-4.5')
             self.assertEqual(settings['temperature'], 1)
             self.assertIsNone(settings['reasoning_effort'])
+
+    def test_only_connection_setup_failures_are_retried(self):
+        failure = subprocess.CompletedProcess([], 35, '\n000', 'TLS handshake timed out')
+        success = subprocess.CompletedProcess([], 0, '{"ok":true}\n200', '')
+        with patch('commission.openrouter.subprocess.run', side_effect=[failure, success]) as request, \
+             patch('commission.openrouter.time.sleep'), contextlib.redirect_stderr(io.StringIO()):
+            self.assertTrue(http_json('/chat/completions', key='placeholder', body={})['ok'])
+            self.assertEqual(request.call_count, 2)
+        with patch('commission.openrouter.subprocess.run', return_value=failure) as request, \
+             patch('commission.openrouter.time.sleep'), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(APIError):
+            http_json('/chat/completions', key='placeholder', body={})
+        self.assertEqual(request.call_count, 3)
+        for response in [subprocess.CompletedProcess([], 28, '\n000', 'Transfer timeout'),
+                         subprocess.CompletedProcess([], 0, '{"error":"server failure"}\n500', '')]:
+            with patch('commission.openrouter.subprocess.run', return_value=response) as request, self.assertRaises(APIError):
+                http_json('/chat/completions', key='placeholder', body={})
+            self.assertEqual(request.call_count, 1)
+
+    def test_rate_limits_retry_and_share_concurrency_reduction(self):
+        gate = RequestGate(32)
+        attempts = []
+
+        def respond(command, **kwargs):
+            attempts.append(command)
+            if len(attempts) == 1:
+                Path(command[-1]).write_text('HTTP/1.1 429 Too Many Requests\r\nRetry-After: 0\r\n')
+                return subprocess.CompletedProcess(command, 0, '{"error":{"code":429}}\n429', '')
+            return subprocess.CompletedProcess(command, 0, '{"ok":true}\n200', '')
+
+        with patch('commission.openrouter.subprocess.run', side_effect=respond), contextlib.redirect_stderr(io.StringIO()):
+            self.assertTrue(http_json('/chat/completions', body={}, gate=gate)['ok'])
+        state = gate.snapshot()
+        self.assertEqual(state['effective_concurrency'], 16)
+        self.assertEqual(state['rate_limit_events'], 1)
+        self.assertEqual(state['active_requests'], 0)
+        self.assertEqual(state['http_status_counts'], {'429': 1, '200': 1})
+        gate.limited(0)
+        self.assertEqual(gate.snapshot()['effective_concurrency'], 16)
+        self.assertEqual(retry_after_seconds('Retry-After: 30', 1), 30)
+        self.assertEqual(retry_after_seconds('Retry-After: invalid', 7), 7)
+        with patch('commission.openrouter.time.time', return_value=0):
+            self.assertEqual(retry_after_seconds('Retry-After: Thu, 01 Jan 1970 00:01:00 GMT', 7), 60)
+
+    def test_persistent_429_stops_after_six_attempts_without_leaking_slots(self):
+        gate = RequestGate(8)
+
+        def limited(command, **kwargs):
+            Path(command[-1]).write_text('Retry-After: 0\r\n')
+            return subprocess.CompletedProcess(command, 0, '{"error":{"code":429}}\n429', '')
+
+        with patch('commission.openrouter.subprocess.run', side_effect=limited) as request, \
+             contextlib.redirect_stderr(io.StringIO()), self.assertRaises(APIError):
+            http_json('/chat/completions', body={}, gate=gate)
+        self.assertEqual(request.call_count, 6)
+        self.assertEqual(gate.snapshot()['active_requests'], 0)
+
+    def test_shared_gate_blocks_new_requests_during_cooldown(self):
+        from concurrent.futures import ThreadPoolExecutor
+        gate = RequestGate(8)
+        gate.limited(0.15)
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            pending = executor.submit(gate.acquire)
+            self.assertFalse(pending.done())
+            pending.result(timeout=2)
+            gate.release()
+        self.assertEqual(gate.snapshot()['active_requests'], 0)
 
     def test_exact_matrix_and_strict_deletion(self):
         self.assertEqual(len(list(exp.jobs(self.tasks, ['forced', 'retrieved'], exp.INTERFACES, 5))), 31200)
@@ -153,6 +221,26 @@ class ExperimentTests(unittest.TestCase):
             path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
             with patch.object(sys, 'argv', argv), self.assertRaises(SystemExit):
                 merger.main()
+
+    def test_incidental_invalid_responses_are_retained_and_do_not_stop_batch(self):
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), \
+             contextlib.redirect_stderr(io.StringIO()):
+            directory, _ = self.fixture(d, n=2)
+            (directory / 'forced/original.jsonl').write_text('')
+            response = dict(args=None, tool_name=None, error='Expected one tool call, received 2',
+                            usage={'cost': 0.001}, finish_reason='tool_calls', provider='OpenAI',
+                            request_id='fake', response_model='test')
+            truncated = dict(response, error='Output token limit reached', finish_reason='length')
+            argv = ['run', '--models', 'openai/test', '--stages', 'forced', '--interfaces', 'original',
+                    '--n-runs', '2', '--task', self.task['task_id'], '--out', d, '--concurrency', '1']
+            with patch.object(sys, 'argv', argv), patch.dict(os.environ, {'OPENROUTER_API_KEY': 'placeholder'}), \
+                 patch.object(self.runner, 'call', side_effect=[response, truncated, response, truncated]) as fake_call:
+                self.runner.main()
+                self.runner.main()
+            self.assertEqual(fake_call.call_count, 4)
+            rows = list(exp.load_rows(directory).values())
+            self.assertEqual(len(rows), 4)
+            self.assertTrue(all(not row['valid'] and row['error'] for row in rows))
 
     def test_five_and_single_repeat_analysis(self):
         import robustness as rb
