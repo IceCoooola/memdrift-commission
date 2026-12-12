@@ -15,7 +15,7 @@
 - 每个条件运行 5 次（run 0–4）。13 种接口 × forced/retrieved × with/deletion × 120 个任务 × 5 次 = 31,200 条；另加 repro（105 × 3 × 5 = 1,575 条）。共 32,775 条。
 - 完整性检查通过：缺失 0、无效 0、不一致 0。
 - 记录费用为 $76.77。
-- 原始结果打包在 `results/archives/haiku-4.5-n5.tgz`。按 `docs/experiments.md` 第 9 节解压后，可用 `merge_experiments.py` 合并。
+- 原始结果打包在 `results/archives/haiku-4.5-n5.tgz`。解压、完整性检查和重新分析的命令见 [README](../README.md#1-reproduce-the-main-n5-results-no-api-calls)。
 
 ## 主要数字（net commission = raw − noise，95% 两层 bootstrap CI）
 

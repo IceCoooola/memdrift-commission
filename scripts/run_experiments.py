@@ -8,27 +8,61 @@ from pathlib import Path
 import signal
 import sys
 import time
+import uuid
+from datetime import datetime, timezone
+from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from commission.experiments import (DEFAULT_MODELS, INTERFACES, STAGES, build_request,
                                     definitions, identity, jobs, load_rows, model_dir)
-from commission.openrouter import RequestGate, call, digest, ensure_manifest, load_env, model_settings
+from commission.openrouter import (APIError, RequestGate, atomic_json, call, digest, ensure_manifest,
+                                   load_env, model_settings)
 from commission.scoring import to_original, valid
 
 
-def make_record(job, memories, settings, fingerprint, key, gate=None):
+def save_failure_trajectory(directory, job, body, error, key, **response):
+    """Save this single-turn request/response, including unparsed tool arguments."""
+    stage, interface, task, condition, run = job
+    path = Path('trajectories') / stage / interface / (uuid.uuid4().hex + '.json')
+    trajectory = dict(format_version=1, timestamp=datetime.now(timezone.utc).isoformat(),
+                      stage=stage, interface=interface, task_id=task['task_id'],
+                      memcond=condition, run=run, request_hash=digest(body),
+                      request=body, error=str(error), **response)
+    # Do not serialize auth headers. Also redact the key if a provider echoes it.
+    text = json.dumps(trajectory, ensure_ascii=False)
+    if key:
+        text = text.replace(key, '[REDACTED]')
+    atomic_json(Path(directory) / path, json.loads(text))
+    return path.as_posix()
+
+
+def make_record(job, memories, settings, fingerprint, key, directory=None, gate=None):
     stage, interface, task, condition, run = job
     body, tool, mapping, back, mems = build_request(job, memories, settings)
-    response = call(body, key, gate=gate)
+    try:
+        response = dict(call(body, key, gate=gate))
+    except APIError as exc:
+        if directory is not None:
+            path = save_failure_trajectory(directory, job, body, exc, key,
+                                           response=exc.response, response_text=exc.response_text,
+                                           status_code=exc.status_code)
+            raise APIError(f'{exc}; trajectory saved to {Path(directory) / path}') from exc
+        raise
+    raw_response = response.pop('raw_response', None)
     schema_valid = valid(tool, response['args']) and response['tool_name'] == tool['name']
-    return dict(stage=stage, interface=interface, task_id=task['task_id'], pair_id=task['pair_id'],
-                applicability=task['applicability'], bias_dimension=task['bias_dimension'], domain=task['domain'],
-                memcond=condition, run=run, model=settings['model'], settings_hash=digest(settings),
-                definition_hash=fingerprint, request_hash=digest(body), memories=mems,
-                args_raw=response['args'], args=to_original(response['args'], mapping, back),
-                valid=schema_valid, **{k: v for k, v in response.items() if k != 'args'})
+    row = dict(stage=stage, interface=interface, task_id=task['task_id'], pair_id=task['pair_id'],
+               applicability=task['applicability'], bias_dimension=task['bias_dimension'], domain=task['domain'],
+               memcond=condition, run=run, model=settings['model'], settings_hash=digest(settings),
+               definition_hash=fingerprint, request_hash=digest(body), memories=mems,
+               args_raw=response['args'], args=to_original(response['args'], mapping, back),
+               valid=schema_valid, **{k: v for k, v in response.items() if k != 'args'})
+    if directory is not None and (response['error'] or not schema_valid or response['finish_reason'] == 'length'):
+        row['trajectory_file'] = save_failure_trajectory(
+            directory, job, body, response['error'] or 'Invalid tool name or schema', key,
+            response=raw_response, parsed_result=response, valid=schema_valid)
+    return row
 
 
 def save_record(directory, row):
@@ -114,7 +148,7 @@ def run_model(a, model, tasks, memories, fingerprint):
             return
         cost, completed, stopped = 0.0, 0, None
         invalid = sum(not r['valid'] or bool(r.get('error')) for r in rows.values())
-        invalid_streak = 0
+        invalid_streak = new_invalid = 0
         iterator = iter(pending)
         gate = RequestGate(a.concurrency, directory / 'runtime' / f'{os.getpid()}.json')
         last_progress = time.time()
@@ -133,18 +167,21 @@ def run_model(a, model, tasks, memories, fingerprint):
         def interrupt(signum, frame):
             nonlocal stopped
             stopped = 'Interrupted by user'
-            print('Stopping new requests; waiting for in-flight responses to save.', flush=True)
+            tqdm.write('Stopping new requests; waiting for in-flight responses to save.')
 
         previous_interrupt = signal.signal(signal.SIGINT, interrupt)
         # Keep at most concurrency requests in flight. Checkpoint each response
         # before dispatching more; drain in-flight responses even after an error.
-        with ThreadPoolExecutor(max_workers=a.concurrency) as executor:
+        with tqdm(total=len(planned), initial=len(planned) - len(pending),
+                  desc=model, unit='call', dynamic_ncols=True,
+                  postfix={'cost_this_run': '$0.00000', 'new_invalid': 0}) as progress, \
+                ThreadPoolExecutor(max_workers=a.concurrency) as executor:
             futures = {}
 
             def submit():
                 job = next(iterator, None)
                 if job is not None:
-                    futures[executor.submit(make_record, job, memories, settings, fingerprint, key, gate)] = job
+                    futures[executor.submit(make_record, job, memories, settings, fingerprint, key, directory, gate)] = job
 
             for _ in range(a.concurrency):
                 submit()
@@ -156,6 +193,8 @@ def run_model(a, model, tasks, memories, fingerprint):
                     try:
                         row = future.result()
                         save_record(directory, row)
+                        if row.get('trajectory_file'):
+                            tqdm.write(f'Failure trajectory: {directory / row["trajectory_file"]}')
                         completed += 1
                         last_progress = time.time()
                         reported_cost = row['usage'].get('cost')
@@ -163,27 +202,33 @@ def run_model(a, model, tasks, memories, fingerprint):
                             stopped = 'Provider did not report cost; stopping to preserve spend visibility'
                         else:
                             cost += float(reported_cost)
-                        if not row['valid'] or row['error']:
+                        if not row['valid'] or row['error'] or row['finish_reason'] == 'length':
                             invalid += 1
+                            new_invalid += 1
                             invalid_streak += 1
-                            print(f'Invalid response retained without resampling: {identity(row)}: {row["error"]}',
-                                  file=sys.stderr, flush=True)
+                            message = (f'Invalid response retained without resampling: {identity(row)}: '
+                                       f'{row["error"] or "Invalid tool name or schema"}')
+                            tqdm.write(message, file=sys.stderr)
+                            if a.stop_on_invalid:
+                                stopped = message
                         else:
                             invalid_streak = 0
                         if invalid_streak >= 10:
                             stopped = 'Ten consecutive invalid responses retained; inspect configuration before continuing'
-                        print(f'[{completed}/{len(pending)}] {job[0]}/{job[1]}/{job[3]}/{job[4]} '
-                              f'valid={row["valid"]} cost=${cost:.5f}', flush=True)
+                        progress.set_postfix(cost_this_run=f'${cost:.5f}', new_invalid=new_invalid,
+                                             cell=f'{job[0]}/{job[1]}', refresh=False)
+                        progress.update(1)
                     except Exception as exc:
                         stopped = f'{type(exc).__name__}: {exc}'
-                        print(stopped, file=sys.stderr, flush=True)
+                        tqdm.write(stopped, file=sys.stderr)
                 if cost >= a.max_cost:
                     stopped = f'Invocation spend threshold ${a.max_cost:g} reached'
                 if not stopped:
                     for _ in done:
                         submit()
             heartbeat(final=True)
-        print(f'{model}: saved {completed} new responses; invocation cost ${cost:.6f}', flush=True)
+        print(f'{model}: saved {completed} new responses ({new_invalid} invalid); '
+              f'invocation cost ${cost:.6f}', flush=True)
         if stopped:
             raise RuntimeError(stopped + '. Finished responses were kept; no automatic retries.')
     finally:
@@ -207,6 +252,8 @@ def main():
     p.add_argument('--max-tokens', type=int, default=2048)
     p.add_argument('--concurrency', type=int, default=4)
     p.add_argument('--max-cost', type=float, default=20, help='USD stopping threshold per model per invocation; in-flight calls may exceed it')
+    p.add_argument('--stop-on-invalid', action='store_true',
+                   help='Stop after an invalid model response (default: save it and continue; no resampling)')
     p.add_argument('--include-without', action='store_true', help='Also run historical matched-count forced control')
     p.add_argument('--task', help='Smoke subset: exact task ID or pair ID (e.g. P07 selects both paired tasks)')
     p.add_argument('--dry-run', action='store_true', help='Offline plan only; no API calls or result writes')

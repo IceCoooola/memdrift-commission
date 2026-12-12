@@ -82,7 +82,11 @@ def ensure_manifest(path, value):
 
 
 class APIError(RuntimeError):
-    pass
+    def __init__(self, message, *, response_text=None, status_code=None, response=None):
+        super().__init__(message)
+        self.response_text = response_text
+        self.status_code = status_code
+        self.response = response
 
 
 def retry_after_seconds(headers, default):
@@ -201,7 +205,13 @@ def http_json(path, key=None, body=None, gate=None):
                     r = subprocess.run(cmd + ['--dump-header', response_headers.name], input=headers,
                                        text=True, capture_output=True, env=env, timeout=190)
                 except (OSError, subprocess.TimeoutExpired) as exc:
-                    raise APIError(f'{type(exc).__name__}; check OpenRouter activity before retrying') from None
+                    partial = getattr(exc, 'stdout', None)
+                    if isinstance(partial, bytes):
+                        partial = partial.decode('utf-8', errors='replace')
+                    if key and partial:
+                        partial = partial.replace(key, '[REDACTED]')
+                    raise APIError(f'{type(exc).__name__}; check OpenRouter activity before retrying',
+                                   response_text=partial) from None
                 header_text = Path(response_headers.name).read_text(errors='replace')
             code = int(r.stdout.rsplit('\n', 1)[-1]) if not r.returncode else 0
             if code:
@@ -229,16 +239,19 @@ def http_json(path, key=None, body=None, gate=None):
         time.sleep(2 ** (setup_failures - 1))
     clean = lambda s: s.replace(key, '[REDACTED]') if key else s
     if r.returncode:
-        raise APIError(clean(r.stderr)[:800])
+        raise APIError(clean(r.stderr)[:800], response_text=clean(r.stdout))
     payload, code = r.stdout.rsplit('\n', 1)
     if not 200 <= int(code) < 300:
-        raise APIError(f'HTTP {code}: {clean(payload)[:1200]}')
+        raise APIError(f'HTTP {code}: {clean(payload)[:1200]}',
+                       response_text=clean(payload), status_code=int(code))
     try:
         result = json.loads(payload)
     except ValueError:
-        raise APIError('Invalid JSON response; check OpenRouter activity before retrying') from None
+        raise APIError('Invalid JSON response; check OpenRouter activity before retrying',
+                       response_text=clean(payload), status_code=int(code)) from None
     if result.get('error'):
-        raise APIError(clean(json.dumps(result['error']))[:1200])
+        raise APIError(clean(json.dumps(result['error']))[:1200],
+                       response_text=clean(payload), status_code=int(code), response=result)
     return result
 
 
@@ -303,6 +316,7 @@ def call(body, key, gate=None):
     if choice.get('finish_reason') == 'length':
         error = 'Output token limit reached'
     return dict(args=args, tool_name=name, error=error, usage=result.get('usage') or {},
+                raw_response=result,
                 finish_reason=choice.get('finish_reason'), provider=result.get('provider'),
                 response_model=result.get('model'), request_id=result.get('id'),
                 elapsed_seconds=round(time.monotonic() - start, 3))

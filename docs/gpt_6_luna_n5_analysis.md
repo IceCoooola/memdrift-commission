@@ -9,7 +9,6 @@
 [原始调用记录、manifest 和完整分析归档](../results/archives/gpt-6-luna-n5.tgz) · [SHA-256 校验值](../results/archives/gpt-6-luna-n5.tgz.sha256)
 
 归档只包含解析后的调用记录及分析产物，不包含完整 API 原始响应、reasoning 文本、密钥、运行进程文件或后台日志。
-若需合并其他模型的结果，使用 `docs/experiments.md` 中的合并命令；不要直接将多个模型各自生成的 analysis 文件相互覆盖。
 
 ## 解压与复核
 

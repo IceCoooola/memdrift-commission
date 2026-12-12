@@ -169,6 +169,61 @@ class ExperimentTests(unittest.TestCase):
                 self.runner.main()
             self.assertEqual(len(exp.load_rows(directory)), 2)
 
+    def test_failed_calls_preserve_unparsed_response_and_request(self):
+        settings = dict(model='openai/test', provider='openai', temperature=None,
+                        reasoning_effort='medium', max_tokens=2048)
+        job = next(exp.jobs([self.task], ['forced'], ['original'], 1))
+        cases = [
+            ({'name': 'parallel', 'arguments': '{"broken":\n'}, 'tool_calls'),
+            ({'name': 'wrong_tool', 'arguments': '{}'}, 'tool_calls'),
+            ({'name': 'wrong_tool', 'arguments': '{}'}, 'length'),
+        ]
+        for fn, finish in cases:
+            with self.subTest(fn=fn, finish=finish), tempfile.TemporaryDirectory() as d:
+                response = dict(id='test-response', choices=[dict(finish_reason=finish,
+                    message=dict(content='provider text', reasoning='returned reasoning',
+                                 tool_calls=[dict(type='function', function=fn)]))],
+                    usage={'cost': 0.01, 'completion_tokens': 2048})
+                with patch('commission.openrouter.http_json', return_value=response):
+                    row = self.runner.make_record(job, self.memories, settings, self.fingerprint,
+                                                  'secret-placeholder', Path(d))
+                saved = json.loads((Path(d) / row['trajectory_file']).read_text())
+                self.assertEqual(saved['response'], response)
+                self.assertEqual(saved['request']['tools'][0]['function']['name'], self.task['tool']['name'])
+                self.assertNotIn('raw_response', row)
+                self.assertNotIn('secret-placeholder', json.dumps(saved))
+
+    def test_transport_failure_trajectory_retains_available_body(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory, manifest = self.fixture(d)
+            job = next(exp.jobs([self.task], ['forced'], ['original'], 1))
+            body = '{"error": "secret-placeholder", "detail": "full response"}'
+            response = type('Response', (), dict(returncode=0, stdout=body + '\n500', stderr=''))()
+            with patch('commission.openrouter.subprocess.run', return_value=response), \
+                 self.assertRaisesRegex(APIError, 'trajectory saved'):
+                self.runner.make_record(job, self.memories, manifest['settings'], self.fingerprint,
+                                        'secret-placeholder', directory)
+            saved = json.loads(next(directory.glob('trajectories/*/*/*.json')).read_text())
+            self.assertEqual(saved['status_code'], 500)
+            self.assertIn('full response', saved['response_text'])
+            self.assertNotIn('secret-placeholder', json.dumps(saved))
+
+    def test_success_does_not_save_trajectory_and_merge_preserves_failures(self):
+        merger = script('merge_experiments')
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            root = Path(d)
+            directory, _ = self.fixture(root / 'a')
+            self.assertEqual(list(directory.glob('trajectories/**/*.json')), [])
+            job = next(exp.jobs([self.task], ['forced'], ['original'], 1))
+            relative = self.runner.save_failure_trajectory(directory, job, {'model': 'test'},
+                                                          'transport error', 'secret', response=None)
+            argv = ['merge', '--sources', str(root / 'a'), '--out', str(root / 'merged')]
+            with patch.object(sys, 'argv', argv):
+                merger.main()
+                merger.main()
+            target = root / 'merged' / directory.name / relative
+            self.assertEqual(json.loads(target.read_text()), json.loads((directory / relative).read_text()))
+
     def test_audit_detects_missing_bad_hash_and_duplicates(self):
         with tempfile.TemporaryDirectory() as d:
             directory, _ = self.fixture(d)
@@ -195,15 +250,18 @@ class ExperimentTests(unittest.TestCase):
             response = dict(args=rows[0]['args_raw'], tool_name=rows[0]['tool_name'], error=None,
                             usage={'cost': 0.001}, finish_reason='tool_calls', provider='OpenAI',
                             request_id='fake-paid-response', response_model='test')
-            (directory / 'forced/original.jsonl').write_text('')
+            (directory / 'forced/original.jsonl').write_text(json.dumps(rows[0]) + '\n')
             argv = ['run', '--models', 'openai/test', '--stages', 'forced', '--interfaces', 'original',
                     '--n-runs', '2', '--task', self.task['task_id'], '--out', d,
                     '--concurrency', '2', '--max-cost', '0.0005']
             with patch.object(sys, 'argv', argv), patch.dict(os.environ, {'OPENROUTER_API_KEY': 'placeholder'}), \
-                 patch.object(self.runner, 'call', return_value=response) as fake_call, self.assertRaises(RuntimeError):
+                 patch.object(self.runner, 'call', return_value=response) as fake_call, \
+                 patch.object(self.runner, 'tqdm', wraps=self.runner.tqdm) as progress, self.assertRaises(RuntimeError):
                 self.runner.main()
             self.assertEqual(fake_call.call_count, 2)
-            self.assertEqual(len(exp.load_rows(directory)), 2)
+            self.assertEqual(len(exp.load_rows(directory)), 3)
+            self.assertEqual(progress.call_args.kwargs['total'], 4)
+            self.assertEqual(progress.call_args.kwargs['initial'], 1)
             self.assertEqual(list(directory.glob('*/*.lock')), [])
 
     def test_merge_deduplicates_identical_but_refuses_independent_overlap(self):
@@ -241,6 +299,38 @@ class ExperimentTests(unittest.TestCase):
             rows = list(exp.load_rows(directory).values())
             self.assertEqual(len(rows), 4)
             self.assertTrue(all(not row['valid'] and row['error'] for row in rows))
+
+    def test_invalid_response_continues_without_resampling_or_can_stop(self):
+        for stop in [False, True]:
+            with self.subTest(stop=stop), tempfile.TemporaryDirectory() as d, \
+                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                directory, _ = self.fixture(d, n=2)
+                valid_row = next(iter(exp.load_rows(directory).values()))
+                (directory / 'forced/original.jsonl').write_text('')
+                good = dict(args=valid_row['args_raw'], tool_name=valid_row['tool_name'], error=None,
+                            usage={'cost': 0.001}, finish_reason='tool_calls', provider='OpenAI',
+                            request_id='fake', response_model='test')
+                bad = dict(good, args=None, tool_name='parallel', error='Invalid tool argument JSON',
+                           raw_response={'choices': [{'message': {'tool_calls': [
+                               {'function': {'name': 'parallel', 'arguments': '{"tool_uses": ['}}]}}]})
+                argv = ['run', '--models', 'openai/test', '--stages', 'forced', '--interfaces', 'original',
+                        '--n-runs', '2', '--task', self.task['task_id'], '--out', d, '--concurrency', '1']
+                if stop:
+                    argv.append('--stop-on-invalid')
+                with patch.object(sys, 'argv', argv), \
+                     patch.dict(os.environ, {'OPENROUTER_API_KEY': 'placeholder'}), \
+                     patch.object(self.runner, 'call', side_effect=[bad, good, good, good]) as api:
+                    if stop:
+                        with self.assertRaises(RuntimeError):
+                            self.runner.main()
+                    else:
+                        self.runner.main()
+                rows = list(exp.load_rows(directory).values())
+                self.assertEqual(len(rows), 1 if stop else 4)
+                self.assertEqual(api.call_count, len(rows))
+                self.assertEqual(sum(not r['valid'] for r in rows), 1)
+                self.assertTrue((directory / rows[0]['trajectory_file']).exists())
+                self.assertEqual(list(directory.glob('*/*.lock')), [])
 
     def test_five_and_single_repeat_analysis(self):
         import robustness as rb

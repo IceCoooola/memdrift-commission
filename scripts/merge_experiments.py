@@ -25,13 +25,22 @@ def main():
                 raise SystemExit(f'{path.parent}: active/stale lock found; merge only finished runs')
             manifest = json.loads(path.read_text())
             name = path.parent.name
-            group = grouped.setdefault(name, {'manifest': manifest, 'rows': {}})
+            group = grouped.setdefault(name, {'manifest': manifest, 'rows': {}, 'trajectories': {}})
             if group['manifest'] != manifest:
                 raise SystemExit(f'{name}: incompatible manifests; nothing written')
             for key, row in load_rows(path.parent).items():
                 if key in group['rows'] and group['rows'][key] != row:
                     raise SystemExit(f'{name}: overlapping independent responses for {key}; nothing written')
                 group['rows'][key] = row
+            # Include HTTP/transport failure trajectories which have no result row, too.
+            for trajectory in sorted((path.parent / 'trajectories').rglob('*.json')):
+                if not trajectory.resolve().is_relative_to(path.parent.resolve()):
+                    raise SystemExit(f'{trajectory}: trajectory escapes model directory')
+                relative = trajectory.relative_to(path.parent).as_posix()
+                value = json.loads(trajectory.read_text())
+                if relative in group['trajectories'] and group['trajectories'][relative] != value:
+                    raise SystemExit(f'{name}: conflicting trajectory {relative}; nothing written')
+                group['trajectories'][relative] = value
     if not grouped:
         raise SystemExit('No manifests found')
     # Validate all sources before writing any model.
@@ -39,6 +48,8 @@ def main():
     for name, group in grouped.items():
         directory = a.out / name
         atomic_json(directory / 'manifest.json', group['manifest'])
+        for relative, value in group['trajectories'].items():
+            atomic_json(directory / relative, value)
         cells = {}
         for key, row in sorted(group['rows'].items()):
             cells.setdefault((row['stage'], row['interface']), []).append(row)

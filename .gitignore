@@ -13,3 +13,8 @@ docs/demo_script.md
 
 .DS_Store
 scripts/make_slides.py
+
+# Final report / Overleaf materials (kept local, not on GitHub)
+report/
+overleaf-project/
+6aecd846d3601a88a00071f6/
